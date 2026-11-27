@@ -9,6 +9,7 @@ from .contracts import Evaluator
 from .llm_controller import DeepSeekSelector
 from .optimizers import Proposers
 from .space import DesignSpace
+from .specs import make_experiment_spec, validate_evaluation_record
 
 
 def choose_action(mode, history, config, remaining):
@@ -67,15 +68,21 @@ def run_session(config, task, evaluator: Evaluator, store, runs_root, mode="adap
     run_id = time.strftime("%Y%m%d-%H%M%S", time.gmtime()) + "-" + uuid.uuid4().hex[:8]
     directory = pathlib.Path(runs_root).resolve() / run_id
     directory.mkdir(parents=True, exist_ok=False)
+    experiment = make_experiment_spec(run_id, task, space.to_spec(), config, evaluator, mode, seed)
     retrieved = store.retrieve(task, evaluator.protocol_hash, space) if use_memory else []
     summary = {"run_id": run_id, "created_at": now(), "directory": str(directory), "mode": mode,
                "seed": seed, "memory_enabled": use_memory, "task": task, "config": config,
                "evaluator_hash": evaluator.protocol_hash, "evaluator_protocol": evaluator.protocol,
+               "experiment_spec": experiment,
+               "design_space_spec": space.to_spec(),
                "implementation_hashes": {str(p.relative_to(ROOT)): sha(p) for p in sorted((ROOT / "rsi_demo").glob("*.py"))},
                "memory_snapshot": retrieved, "memory_snapshot_hash": stable_hash(retrieved),
                "status": "running", "evaluations": [], "decisions": [], "best": None,
                "verification": {}, "architecture_calls": 0, "wall_seconds": 0}
     write_json(directory / "config.json", config)
+    write_json(directory / "task_spec.json", task)
+    write_json(directory / "design_space_spec.json", space.to_spec())
+    write_json(directory / "experiment_spec.json", experiment)
     started = time.monotonic()
     deadline = started + float(budget["wall_seconds"])
     reserve_seconds = min(float(budget["wall_seconds"]) * 0.3,
@@ -100,7 +107,7 @@ def run_session(config, task, evaluator: Evaluator, store, runs_root, mode="adap
                 action = {**action, "controller": "rule"}
             if selector and len(history) >= 2:
                 try:
-                    suggestion = selector.decide(task, history, retrieved, remaining,
+                    suggestion = selector.decide(task, space.to_spec(), experiment, history, retrieved, remaining,
                                                  maximum - 1 - summary["architecture_calls"], seed)
                     action = {**fallback_action, **suggestion,
                               "optimizer": suggestion["optimizer"], "controller": "deepseek",
@@ -129,7 +136,9 @@ def run_session(config, task, evaluator: Evaluator, store, runs_root, mode="adap
                 summary["architecture_calls"] -= 1
                 summary["stop_reason"] = "LLM decision consumed remaining wall budget"
                 break
-            row = evaluator.evaluate(task, candidate, directory / f"eval_{len(history):03d}", evaluation_remaining)
+            row = evaluator.evaluate(task, candidate, directory / f"eval_{len(history):03d}",
+                                     evaluation_remaining, experiment_id=run_id)
+            validate_evaluation_record(row)
             row["optimizer"] = action["optimizer"]
             row["index"] = len(history)
             history.append(row)
@@ -148,7 +157,8 @@ def run_session(config, task, evaluator: Evaluator, store, runs_root, mode="adap
             summary["architecture_calls"] += 1
             checkpoint()
             verification = evaluator.evaluate(task, best["candidate"], directory / "verification", remaining,
-                                               chosen_rows=best["rows"])
+                                               chosen_rows=best["rows"], experiment_id=run_id)
+            validate_evaluation_record(verification)
             score = verification.get("metrics")
             relative_error = (abs(score["edp_uj_cycle"] / best["metrics"]["edp_uj_cycle"] - 1) if score else None)
             summary["verification"] = {"evaluation": verification, "relative_error": relative_error,

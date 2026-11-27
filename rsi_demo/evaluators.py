@@ -10,6 +10,8 @@ import sys
 import time
 
 from .common import ROOT, sha, stable_hash, write_json
+from .space import DesignSpace
+from .specs import make_evaluation_record
 
 
 class TimeloopEvaluator:
@@ -17,6 +19,7 @@ class TimeloopEvaluator:
 
     def __init__(self, config):
         self.config = config
+        self.design_space = DesignSpace(config)
         settings = config["evaluator"]
         if settings["name"] != "timeloop" or settings["mapper_algorithm"] != "random":
             raise ValueError("v0.1 supports the timeloop evaluator with random native mapper only")
@@ -40,7 +43,7 @@ class TimeloopEvaluator:
                          "units": "edp_uj_cycle", "aggregation": "sum(repeats*cycles)*sum(repeats*energy_uj)"}
         self.protocol_hash = stable_hash(self.protocol)
 
-    def evaluate(self, task, candidate, directory, remaining_seconds, chosen_rows=None):
+    def evaluate(self, task, candidate, directory, remaining_seconds, chosen_rows=None, experiment_id=None):
         directory = pathlib.Path(directory).resolve()
         directory.mkdir(parents=True, exist_ok=False)
         request = {"dosa_root": str(pathlib.Path(self.config["dosa_root"]).resolve()),
@@ -82,10 +85,12 @@ class TimeloopEvaluator:
                 raw = json.loads((directory / "native_result.json").read_text())
             if code == 0 and raw.get("status") == "completed":
                 status = "completed"
-        result = {"status": status, "candidate": list(candidate), "metrics": raw.get("metrics") if status == "completed" else None,
+        result = {"status": status, "metrics": raw.get("metrics") if status == "completed" else None,
                   "error": error or raw.get("error"), "mapper_invocations": raw.get("mapper_invocations", 0),
                   "model_invocations": raw.get("model_invocations", 0), "rows": raw.get("rows", []),
                   "wall_seconds": round(time.monotonic() - started, 3), "worker_returncode": code,
-                  "evaluator_hash": self.protocol_hash, "artifact_dir": str(directory)}
+                  "artifact_dir": str(directory)}
+        result = make_evaluation_record(result, candidate, self.design_space, directory.parent.name,
+                                        experiment_id or directory.parent.name, self, chosen_rows is not None)
         write_json(directory / "evaluation.json", result)
         return result

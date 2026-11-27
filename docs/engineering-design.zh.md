@@ -23,9 +23,9 @@ RSI 项目分为两个决策层：
 
 ## 2. GitHub 维护建议
 
-建议以一个**私有 GitHub 仓库**作为源代码和协作流程的唯一来源，服务器 `/data6/user21312216/rsi-demo` 作为运行工作区。DOSA 继续作为外部依赖，不复制、不改写其仓库内容。是否公开代码、使用什么许可证、仓库归属和访问成员，应在创建远端仓库前由项目负责人确定。
+以 GitHub `xiaohu-nb/dse_deisgn` 作为源代码和协作流程的唯一来源，服务器 `/data6/user21312216/rsi-demo` 作为运行工作区。当前仓库是公开的；如代码或后续 workload 描述包含不宜公开的信息，应先调整仓库可见性或对外发布内容。DOSA 继续作为外部依赖，不复制、不改写其仓库内容。
 
-当前 demo 目录尚未初始化 Git，也未连接 GitHub。建议确认仓库权限后再初始化并推送；不要把当前服务器运行目录直接当成远端仓库，也不要把历史数据、仿真大文件、API key 或个人环境文件推入 Git。
+代码仓库由 GitHub `xiaohu-nb/dse_deisgn` 的 `main` 分支维护；服务器 `/data6/user21312216/rsi-demo` 是实验运行副本。不要把服务器运行目录中的历史数据、仿真大文件、API key 或个人环境文件推入 Git。
 
 ### 2.1 仓库布局
 
@@ -114,21 +114,21 @@ flowchart LR
 {
   "schema_version": "1.0",
   "task_id": "resnet50",
-  "task_fingerprint": "sha256:...",
-  "representation": "operator_graph.v1",
-  "features": {"unique_ops": 24, "layer_instances": 54},
-  "source_refs": [{"uri": "...", "sha256": "..."}],
-  "objective": {"id": "edp", "direction": "minimize", "unit": "uJ*cycle"},
-  "constraints": [],
-  "metadata": {"split": "train|validation|test", "family": "..."}
+  "fingerprint": "<64 hex chars>",
+  "representation": "DOSA.unique_layer_multiset.v1",
+  "source_refs": [{"uri": "dosa:dataset/workloads/resnet50/...yaml", "sha256": "<64 hex chars>"}],
+  "graph": {"kind": "unique_operator_multiset", "edges_available": false, "nodes": []},
+  "features": {"unique_layers": 24, "layer_instances": 54},
+  "feature_extractor": "dosa_layer_features.v1",
+  "runtime_bindings": {"layers": []}
 }
 ```
 
-任务内容和外部数据都视为不可信数据。TaskSpec 不得包含可被直接执行的 shell/python 内容。
+优化目标、约束和预算不属于负载固有信息，保存在 ExperimentSpec。当前 DOSA 输入提供唯一层和重复次数，未提供可靠的层间边，因此 v1 不伪造完整算子图依赖。运行绑定可以含当前主机文件路径，但不能参与 Task fingerprint。任务内容和外部数据都视为不可信数据。TaskSpec 不得包含可被直接执行的 shell/python 内容。
 
 ### 4.2 `DesignSpaceSpec`
 
-每个变量需声明 `id`、`type`、`domain`、`unit`、`default`、`condition`（如适用）、`encode/decode` 版本。整个设计空间需声明 `space_id/version`、硬约束、`validate(candidate)` 语义和表示哈希。约束由执行器校验，插件建议的候选不能绕过。
+每个变量需声明 `id`、`type`、`domain`、`unit`、`default`、`condition`（如适用）、`encode/decode` 版本。整个设计空间需声明 `space_id/version`、硬约束、`validate(candidate)` 语义和表示哈希。扩展后可支持整数、实数、枚举或条件变量；当前 v1 实现只支持离散正整数，其他类型由插件明确拒绝。
 
 ### 4.3 搜索方法插件
 
@@ -258,7 +258,7 @@ LLM 响应限定为：
 
 ## 9. 建议实施顺序
 
-1. 先在 GitHub 建私有仓库并设好成员权限、`main` 保护和 Secrets；服务器目录改为该仓库的 clone/worktree。首次导入前排除 runs/data 和凭据，保留代码、配置模板、测试和文档。
+1. 配置 GitHub 成员权限、`main` 保护和 Secrets；服务器目录通过 clone/pull 同步代码。运行数据与凭据继续留在服务器，不进入版本控制。
 2. 固化 API v1 与 manifest/schema 合约，迁移当前随机、GA、BO 和 Timeloop adapter；先确保行为不变、旧结果仍可读。
 3. 为 GA 定制化改造建立独立分支和 baseline，确保每种改动可单独开关和消融。
 4. 增加至少一种不同结构的负载任务，以及更丰富的设计变量；区分外层硬件搜索、内层 mapping 搜索和评估保真度。
@@ -267,4 +267,13 @@ LLM 响应限定为：
 
 ## 10. 当前边界
 
-本设计是工程与研究执行规范，不代表已经实现全部接口或证明方法适配有效。当前 `rsi-demo` 仍是早期 pilot：单一 Gemmini 三参数空间、随机/简化 GA/BO、Timeloop mapper/model。进入多人并行开发前，建议先把本文件中的 API v1 和验收清单转成 schema、合约测试与 GitHub Issue。
+本设计是工程与研究执行规范，不代表已经证明方法适配有效。当前 `rsi-demo` 仍是早期 pilot：单一 Gemmini 三参数空间、随机/简化 GA/BO、Timeloop mapper/model。数据契约 v1 已初步进入运行流程，扩展插件和多人并行实现仍应遵守下面列出的边界和合约测试。
+
+### v1 原型实现状态
+
+- `schemas/` 提供四份 Draft 2020-12 JSON Schema；`rsi_demo/specs.py` 对运行时对象执行核心字段、不变量、单位和完整结果校验。
+- TaskSpec 描述 DOSA 唯一算子层多重集，暂不声称拥有完整计算图依赖。绝对路径放在运行期 `runtime_bindings`；稳定 fingerprint 使用 workload 相对 URI 和源文件 SHA-256。
+- DesignSpaceSpec 对外暴露命名候选；第一版 GA/BO 内部仍使用三元组，控制器和评估记录负责边界转换。这是兼容迁移层。
+- ExperimentSpec 每次运行冻结目标、约束、预算、Task/DesignSpace 指纹、评估协议哈希、策略和 seed。
+- EvaluationRecord 带状态、指标单位、工具成本、保真度和产物引用。失败记录不允许保留部分网络分数。
+- 运行时校验使用标准库实现核心约束；JSON Schema 文件供跨语言和插件作者使用。CI 后续应加入正式 JSON Schema validator 做全量校验。

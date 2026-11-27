@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/design-space-spec.v1.schema.json",
+  "title": "RSI DesignSpaceSpec v1",
+  "type": "object",
+  "required": ["schema_version", "space_id", "fingerprint", "variables", "constraints", "candidate_format"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "space_id": {"type": "string", "minLength": 1},
+    "fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "variables": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "type", "domain", "unit"], "properties": {"id": {"type": "string"}, "type": {"const": "integer"}, "domain": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}}, "unit": {"type": "string"}}}},
+    "constraints": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "variables", "limit", "unit"], "properties": {"id": {"type": "string"}, "kind": {"const": "sum_lte"}, "variables": {"type": "array", "items": {"type": "string"}}, "limit": {"type": "number"}, "unit": {"type": "string"}}}},
+    "candidate_format": {"const": "named_values.v1"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/experiment-spec.v1.schema.json",
+  "title": "RSI ExperimentSpec v1",
+  "type": "object",
+  "required": ["schema_version", "experiment_id", "task_fingerprint", "design_space_fingerprint", "objective", "constraints", "budget", "evaluator_id", "evaluator_protocol_hash", "policy", "seed", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "experiment_id": {"type": "string"},
+    "task_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "design_space_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "objective": {"type": "object", "required": ["id", "direction", "unit", "aggregation"], "properties": {"id": {"const": "edp_uj_cycle"}, "direction": {"const": "minimize"}, "unit": {"const": "uJ*cycle"}, "aggregation": {"type": "string"}}},
+    "constraints": {"type": "array"},
+    "budget": {"type": "object", "required": ["max_candidate_evaluations", "wall_seconds", "verification_reserve"], "properties": {"max_candidate_evaluations": {"type": "integer", "minimum": 2}, "wall_seconds": {"type": "number", "exclusiveMinimum": 0}, "verification_reserve": {"type": "integer", "minimum": 1}}},
+    "evaluator_id": {"type": "string"},
+    "evaluator_protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "policy": {"type": "object"},
+    "seed": {"type": "integer"},
+    "config_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": true
+}

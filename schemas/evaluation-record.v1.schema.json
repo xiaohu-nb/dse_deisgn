@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/evaluation-record.v1.schema.json",
+  "title": "RSI EvaluationRecord v1",
+  "type": "object",
+  "required": ["schema_version", "record_id", "candidate_id", "design_space_fingerprint", "run_id", "experiment_id", "candidate_values", "status", "metrics", "metric_units", "fidelity", "cost", "evaluator_id", "evaluator_version", "evaluator_protocol_hash", "failure_category", "artifact_refs"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "record_id": {"type": "string"},
+    "candidate_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "design_space_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "run_id": {"type": "string"},
+    "experiment_id": {"type": "string"},
+    "candidate_values": {"type": "object", "minProperties": 1},
+    "status": {"enum": ["completed", "failed", "timeout", "invalid", "cancelled"]},
+    "metrics": {"oneOf": [{"type": "object", "required": ["cycles", "energy_uj", "edp_uj_cycle"], "properties": {"cycles": {"type": "number", "exclusiveMinimum": 0}, "energy_uj": {"type": "number", "exclusiveMinimum": 0}, "edp_uj_cycle": {"type": "number", "exclusiveMinimum": 0}}}, {"type": "null"}]},
+    "metric_units": {"oneOf": [{"type": "object", "required": ["cycles", "energy_uj", "edp_uj_cycle"], "properties": {"cycles": {"const": "cycle"}, "energy_uj": {"const": "uJ"}, "edp_uj_cycle": {"const": "uJ*cycle"}}}, {"type": "null"}]},
+    "fidelity": {"type": "string"},
+    "cost": {"type": "object", "required": ["wall_seconds", "mapper_calls", "model_calls"], "properties": {"wall_seconds": {"type": "number", "minimum": 0}, "mapper_calls": {"type": "integer", "minimum": 0}, "model_calls": {"type": "integer", "minimum": 0}}},
+    "evaluator_id": {"type": "string"},
+    "evaluator_version": {"type": "string"},
+    "evaluator_protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "failure_category": {"type": ["string", "null"]},
+    "artifact_refs": {"type": "array", "items": {"type": "object", "required": ["uri", "kind"], "properties": {"uri": {"type": "string"}, "kind": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+  },
+  "allOf": [{"if": {"properties": {"status": {"const": "completed"}}, "required": ["status"]}, "then": {"properties": {"metrics": {"type": "object"}, "failure_category": {"type": "null"}}}, "else": {"properties": {"metrics": {"type": "null"}}}}],
+  "additionalProperties": true
+}

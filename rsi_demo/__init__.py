@@ -1,3 +1,3 @@
-"""RSI DNN design-space exploration demo, version 0.1."""
+"""RSI DNN design-space exploration demo, version 0.2."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

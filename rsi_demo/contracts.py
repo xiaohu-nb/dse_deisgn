@@ -18,7 +18,8 @@ class Evaluator(Protocol):
     protocol: dict
 
     def evaluate(self, task: dict, candidate: Sequence[int], directory,
-                 remaining_seconds: float, chosen_rows: list | None = None) -> dict:
+                 remaining_seconds: float, chosen_rows: list | None = None,
+                 experiment_id: str | None = None) -> dict:
         """Return completed/failed, metrics (or None), native costs and artifacts.
 
         A partial network result must be failed with metrics=None.

@@ -24,19 +24,27 @@ class DeepSeekSelector:
         if not self.api_key:
             raise RuntimeError("DeepSeek key missing; set the configured environment variable")
 
-    def decide(self, task, history, memory, remaining_seconds, max_calls, seed):
+    def decide(self, task, design_space, experiment, history, memory, remaining_seconds, max_calls, seed):
         best = min((r["metrics"]["edp_uj_cycle"] for r in history if r["status"] == "completed"), default=None)
         payload = {
-            "task": {"id": task["id"], "features": task["features"], "scope": task.get("scope", "unspecified")},
-            "objective": "minimize edp_uj_cycle (cycles * energy_uJ)",
-            "budget": {"remaining_search_calls_at_most": max_calls, "remaining_wall_seconds": round(remaining_seconds, 2),
+            "task": {"schema_version": task["schema_version"], "task_id": task["task_id"],
+                     "fingerprint": task["fingerprint"], "representation": task["representation"],
+                     "features": task["features"], "scope": task.get("scope", "unspecified")},
+            "design_space": {"schema_version": design_space["schema_version"], "space_id": design_space["space_id"],
+                             "fingerprint": design_space["fingerprint"], "variables": design_space["variables"],
+                             "constraints": design_space["constraints"],
+                             "candidate_format": design_space["candidate_format"]},
+            "objective": experiment["objective"],
+            "budget": {**experiment["budget"], "remaining_search_calls_at_most": max_calls,
+                       "remaining_wall_seconds": round(remaining_seconds, 2),
                        "verification_reserved_by_executor": True},
-            "observations": [{"candidate": r["candidate"], "status": r["status"],
+            "observations": [{"candidate": r["candidate_values"], "status": r["status"],
                               "edp_uj_cycle": r["metrics"]["edp_uj_cycle"] if r["metrics"] else None,
                               "wall_seconds": r.get("wall_seconds"), "optimizer": r.get("optimizer")}
                              for r in history],
             "incumbent_edp_uj_cycle": best,
-            "memory_candidates": [{"id": x["id"], "candidate": x["candidate"],
+            "memory_candidates": [{"id": x["id"], "candidate": dict(zip(
+                                        [v["id"] for v in design_space["variables"]], x["candidate"])),
                                     "distance": x["distance"], "same_evaluator_protocol": x["same_evaluator_protocol"]}
                                    for x in memory],
             "outer_seed": seed,

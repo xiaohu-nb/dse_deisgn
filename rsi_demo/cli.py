@@ -40,7 +40,7 @@ def main():
         print(json.dumps(import_history(store, config["dosa_root"], ROOT / "data/historical"), indent=2))
     elif args.command == "task":
         task = load_task(config["dosa_root"], args.workload)
-        path = ROOT / "data/tasks" / f'{task["id"]}-{task["fingerprint"][:10]}.json'
+        path = ROOT / "data/tasks" / f'{task["task_id"]}-{task["fingerprint"][:10]}.json'
         write_json(path, task)
         print(json.dumps(task, ensure_ascii=False, indent=2))
     elif args.command == "doctor":
@@ -59,7 +59,7 @@ def main():
             config["budget"]["wall_seconds"] = args.wall_seconds
         evaluator = TimeloopEvaluator(config)
         task = load_task(config["dosa_root"], args.workload)
-        write_json(ROOT / "data/tasks" / f'{task["id"]}-{task["fingerprint"][:10]}.json', task)
+        write_json(ROOT / "data/tasks" / f'{task["task_id"]}-{task["fingerprint"][:10]}.json', task)
         summary = run_session(config, task, evaluator, store, ROOT / "runs", args.mode,
                               config["seed"] if args.seed is None else args.seed, args.memory)
         render_report([summary], pathlib.Path(summary["directory"]) / "report.html", store.all())

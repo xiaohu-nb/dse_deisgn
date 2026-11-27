@@ -15,6 +15,7 @@ from rsi_demo.memory import ExperienceStore
 from rsi_demo.llm_controller import DeepSeekSelector
 from rsi_demo.optimizers import Proposers
 from rsi_demo.space import DesignSpace
+from rsi_demo.specs import make_evaluation_record, make_experiment_spec, validate_task_spec
 from rsi_demo.worker import main as run_worker, parse_stats
 
 
@@ -27,28 +28,35 @@ def row(candidate, score, optimizer="random"):
             "rows": [], "optimizer": optimizer, "mapper_invocations": 1, "model_invocations": 0}
 
 
-TASK = {"id": "unit-only", "features": {"total_macs": 100, "mean_channels": 20, "matrix_fraction": 0},
-        "layers": [{"name": "test"}], "fingerprint": "unit-test"}
+TASK = {"schema_version": "1.0", "id": "unit-only", "task_id": "unit-only",
+        "representation": "DOSA.unique_layer_multiset.v1", "features": {"total_macs": 100,
+        "mean_channels": 20, "matrix_fraction": 0}, "layers": [{"name": "test"}], "fingerprint": "a" * 64}
 
 
 class FakeEvaluator:
     """Only used in unit tests; never registered as a real backend."""
-    protocol_hash = "test-only"
+    protocol_hash = "a" * 64
     protocol = {"test_only": True}
+    name = "fake-test"
 
     def __init__(self, fail=False):
         self.calls = []
         self.fail = fail
 
-    def evaluate(self, task, candidate, directory, remaining_seconds, chosen_rows=None):
+    def evaluate(self, task, candidate, directory, remaining_seconds, chosen_rows=None, experiment_id=None):
         self.calls.append({"candidate": candidate, "verify": chosen_rows is not None})
         if self.fail:
-            return {"status": "failed", "candidate": list(candidate), "metrics": None, "rows": [],
-                    "error": "intentional failure", "mapper_invocations": 1, "model_invocations": 0}
-        result = row(candidate, sum(candidate))
+            result = {"status": "failed", "metrics": None, "rows": [], "error": "intentional failure",
+                      "mapper_invocations": 1, "model_invocations": 0, "wall_seconds": 0.1}
+        else:
+            score = float(sum(candidate))
+            result = {"status": "completed", "metrics": {"cycles": score, "energy_uj": 1.0,
+                      "edp_uj_cycle": score}, "rows": [], "error": None,
+                      "mapper_invocations": 1, "model_invocations": 0, "wall_seconds": 0.1}
         if chosen_rows is not None:
             result.update(mapper_invocations=0, model_invocations=1)
-        return result
+        return make_evaluation_record(result, candidate, DesignSpace(config()), "test-run",
+                                      experiment_id or "test-run", self, chosen_rows is not None)
 
 
 class CoreTests(unittest.TestCase):
@@ -179,7 +187,61 @@ class CoreTests(unittest.TestCase):
             (root / "dataset/workloads/x/b.yaml").write_text(yaml.safe_dump(problem))
             (root / "dataset/workloads/x/layer_count.yaml").write_text("'1_1_1_1_1_1_1_1_1_1_1': 2\n")
             from rsi_demo.task import load_task
-            self.assertEqual(sum(x["count"] for x in load_task(root, "x")["layers"]), 4)
+            loaded = load_task(root, "x")
+            self.assertEqual(sum(x["count"] for x in loaded["layers"]), 4)
+            self.assertEqual(loaded["schema_version"], "1.0")
+            self.assertEqual(loaded["task_id"], "x")
+            self.assertEqual(len(loaded["fingerprint"]), 64)
+            validate_task_spec(loaded)
+            self.assertNotEqual(loaded["fingerprint"], "a" * 64)
+            tampered = dict(loaded, fingerprint="0" * 64)
+            with self.assertRaisesRegex(ValueError, "fingerprint"):
+                validate_task_spec(tampered)
+
+    def test_versioned_specs_and_named_design_candidates(self):
+        cfg = config()
+        space = DesignSpace(cfg)
+        candidate = (16, 32, 64)
+        named = space.candidate_to_dict(candidate)
+        self.assertEqual(named, {"pe_mesh": 16, "scratchpad_kb": 32, "accumulator_kb": 64})
+        self.assertEqual(space.candidate_from_dict(named), candidate)
+        self.assertTrue(space.valid(named))
+        self.assertFalse(space.valid({**named, "unused": 1}))
+        self.assertEqual(space.to_spec()["candidate_format"], "named_values.v1")
+        experiment = make_experiment_spec("run-x", TASK, space.to_spec(), cfg, FakeEvaluator(), "ga", 7)
+        self.assertEqual(experiment["schema_version"], "1.0")
+        self.assertEqual(experiment["task_fingerprint"], TASK["fingerprint"])
+
+    def test_evaluation_record_has_units_cost_and_failure_without_partial_score(self):
+        space = DesignSpace(config())
+        evaluator = FakeEvaluator()
+        with tempfile.TemporaryDirectory() as folder:
+            artifact = pathlib.Path(folder) / "stats.txt"
+            artifact.write_text("cycles fixture")
+            success = make_evaluation_record({"status": "completed", "metrics": {"cycles": 10.0,
+                "energy_uj": 2.0, "edp_uj_cycle": 20.0}, "wall_seconds": 1.2,
+                "mapper_invocations": 3, "model_invocations": 0,
+                "rows": [{"stats_path": str(artifact)}]},
+                (16, 32, 64), space, "r1", "e1", evaluator)
+            self.assertEqual(len(success["artifact_refs"][0]["sha256"]), 64)
+        self.assertEqual(success["metric_units"]["energy_uj"], "uJ")
+        self.assertEqual(success["cost"]["mapper_calls"], 3)
+        self.assertEqual(success["candidate_values"]["pe_mesh"], 16)
+        failed = make_evaluation_record({"status": "failed", "metrics": None,
+            "error": "tool failed", "wall_seconds": 0.2, "rows": []},
+            (16, 32, 64), space, "r1", "e1", evaluator)
+        self.assertIsNone(failed["metrics"])
+        self.assertEqual(failed["failure_category"], "tool_error")
+
+    def test_published_json_schemas_are_valid_json_and_versioned(self):
+        schemas = sorted((ROOT / "schemas").glob("*.schema.json"))
+        self.assertEqual(len(schemas), 4)
+        for path in schemas:
+            with self.subTest(schema=path.name):
+                schema = json.loads(path.read_text())
+                self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+                self.assertIn("schema_version", schema["properties"])
+                self.assertIn("required", schema)
 
     def test_deepseek_schema_and_ranges_are_enforced_without_network(self):
         class Response:
@@ -193,18 +255,28 @@ class CoreTests(unittest.TestCase):
                 return json.dumps({"id": "fake-request", "usage": {"prompt_tokens": 12, "completion_tokens": 4},
                                    "choices": [{"message": {"content": json.dumps(self.value)}}]}).encode()
         cfg = config()
+        captured = []
+        def fake_open(request, **kwargs):
+            captured.append(json.loads(request.data))
+            return Response({"optimizer": "ga", "mutation_rate": 0.35,
+                             "reason": "recent improvement", "expected_risk": "local optimum"})
         with patch.dict("os.environ", {"DEEPSEEK_API_KEY": "test-only"}), \
-             patch("rsi_demo.llm_controller.urllib.request.urlopen", lambda *a, **k: Response({
-                 "optimizer": "ga", "mutation_rate": 0.35, "reason": "recent improvement", "expected_risk": "local optimum"})):
-            decision = DeepSeekSelector(cfg).decide(TASK, [], [], 60, 4, 3)
+             patch("rsi_demo.llm_controller.urllib.request.urlopen", fake_open):
+            decision = DeepSeekSelector(cfg).decide(TASK, DesignSpace(cfg).to_spec(),
+                {"objective": {"id": "edp_uj_cycle"}, "budget": {"wall_seconds": 60}}, [], [], 60, 4, 3)
         self.assertEqual(decision["optimizer"], "ga")
         self.assertEqual(decision["mutation_rate"], 0.35)
         self.assertEqual(decision["llm"]["prompt_tokens"], 12)
+        payload = json.loads(captured[0]["messages"][1]["content"])
+        self.assertEqual(payload["task"]["schema_version"], "1.0")
+        self.assertEqual(payload["design_space"]["variables"][0]["id"], "pe_mesh")
+        self.assertEqual(payload["budget"]["remaining_search_calls_at_most"], 4)
         with patch.dict("os.environ", {"DEEPSEEK_API_KEY": "test-only"}), \
              patch("rsi_demo.llm_controller.urllib.request.urlopen", lambda *a, **k: Response({
                  "optimizer": "ga", "mutation_rate": 2, "reason": "bad", "expected_risk": "bad"})):
             with self.assertRaises(RuntimeError):
-                DeepSeekSelector(cfg).decide(TASK, [], [], 60, 4, 3)
+                DeepSeekSelector(cfg).decide(TASK, DesignSpace(cfg).to_spec(),
+                    {"objective": {"id": "edp_uj_cycle"}, "budget": {"wall_seconds": 60}}, [], [], 60, 4, 3)
 
     def test_missing_api_key_never_uses_secret_or_starts_request(self):
         cfg = config()
