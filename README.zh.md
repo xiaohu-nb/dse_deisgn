@@ -6,6 +6,8 @@
 
 多人协作、GitHub 工作流、插件 API/manifest、LLM 参数边界和实验验收规范见 [`docs/engineering-design.zh.md`](docs/engineering-design.zh.md)。
 
+两位成员如何拆分 GA/BO 适配工作见 [`docs/student-task-plan.zh.md`](docs/student-task-plan.zh.md)。
+
 ## 已实现的闭环
 
 ```mermaid
