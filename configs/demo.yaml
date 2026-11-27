@@ -1,0 +1,31 @@
+dosa_root: /data6/user21312216/dosa
+objective: edp_uj_cycle
+space:
+  pe: [8, 16, 32, 64, 128]
+  scratchpad_kb: [16, 32, 64, 128, 256, 512, 866]
+  accumulator_kb: [16, 32, 64, 128, 256, 512, 1569]
+constraints:
+  max_total_memory_kb: 4096
+evaluator:
+  name: timeloop
+  mapper_algorithm: random
+  mapping_samples: 2
+  threads: 1
+  call_timeout_seconds: 12
+budget:
+  max_architecture_evaluations: 8
+  wall_seconds: 240
+  verification_reserve: 1
+controller:
+  batch_size: 2
+  min_relative_improvement: 0.01
+  failure_threshold: 0.5
+seed: 3
+llm:
+  provider: deepseek
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0
+  max_tokens: 256
+  timeout_seconds: 12

@@ -1,0 +1,78 @@
+import argparse
+import json
+import pathlib
+import sys
+
+import yaml
+
+from .common import ROOT, write_json
+from .controller import run_session
+from .evaluators import TimeloopEvaluator
+from .memory import ExperienceStore, import_history
+from .optimizers import REGISTRY
+from .report import render_report
+from .space import DesignSpace
+from .task import load_task
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Explainable RSI DNN hardware DSE pilot")
+    parser.add_argument("--config", default=str(ROOT / "configs/demo.yaml"))
+    subs = parser.add_subparsers(dest="command", required=True)
+    subs.add_parser("doctor")
+    subs.add_parser("import-history")
+    task_parser = subs.add_parser("task")
+    task_parser.add_argument("--workload", default="conv_test")
+    run = subs.add_parser("run")
+    run.add_argument("--workload", default="resnet50")
+    run.add_argument("--mode", choices=["adaptive", "llm", "random", "ga", "bo"], default="adaptive")
+    run.add_argument("--seed", type=int)
+    run.add_argument("--memory", action="store_true")
+    run.add_argument("--max-evals", type=int)
+    run.add_argument("--wall-seconds", type=float)
+    report = subs.add_parser("report")
+    report.add_argument("--output", default=str(ROOT / "reports/dashboard.html"))
+    subs.add_parser("memory")
+    args = parser.parse_args()
+    config = yaml.safe_load(pathlib.Path(args.config).read_text())
+    store = ExperienceStore(ROOT / "data/experience.sqlite")
+    if args.command == "import-history":
+        print(json.dumps(import_history(store, config["dosa_root"], ROOT / "data/historical"), indent=2))
+    elif args.command == "task":
+        task = load_task(config["dosa_root"], args.workload)
+        path = ROOT / "data/tasks" / f'{task["id"]}-{task["fingerprint"][:10]}.json'
+        write_json(path, task)
+        print(json.dumps(task, ensure_ascii=False, indent=2))
+    elif args.command == "doctor":
+        space = DesignSpace(config)
+        evaluator = TimeloopEvaluator(config)
+        import sklearn
+        import numpy
+        print(json.dumps({"python": sys.version, "feasible_architectures": len(space.candidates),
+                          "evaluator_hash": evaluator.protocol_hash, "optimizers": REGISTRY,
+                          "environment": {"sklearn": sklearn.__version__, "numpy": numpy.__version__, "pyyaml": yaml.__version__},
+                          "protocol": evaluator.protocol}, indent=2))
+    elif args.command == "run":
+        if args.max_evals is not None:
+            config["budget"]["max_architecture_evaluations"] = args.max_evals
+        if args.wall_seconds is not None:
+            config["budget"]["wall_seconds"] = args.wall_seconds
+        evaluator = TimeloopEvaluator(config)
+        task = load_task(config["dosa_root"], args.workload)
+        write_json(ROOT / "data/tasks" / f'{task["id"]}-{task["fingerprint"][:10]}.json', task)
+        summary = run_session(config, task, evaluator, store, ROOT / "runs", args.mode,
+                              config["seed"] if args.seed is None else args.seed, args.memory)
+        render_report([summary], pathlib.Path(summary["directory"]) / "report.html", store.all())
+        print(json.dumps({"directory": summary["directory"], "status": summary["status"],
+                          "calls": summary["architecture_calls"], "seconds": summary["wall_seconds"]}, indent=2))
+        return 0 if summary["status"] == "completed_verified" else 2
+    elif args.command == "memory":
+        print(json.dumps(store.all(), ensure_ascii=False, indent=2))
+    elif args.command == "report":
+        summaries = [json.loads(p.read_text()) for p in sorted((ROOT / "runs").glob("*/summary.json"))]
+        print(render_report(summaries, args.output, store.all()))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

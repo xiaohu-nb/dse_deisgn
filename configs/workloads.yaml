@@ -1,0 +1,6 @@
+# Initial task catalogue. All are pilot tasks, not a held-out benchmark.
+tasks:
+  - {id: conv_test, family: convolution_smoke, source: dosa, split: pilot}
+  - {id: resnet50, family: residual_cnn, source: dosa, split: historical_pilot}
+  - {id: resnext50_32x4d, family: grouped_residual_cnn, source: dosa, split: historical_pilot}
+  - {id: rnnt, family: lowered_recurrent_operator_shapes, source: dosa, split: pilot}

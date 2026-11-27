@@ -1,0 +1,4 @@
+# Reuse the existing server conda dosa environment; do not reinstall DOSA.
+numpy
+scikit-learn
+PyYAML
