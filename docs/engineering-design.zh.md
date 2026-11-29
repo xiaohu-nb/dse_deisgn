@@ -84,7 +84,11 @@ flowchart LR
   P --> O[Optimizer Plugins]
   O -->|candidate + proposal metadata| X[Execution and Budget Manager]
   X --> D[DesignSpace validation]
-  D --> E[Evaluator Plugins]
+  D --> Q{Evaluation policy}
+  Q -->|timeloop_only| E[Timeloop evaluator]
+  Q -->|surrogate_screen_then_timeloop| S[Surrogate predictor + promotion policy]
+  S -->|promoted candidates| E
+  S -->|PredictionRecord + screen event| X
   E -->|EvaluationRecord + artifacts| X
   X --> O
   X --> M
@@ -97,6 +101,8 @@ flowchart LR
 - `DesignSpace`：声明变量、编码、合法性、约束、资源估计和候选解码。变量可为整数、实数、枚举或条件变量。
 - `OptimizerPlugin`：只在已声明的设计空间提案；消费有效/失败观测；持有可序列化私有状态。
 - `EvaluatorPlugin`：声明后端能力、输入表示、输出指标、保真度、成本单位和验证方式；返回结构化记录及产物引用。
+- `SurrogatePredictor`：用已完成的真实评估训练/加载近似模型，输出带不确定度和训练来源的预测；预测不是 EvaluationRecord，也不能直接更新真实 incumbent。
+- `PromotionPolicy`：决定哪些候选晋级到 Timeloop、哪些暂缓，以及抽样审计多少暂缓点；RSI 策略层可以在注册的保真度流水线中选择并调节其受限参数。
 - `PolicyController`：选择方法/评估后端、设置允许的插件参数、分配预算、切换或停止。LLM 是此层的可选策略实现。
 - `ExecutionManager`：唯一能够启动工具并扣减预算的模块；强制超时、并发上限、约束和失败归因。
 - `ExperienceStore`：存储经过来源标记的任务、策略、评估结果和候选经验，支持检索与冻结数据切分。
@@ -163,6 +169,53 @@ class EvaluatorPlugin:
 
 必需字段：`candidate_id`、`status`、`metrics`（失败时为空）、`failure_category`、`fidelity`、`wall_seconds`、各工具调用数、估算成本、`evaluator_id/version`、`protocol_hash`、产物 URI/哈希、时间和运行 ID。部分网络结果不能伪装成完整候选得分；若支持部分结果，必须单独标记，不能混入 incumbent 排名。
 
+### 4.6 代理预测与晋级记录
+
+代理模型是**可选的低保真筛选组件**，不是 Timeloop 的替代物。当前增加独立的 `PredictionRecord`，不要把估算值写进 `EvaluationRecord.metrics`：
+
+```json
+{
+  "schema_version": "1.0",
+  "prediction_id": "pred-...",
+  "run_id": "...",
+  "candidate_id": "<64 hex chars>",
+  "candidate_values": {"pe_mesh": 32, "scratchpad_kb": 256, "accumulator_kb": 512},
+  "model": {"id": "layer_cost_ensemble", "version": "0.1", "artifact_sha256": "<64 hex chars>"},
+  "training_snapshot_sha256": "<64 hex chars>",
+  "evaluator_protocol_hash": "<64 hex chars>",
+  "prediction": {"edp_uj_cycle": {"p10": 1.0, "p50": 1.4, "p90": 2.1, "unit": "uJ*cycle"}},
+  "latency_seconds": 0.02
+}
+```
+
+对应 `PredictionRecord` 只保存预测值、区间/不确定度、模型制品哈希、训练数据快照哈希、目标 evaluator protocol hash、设计空间 fingerprint 和推理成本。单独的 `ScreeningDecision` 事件记录候选是晋级、暂缓还是审计抽样，以及规则/阈值和原因。真实 EDP incumbent、方法 tell 和最终报告只使用 `EvaluationRecord.status=completed` 的 Timeloop 结果。
+
+接口建议：
+
+```python
+class SurrogatePredictor:
+    manifest: dict
+    def predict(self, task_spec, candidate_values, context) -> dict: ...
+
+class PromotionPolicy:
+    manifest: dict
+    def select(self, proposals, predictions, incumbent, budget) -> dict: ...
+```
+
+不要把筛选写进 optimizer 或 Timeloop evaluator：optimizer 提候选，predictor 估算，promotion policy 晋级，ExecutionManager 扣预算并调用 Timeloop。这样可比较同一候选集在 `timeloop_only` 和 `surrogate_screen_then_timeloop` 下的效果。
+
+### 4.7 代理筛选的数据和晋级规则
+
+- **训练来源**：只使用完整成功的 Timeloop EvaluationRecord；严格匹配 evaluator protocol hash、DesignSpace fingerprint、Task representation 和指标单位。历史 DOSA T1/T2 分数不能直接充当新协议标签。
+- **训练划分**：跨任务模型按 workload family 分组留出，禁止把同一个 workload 的不同层或 seed 随机拆到训练集和测试集两边。单任务 warm-up 模型也要保留从未用于拟合的真实候选用于校准。
+- **输入/输出**：v1 可先做每层 cost model，输入层形状/stride、硬件命名变量和 mapper 设置，预测 cycles 与 energy；按真实 count 聚合预测网络 EDP。不得声称覆盖层间依赖、融合或端到端延迟。候选空间很小时，也可做任务级模型，但要报告适用任务范围。
+- **冷启动**：没有可用同协议数据时先走 Timeloop-only DOE warm-up，覆盖设计空间；禁止让模型对完全无标签任务直接大量硬筛。
+- **晋级**：首版只做排序/降级，保留预测最优、预测不确定/分歧高、全局随机探索三类候选；暂缓候选按一定比例用 Timeloop 抽查。等 hold-out 校准通过后，才允许按保守置信界拒绝明显劣于 incumbent 的点。
+- **失效保护**：持续监控晋级候选排序误差、筛掉集合的随机审计 false-negative、Timeloop 真值相对误差和候选分布漂移。超出阈值、模型缺失/不兼容或审计漏掉优秀候选时，自动降级到 Timeloop-only 并记录原因。
+- **训练更新**：在线新真值可以进入下一版训练快照，但每次模型版本必须冻结数据 fingerprint、训练代码/参数和校准集；不要在同一个 held-out 测试集上反复调阈值。
+
+这里应分开两个决策：LLM/RSI 选择是否启用注册的筛选流水线及其安全参数；确定性的 PromotionPolicy 对每批候选作实际晋级。LLM 不直接把预测值当真，也不能把 Timeloop 验证预算设为零。
+
 ## 5. Manifest 与 LLM 暴露参数
 
 每个插件在 `plugins/<kind>/<plugin_id>/manifest.yaml` 注册：
@@ -176,7 +229,7 @@ capabilities:
   variable_types: [integer, real, categorical, conditional]
   objectives: [single_objective]
   constraints: [discrete_feasibility]
-  fidelities: [timeloop_mapper]
+  fidelities: [timeloop_mapper, surrogate_prediction]
 parameters:
   mutation_rate:
     type: number
@@ -207,6 +260,8 @@ LLM 响应限定为：
   "optimizer_id": "ga_mixed_space",
   "optimizer_version": "1.0.0",
   "parameters": {"mutation_rate": 0.45, "population_size": 8},
+  "evaluation_strategy": "timeloop_only|surrogate_screen_then_timeloop",
+  "promotion_parameters": {"exploration_fraction": 0.2, "audit_rate": 0.1},
   "budget_share": 0.25,
   "decision": "continue|switch|stop",
   "reason": "...",
@@ -214,7 +269,7 @@ LLM 响应限定为：
 }
 ```
 
-严格拒绝未知方法、未注册版本、越界值、不兼容参数或剩余预算无法满足的批量请求。LLM 不得设置 objective、硬约束、仿真输入、最大总预算、文件路径或执行命令。每次决策记录模型标识、prompt 摘要哈希、token 数、延迟、schema 校验结果和 fallback 情况；不得记录 API key。策略执行失败时回退到可复现的规则策略。
+严格拒绝未知方法、未注册版本、越界值、不兼容参数或剩余预算无法满足的批量请求。LLM 可在已注册的 `timeloop_only` 与 `surrogate_screen_then_timeloop` 流水线间选择，并设置有界的探索/审计比例；它不能生成模型、直接删除候选或覆写筛选器的安全底线。LLM 不得设置 objective、硬约束、仿真输入、最大总预算、文件路径或执行命令。每次决策记录模型标识、prompt 摘要哈希、token 数、延迟、schema 校验结果和 fallback 情况；不得记录 API key。策略执行失败时回退到可复现的规则策略。
 
 ## 6. 学生任务拆分建议
 
@@ -248,7 +303,7 @@ LLM 响应限定为：
 
 1. **插件正确性**：合法性、约束、单位、异常和确定性测试。
 2. **同任务优化能力**：多 seed 对比 random、原始算法、定制算法，使用相同评估预算和协议。
-3. **策略选择能力**：比较固定方法、规则 selector、简单 bandit/元学习基线和 LLM selector；报告任意预算下的 best-so-far 曲线、regret、成功率、时间及 token/工具成本。
+3. **策略选择能力**：比较固定方法、规则 selector、简单 bandit/元学习基线和 LLM selector；另对比 Timeloop-only 与代理筛选流水线。报告任意预算下的 best-so-far 曲线、regret、成功率、时间、训练/推理成本、Timeloop 调用数和筛选 false-negative rate。
 4. **跨任务迁移**：按模型家族或 workload 家族留出测试任务。经验库在测试前冻结；测试结果不能回流后仍被用于声称首次迁移成功。
 5. **递归更新**：候选 policy 保存为新版本，在固定 regression suite、验证任务和安全预算上评估；达标才晋级，不达标回滚。测试集保持封存。
 
@@ -260,10 +315,11 @@ LLM 响应限定为：
 
 1. 配置 GitHub 成员权限、`main` 保护和 Secrets；服务器目录通过 clone/pull 同步代码。运行数据与凭据继续留在服务器，不进入版本控制。
 2. 固化 API v1 与 manifest/schema 合约，迁移当前随机、GA、BO 和 Timeloop adapter；先确保行为不变、旧结果仍可读。
-3. 为 GA 定制化改造建立独立分支和 baseline，确保每种改动可单独开关和消融。
-4. 增加至少一种不同结构的负载任务，以及更丰富的设计变量；区分外层硬件搜索、内层 mapping 搜索和评估保真度。
-5. 运行多 seed 固定方法与自适应方法对照，确定策略选择是否有可重复的收益区间。
-6. 最后才把 DeepSeek 接入 RSI Policy Controller；先做离线 replay 和 shadow mode，再开放在线选择。需要轮换已在聊天中暴露的旧 API key，并用环境变量/Secrets 提供新 key。
+3. 为 GA/BO 定制化改造建立固定基线，分别验证方法内部适配。
+4. 先测一次当前 245 点设计空间的全 Timeloop sweep 成本，建立更可靠的单任务最优参考。
+5. 再建立同协议 DOE 数据集与保留校准集，离线训练/校准代理模型；先回放 screening，不让模型在线丢弃候选。
+6. 离线 false-negative 和校准通过后，实现 `surrogate_screen_then_timeloop`，与 Timeloop-only 在相同总墙钟/调用成本下比较，并审计被暂缓候选。
+7. 最后才让规则/DeepSeek RSI Controller 选择是否启用该流水线；先 shadow mode，再在线晋级。
 
 ## 10. 当前边界
 
@@ -271,9 +327,10 @@ LLM 响应限定为：
 
 ### v1 原型实现状态
 
-- `schemas/` 提供四份 Draft 2020-12 JSON Schema；`rsi_demo/specs.py` 对运行时对象执行核心字段、不变量、单位和完整结果校验。
+- `schemas/` 提供四份已进入运行时的 Draft 2020-12 数据契约，以及一份仅供设计的 PredictionRecord schema；`rsi_demo/specs.py` 暂未校验代理预测记录。
 - TaskSpec 描述 DOSA 唯一算子层多重集，暂不声称拥有完整计算图依赖。绝对路径放在运行期 `runtime_bindings`；稳定 fingerprint 使用 workload 相对 URI 和源文件 SHA-256。
 - DesignSpaceSpec 对外暴露命名候选；第一版 GA/BO 内部仍使用三元组，控制器和评估记录负责边界转换。这是兼容迁移层。
 - ExperimentSpec 每次运行冻结目标、约束、预算、Task/DesignSpace 指纹、评估协议哈希、策略和 seed。
 - EvaluationRecord 带状态、指标单位、工具成本、保真度和产物引用。失败记录不允许保留部分网络分数。
+- `PredictionRecord` schema 已作为代理策略的设计接口发布；surrogate predictor、晋级筛选器和在线回退目前尚未实现。真实评估记录与模型预测保持分离。
 - 运行时校验使用标准库实现核心约束；JSON Schema 文件供跨语言和插件作者使用。CI 后续应加入正式 JSON Schema validator 做全量校验。

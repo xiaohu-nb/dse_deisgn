@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/prediction-record.v1.schema.json",
+  "title": "RSI PredictionRecord v1",
+  "description": "Approximate surrogate output. Never a ground-truth EvaluationRecord.",
+  "type": "object",
+  "required": ["schema_version", "prediction_id", "run_id", "candidate_id", "design_space_fingerprint", "candidate_values", "model", "training_snapshot_sha256", "evaluator_protocol_hash", "predictions", "latency_seconds"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "prediction_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "candidate_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "design_space_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "candidate_values": {"type": "object", "minProperties": 1},
+    "model": {"type": "object", "required": ["id", "version", "artifact_sha256"], "properties": {"id": {"type": "string"}, "version": {"type": "string"}, "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}},
+    "training_snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evaluator_protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "predictions": {"type": "object", "minProperties": 1, "properties": {
+      "cycles": {"$ref": "#/$defs/interval"},
+      "energy_uj": {"$ref": "#/$defs/interval"},
+      "edp_uj_cycle": {"$ref": "#/$defs/interval"}
+    }, "additionalProperties": false},
+    "uncertainty": {"type": "object", "properties": {"method": {"type": "string"}, "calibrated": {"type": "boolean"}, "coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1}}},
+    "latency_seconds": {"type": "number", "minimum": 0}
+  },
+  "additionalProperties": false,
+  "$defs": {"interval": {"type": "object", "required": ["p10", "p50", "p90", "unit"], "properties": {"p10": {"type": "number", "exclusiveMinimum": 0}, "p50": {"type": "number", "exclusiveMinimum": 0}, "p90": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string"}}, "additionalProperties": false}}
+}

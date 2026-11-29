@@ -30,9 +30,10 @@ flowchart LR
 - **Controller**：先两次随机预热；有少量可行解时 GA；四个有效观测后尝试 BO；后续按最近一批进展选择局部开发或不确定性探索；近期失败率高则回到随机。GA 变异强度随阶段调整。每一步保存状态、理由、候选和参数。这里的规则本身是人工设计的初始策略，尚不会自动重写规则。
 - **预算适配**：根据最近真实耗时估计墙钟预算还能容纳多少次评估；预计不足两次时优先使用已知可行区域的低变异 GA 提案，并保留最终复核时间。该估计不保证下一次调用能完成，执行器仍强制超时。
 - **Evaluator**：生成 DOSA Gemmini YAML，调用真实的 `timeloop-mapper` 进程。每个外层硬件候选在每个唯一层内部继续搜索 mapping（当前 `search-size=2`），并记录 cycles、Energy (uJ) 与 mapping 文件；网络分数按层重复次数聚合。最后用 `timeloop-model` 重放最优候选保存的 mapping。每层独立选择 mapping，不保证整个网络 EDP 的全局最优。
+- **可选代理筛选（设计中，尚未实现）**：策略层未来可选 `timeloop_only` 或 `surrogate_screen_then_timeloop`。代理只预测和排序，保留不确定性探索及被暂缓点的 Timeloop 抽查；真实 incumbent 和经验标签仍只来自 Timeloop。没有同协议训练数据或预测失准时回退 Timeloop-only。
 - **ExperienceStore**：SQLite 保存历史证据、每条路径、可复用架构与待验证经验。任务距离用于检索；历史分数不会作为新协议的训练数据。检索到的架构只占一次初始化，后续保留全局探索，相当于弱先验。当前不从单次路径的“方法贡献”推断哪种方法更优。
 - **Reports**：离线 HTML 汇总目标曲线、策略切换理由、调用成本、复核状态与经验来源。
-- **版本化契约**：`schemas/` 提供 TaskSpec、DesignSpaceSpec、ExperimentSpec、EvaluationRecord 的 JSON Schema v1；运行时在 `rsi_demo/specs.py` 执行核心不变量校验。每次 run 保存四份对象快照，记录协议指纹、候选命名值、指标单位、调用成本和产物引用。旧的 tuple candidate 与字段别名暂时保留，供 v0.1 优化器和历史报告兼容。
+- **版本化契约**：`schemas/` 提供 TaskSpec、DesignSpaceSpec、ExperimentSpec、EvaluationRecord 的 JSON Schema v1；另有尚未进入运行时的 PredictionRecord schema。运行时在 `rsi_demo/specs.py` 校验真实实验对象。旧的 tuple candidate 与字段别名暂时保留，供 v0.1 优化器和历史报告兼容。
 
 ## 使用
 
@@ -76,6 +77,8 @@ bash run.sh run --mode llm --seed 0 --max-evals 4 --wall-seconds 180
 
 每个 run 另保存 `task_spec.json`、`design_space_spec.json`、`experiment_spec.json`；每次评估的 `evaluation.json` 是带 schema 版本的 EvaluationRecord。Task fingerprint 只由 workload 相对 URI 和源文件 SHA-256 组成，不包含服务器绝对路径；`runtime_bindings` 仅用于当前主机调用 DOSA。
 
+代理筛选设计、PredictionRecord、晋级/审计规则和失效保护见 [`docs/engineering-design.zh.md`](docs/engineering-design.zh.md) 的 4.6–4.7 节。当前 245 点硬件空间尚不大；先测全 Timeloop sweep 成本。如果几十分钟可穷举，筛选模型的训练/校准开销可能不划算。代理策略更适合更大设计空间、昂贵 mapping、跨多个 workload 复用模型的场景。
+
 ## 预算和评估协议
 
 `max_architecture_evaluations` **包含失败和最终复核**。默认最多 7 次搜索 + 1 次复核。墙钟预算覆盖决策、原生调用、失败和复核，预留 30% 或估计复核所需时间中的较小值。启动开销、进程清理和写盘存在小量超时误差。架构评估可以包含多个层的原生调用，所以同时记录 mapper/model 调用数。禁止用原生调用数假装内部 mapping 尝试数。
@@ -108,7 +111,7 @@ DOSA 梯度优化同时改变硬件与 mapping，不能直接伪装为这里的�
 
 ### LLM 控制器设计
 
-- **职责**：读版本化 TaskSpec、DesignSpaceSpec、ExperimentSpec 摘要、当前观测、可行历史候选和剩余预算，选择 `random` / `ga` / `bo` 及少量注册参数。候选以命名变量提供；前两次冷启动观测和最终 verification 由执行器固定，控制器无权覆写。
+- **职责**：当前实现只选择 `random` / `ga` / `bo`。设计上未来可读版本化 TaskSpec、DesignSpaceSpec、ExperimentSpec、预测校准状态和剩余预算，选择优化器及已注册的评估策略；当前尚未暴露 surrogate 选项。前置 DOE 和最终 verification 由执行器固定，控制器无权覆写。
 - **安全边界**：结构化 JSON、严格字段白名单、搜索方法枚举、GA 变异率 `0.1..0.8`、BO beta `0.5..3.0`。候选架构仍由本地提案器在合法离散空间生成；自然语言理由不会被执行。LLM 超时、拒答或格式错误时回退规则控制器。
 - **预算**：prompt/completion token、请求耗时、模型、请求 id、prompt 哈希和选择结果写入本次决策事件；密钥不记录。请求耗时计入总墙钟预算。Token 价格取决于模型定价且可能变化，按 token 记录，汇总金额由固定版本价格表另算，不写死在实验协议里。
 - **对照**：相同工作负载、硬件空间、外层 seed、仿真预算和 evaluator hash 下比较规则控制器与 LLM 控制器；随机、GA、BO 作为固定方法基线。再做 LLM 有/无经验检索消融。跨任务按模型家族留出，避免经验泄漏。
