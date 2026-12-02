@@ -84,6 +84,7 @@ class ExperienceStore:
                    "source": summary["directory"], "created_at": now()}
         if "rsi_actions" in summary:
             payload["strategy_experience"] = {
+                "run_purpose": summary.get("run_purpose", "search_experiment"),
                 "status": "candidate_unvalidated", "policy": summary["rsi_policy"],
                 "workflow_id": summary["workflow_spec"]["workflow_id"],
                 "final_revision": summary["workflow_spec"]["workflow_revision"],

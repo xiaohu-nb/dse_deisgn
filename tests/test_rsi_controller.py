@@ -134,8 +134,8 @@ class FiniteControllerTests(unittest.TestCase):
         result = gate.apply(make_action(gate.executor.workflow, context["workflow_state"], 1, "switch",
                                        {"target_stage": "bayesian"}), context)
         self.assertEqual(result["effect"], "switch")
-        gate.executor.stop_stage("genetic")
-        gate.executor.start_stage("bayesian")
+        self.assertEqual(gate.executor.stage_status, {"genetic": "stopped", "bayesian": "running", "verify": "pending"})
+        self.assertEqual(gate.executor.next_search_stage(), "bayesian")
         self.assertEqual(gate.executor.ledger.snapshot(), before)
         new_context = gate.context("bayesian", records, context["workflow_state"], space)
         self.assertNotIn("reallocate", new_context["allowed_actions"])
@@ -150,10 +150,144 @@ class FiniteControllerTests(unittest.TestCase):
         gate.apply(action, context)
         with self.assertRaisesRegex(ValueError, "duplicate"):
             gate.apply(action, context)
+        context = self.context(gate, records, space)
+        action = make_action(gate.executor.workflow, context["workflow_state"], 2)
         token = gate.executor.ledger.reserve("genetic")
         with self.assertRaisesRegex(ValueError, "stale budget"):
             gate.apply({**action, "action_id": "action-2"}, context)
         gate.executor.ledger.release(token)
+
+    def test_direct_executor_stop_closes_future_search_but_allows_incumbent_verification(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        incumbent = executor.incumbent
+        events = []
+        executor.on_event = events.append
+        outcome = executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "stop"), context)
+        self.assertEqual(outcome["effect"], "stop")
+        self.assertEqual(executor.stage_status, {"genetic": "stopped", "bayesian": "skipped", "verify": "pending"})
+        self.assertIsNone(executor.next_search_stage())
+        for stage_id in ("genetic", "bayesian"):
+            self.assertIsNone(executor.ledger.reserve(stage_id))
+            with self.assertRaises(ValueError):
+                executor.propose(stage_id)
+        self.assertEqual(executor.incumbent, incumbent)
+        self.assertEqual([e["type"] for e in events], ["workflow_revision", "action_applied"])
+        self.assertEqual(events[0]["stage_status"], executor.stage_status)
+        self.assertEqual(executor.ledger.snapshot()["spent"], 2)
+        verification = executor.evaluate(TASK, "verify", FakeEvaluator(), incumbent["candidate"],
+                                         "unused", 10, "rsi-test", chosen_rows=incumbent["rows"])
+        self.assertEqual(verification["status"], "completed")
+        self.assertEqual(executor.ledger.snapshot()["spent"], 3)
+
+    def test_direct_executor_modify_changes_real_proposer_parameters(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "modify",
+                                          {"parameters": {"mutation_rate": 0.7}}), context)
+        from rsi_demo.optimizers import Proposers
+        original = Proposers.ask
+        observed = []
+        def observe(proposer, method, history, mutation_rate, acquisition_beta):
+            observed.append((method, len(history), mutation_rate))
+            return original(proposer, method, history, mutation_rate, acquisition_beta)
+        with patch.object(Proposers, "ask", observe):
+            executor.propose("genetic")
+        self.assertEqual(observed, [("ga", 2, 0.7)])
+
+    def test_executor_recomputes_permissions_ignoring_forged_allowed_actions(self):
+        gate, records, space = self.setup_gate()
+        context = self.context(gate, records, space)
+        executor = gate.executor
+        executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "modify",
+                                          {"parameters": {"mutation_rate": 0.25}}), context)
+        context = self.context(gate, records, space)
+        context["allowed_actions"].append("reinitialize")
+        context["stage_evaluations"] = 500
+        with self.assertRaisesRegex(ValueError, "authoritative"):
+            executor.apply_action(make_action(executor.workflow, context["workflow_state"], 2, "reinitialize",
+                                              {"strategy": "global_random", "initial_candidates": 1}), context)
+        self.assertEqual(executor.workflow["stages"][0]["epoch"]["index"], 0)
+
+    def test_action_commit_rejects_racing_reservation_without_partial_mutation(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        before = copy.deepcopy(executor.workflow)
+        commit = executor.ledger.commit_action
+        tokens = []
+        def raced(*args):
+            tokens.append(executor.ledger.reserve("genetic"))
+            return commit(*args)
+        with patch.object(executor.ledger, "commit_action", raced), self.assertRaisesRegex(ValueError, "stale budget"):
+            executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "reallocate",
+                {"source_stage": "genetic", "target_stage": "bayesian", "amount": 1}), context)
+        self.assertEqual(executor.workflow, before)
+        self.assertEqual(executor.action_history, [])
+        self.assertEqual(executor.ledger.stage_limits, {"genetic": 6, "bayesian": 5, "verify": 1})
+        executor.ledger.release(tokens[0])
+
+    def test_executor_rejects_actions_while_native_call_is_active(self):
+        import threading
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        entered, release = threading.Event(), threading.Event()
+        class Blocking(FakeEvaluator):
+            def evaluate(self, *args, **kwargs):
+                entered.set()
+                if not release.wait(10):
+                    raise RuntimeError("test worker timed out")
+                return super().evaluate(*args, **kwargs)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            running = pool.submit(executor.evaluate, TASK, "genetic", Blocking(), (64, 32, 64), "unused", 10, "rsi-test")
+            self.assertTrue(entered.wait(5))
+            try:
+                with self.assertRaisesRegex(ValueError, "busy"):
+                    executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "stop"), context)
+            finally:
+                release.set()
+            self.assertEqual(running.result()["status"], "completed")
+        self.assertEqual(executor.workflow["workflow_revision"], 0)
+
+    def test_recording_failure_after_commit_is_fatal_not_a_rejected_action(self):
+        from rsi_demo.executor_actions import ActionPersistenceError
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        def broken_recorder(event):
+            raise ValueError("injected write failure")
+        executor.on_event = broken_recorder
+        with self.assertRaises(ActionPersistenceError):
+            executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "reallocate",
+                {"source_stage": "genetic", "target_stage": "bayesian", "amount": 1}), context)
+        self.assertEqual(executor.workflow["workflow_revision"], 1)
+        self.assertEqual(executor.ledger.stage_limits["genetic"], 5)
+        self.assertEqual(len(executor.action_history), 1)
+
+    def test_next_stage_reads_live_reallocated_budget_and_rejects_closed_transfers(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "reallocate",
+            {"source_stage": "genetic", "target_stage": "bayesian", "amount": 4}), context)
+        self.assertEqual(executor.next_search_stage(), "bayesian")
+        self.assertEqual(executor.stage_status["genetic"], "completed")
+        self.assertIsNone(executor.ledger.reserve("genetic"))
+        with self.assertRaisesRegex(ValueError, "closed"):
+            executor.ledger.reallocate("bayesian", "genetic", 1)
+
+    def test_verification_rejects_unmeasured_candidate_after_stop(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1, "stop"), context)
+        with self.assertRaisesRegex(ValueError, "measured incumbent"):
+            executor.evaluate(TASK, "verify", FakeEvaluator(), (128, 32, 64), "unused", 10,
+                              "rsi-test", chosen_rows=[])
+        self.assertEqual(executor.ledger.spent["verify"], 0)
 
     def test_cooldown_and_restart_cap_masks_actions(self):
         gate, records, space = self.setup_gate()
@@ -234,6 +368,27 @@ class FiniteControllerTests(unittest.TestCase):
                     self.assertEqual(replayed["workflow_state"], event["state"])
             self.assertEqual(len(list((pathlib.Path(result["directory"])/"workflow_revisions").glob("*.json"))),
                              result["workflow_spec"]["workflow_revision"] + 1)
+
+    def test_closed_stage_cannot_complete_with_reserved_work(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        token = executor.ledger.reserve("genetic")
+        with self.assertRaisesRegex(ValueError, "reserved or active"):
+            executor.complete_stage("genetic")
+        self.assertEqual(executor.stage_status["genetic"], "running")
+        executor.ledger.release(token)
+        executor.complete_stage("genetic")
+        self.assertIsNone(executor.ledger.reserve("genetic"))
+
+    def test_executor_rejects_context_after_continue_even_without_revision_change(self):
+        gate, records, space = self.setup_gate()
+        executor = gate.executor
+        context = self.context(gate, records, space)
+        executor.apply_action(make_action(executor.workflow, context["workflow_state"], 1), context)
+        with self.assertRaisesRegex(ValueError, "stale RSI action"):
+            executor.apply_action(make_action(executor.workflow, context["workflow_state"], 2), context)
+        self.assertEqual(executor.workflow["workflow_revision"], 0)
+        self.assertEqual(len(executor.action_history), 1)
 
     def test_invalid_policy_falls_back_without_consuming_extra_evaluations(self):
         class Invalid:
@@ -336,9 +491,9 @@ class FiniteControllerTests(unittest.TestCase):
         class Clock:
             current = 0.0
         clk = Clock()
-        original = FiniteActionController.propose
-        def slow_proposal(gate, *args):
-            result = original(gate, *args)
+        original = WorkflowExecutor.propose
+        def slow_proposal(executor, *args):
+            result = original(executor, *args)
             clk.current += 8
             return result
         cfg = config()
@@ -346,7 +501,7 @@ class FiniteControllerTests(unittest.TestCase):
         evaluator = FakeEvaluator()
         with tempfile.TemporaryDirectory() as folder, \
              patch("rsi_demo.rsi_runtime.time.monotonic", lambda: clk.current), \
-             patch.object(FiniteActionController, "propose", slow_proposal):
+             patch.object(WorkflowExecutor, "propose", slow_proposal):
             result = run_session(cfg, TASK, evaluator, ExperienceStore(pathlib.Path(folder)/"db"),
                                  folder, mode="rsi-rule")
         self.assertEqual(evaluator.calls, [])

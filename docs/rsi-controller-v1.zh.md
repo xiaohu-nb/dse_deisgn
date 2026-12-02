@@ -2,6 +2,8 @@
 
 实现日期：2026-12-02，项目版本 v0.4。此阶段实现任务内工作流适配与候选策略经验归档，使用真实 Timeloop 评估；尚无自动发布全局 Policy 或跨任务泛化结论。
 
+v0.4.1 更新：六动作由 `WorkflowExecutor.apply_action()` 统一校验和提交；`switch/stop` 在执行器中完成阶段迁移，预算与 workflow 在同一 idle-boundary commit 中变更。在线调用和验收方式见 [online-executor.zh.md](online-executor.zh.md)。
+
 ## 设计边界
 
 ```text
@@ -92,9 +94,10 @@ bash run.sh replay runs/<run_id>
 
 ## 文件与接口
 
-- `rsi_demo/rsi_controller.py`：ActionRequest 校验、动作应用、规则/固定策略、epoch 提案适配。
+- `rsi_demo/rsi_controller.py`：ActionRequest 格式校验、决策上下文和规则/固定策略；保留 apply/propose 兼容转发。
+- `rsi_demo/executor_actions.py`：执行器内部动作校验、统一提交与 epoch 提案适配。
 - `rsi_demo/rsi_runtime.py`：决策边界、执行循环、拒绝回退、动作后续观测与产物持久化。
-- `rsi_demo/workflow.py`：复用执行器、账本和回放，增加受锁保护的预算转移与 stopped 状态。
+- `rsi_demo/workflow.py`：执行器拥有 apply_action/propose/next_search_stage、真实记录和 incumbent；账本负责动作提交和关闭阶段后的预算阻断。
 - `schemas/rsi-action.v1.schema.json`：对外动作契约。
 - `schemas/workflow-spec.v1.1.schema.json`：固定阶段优化器 + epoch + 六动作；允许重分配后的零搜索配额。
 - `schemas/workflow-state.v1.1.schema.json`：增加 stopped 终态；旧 v1.0 文件与回放仍受支持。

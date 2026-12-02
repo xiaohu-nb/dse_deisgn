@@ -12,6 +12,8 @@
 
 **v0.4 已加入有限动作 RSI Controller**：continue、modify、reinitialize、switch、reallocate、stop；新增规则策略 `rsi-rule` 与同执行器的匹配固定对照 `rsi-fixed`。动作契约、触发规则、经验归档和 LLM 接口边界见 [`docs/rsi-controller-v1.zh.md`](docs/rsi-controller-v1.zh.md)。
 
+**v0.4.1 完成执行器在线集成**：六动作统一进入 `WorkflowExecutor.apply_action`，阶段迁移、真实历史和 proposer epoch 由 executor 持有；预算与 workflow 同边界提交。接口、失败语义及真实 Timeloop 六动作验证见 [`docs/online-executor.zh.md`](docs/online-executor.zh.md)。
+
 ## 已实现的闭环
 
 ```mermaid

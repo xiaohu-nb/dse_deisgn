@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import functools
 import math
 import re
 import threading
@@ -274,12 +275,15 @@ class BudgetLedger:
         self.unknown_cost_calls = 0
         self._reservations = {}
         self._active = {}
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
+        self._closed_stages = set()
 
     def reserve(self, stage_id):
         with self._lock:
             if stage_id not in self.stage_limits:
                 raise ValueError(f"unknown workflow stage: {stage_id}")
+            if stage_id in self._closed_stages:
+                return None
             total_used = sum(self.spent.values()) + sum(self.reserved.values())
             stage_used = self.spent[stage_id] + self.reserved[stage_id]
             if total_used >= self.total or stage_used >= self.stage_limits[stage_id]:
@@ -322,6 +326,8 @@ class BudgetLedger:
                 raise ValueError("budget transfer requires two distinct search stages")
             if source not in self.stage_limits or target not in self.stage_limits:
                 raise ValueError("unknown transfer stage")
+            if source in self._closed_stages or target in self._closed_stages:
+                raise ValueError("cannot transfer a closed stage budget")
             if type(amount) is not int or amount <= 0:
                 raise ValueError("transfer amount must be a positive integer")
             if self._active or self._reservations:
@@ -330,6 +336,36 @@ class BudgetLedger:
                 raise ValueError("transfer exceeds unspent stage budget")
             self.stage_limits[source] -= amount
             self.stage_limits[target] += amount
+
+    def close_stage(self, stage_id):
+        with self._lock:
+            if stage_id not in self.stage_limits:
+                raise ValueError("unknown stage")
+            if self.reserved[stage_id] or stage_id in self._active.values():
+                raise ValueError("cannot close a stage with reserved or active calls")
+            self._closed_stages.add(stage_id)
+
+    def commit_action(self, expected, limits, closed_stages, commit):
+        """One idle-boundary commit under the same lock as reserve/start.
+
+        commit only swaps prevalidated in-memory executor state; I/O follows the lock.
+        """
+        with self._lock:
+            if self.snapshot() != expected:
+                raise ValueError("stale budget snapshot")
+            if self._active or self._reservations:
+                raise ValueError("actions require an idle evaluation boundary")
+            if (set(limits) != set(self.stage_limits) or sum(limits.values()) != self.total or
+                limits["verify"] != self.stage_limits["verify"] or
+                any(type(value) is not int or value < self.spent[key] for key, value in limits.items())):
+                raise ValueError("invalid action stage budget allocation")
+            if any(limits[key] != self.stage_limits[key] for key in self._closed_stages):
+                raise ValueError("cannot modify a closed stage budget")
+            if not self._closed_stages <= set(closed_stages) <= set(limits):
+                raise ValueError("action cannot reopen closed stages")
+            commit()
+            self.stage_limits = dict(limits)
+            self._closed_stages = set(closed_stages)
 
     def snapshot(self):
         with self._lock:
@@ -346,6 +382,18 @@ class BudgetLedger:
                     "unknown_tool_cost_calls": self.unknown_cost_calls}
 
 
+def _execution_boundary(method):
+    @functools.wraps(method)
+    def wrapped(self, *args, **kwargs):
+        if not self._execution_lock.acquire(blocking=False):
+            raise ValueError("executor is busy; wait for an evaluation boundary")
+        try:
+            return method(self, *args, **kwargs)
+        finally:
+            self._execution_lock.release()
+    return wrapped
+
+
 class WorkflowExecutor:
     """Executes validated evaluator calls under the frozen WorkflowSpec budget."""
     def __init__(self, workflow, experiment, design_space, on_event=None):
@@ -357,6 +405,59 @@ class WorkflowExecutor:
         self.stage_status = {s["stage_id"]: "pending" for s in workflow["stages"]}
         self.search_records = []
         self.on_event = on_event
+        self._execution_lock = threading.RLock()
+        self.action_settings = None
+        self.action_history = []
+        self.action_ids = set()
+        self.last_change_at = {}
+        self.last_transfer_at = {}
+        self.proposers = {}
+        self.search_stopped = False
+
+    @property
+    def incumbent(self):
+        good = [r for r in self.search_records if r["status"] == "completed"]
+        return copy.deepcopy(min(good, key=lambda r: r["metrics"]["edp_uj_cycle"])) if good else None
+
+    @_execution_boundary
+    def configure_actions(self, settings):
+        from .rsi_controller import controller_settings
+        settings = controller_settings({"rsi_controller": settings})
+        if self.workflow["schema_version"] != "1.1":
+            raise ValueError("finite actions require WorkflowSpec v1.1")
+        if self.action_settings is not None and self.action_settings != settings:
+            raise ValueError("controller settings are frozen for this executor")
+        self.action_settings = copy.deepcopy(settings)
+
+    @_execution_boundary
+    def apply_action(self, action, context, policy_version="finite-rules.v1"):
+        from .executor_actions import apply_action
+        return apply_action(self, action, context, policy_version)
+
+    @_execution_boundary
+    def propose(self, stage_id):
+        from .executor_actions import propose
+        return propose(self, stage_id)
+
+    @_execution_boundary
+    def next_search_stage(self):
+        """Resolve from live revisions/status; no captured stage budgets in the run loop."""
+        if self.search_stopped:
+            return None
+        for stage in self.workflow["stages"][:-1]:
+            stage_id = stage["stage_id"]
+            status = self.stage_status[stage_id]
+            if status not in {"pending", "running"}:
+                continue
+            if self.ledger.spent[stage_id] >= self.ledger.stage_limits[stage_id]:
+                if status == "pending":
+                    self.skip_stage(stage_id)
+                else:
+                    self.complete_stage(stage_id)
+                continue
+            self.start_stage(stage_id)
+            return stage_id
+        return None
 
     def emit(self, event_type, **fields):
         if self.on_event:
@@ -364,6 +465,7 @@ class WorkflowExecutor:
                            "workflow_revision": self.workflow["workflow_revision"],
                            "budget": self.ledger.snapshot(), "stage_status": dict(self.stage_status), **fields})
 
+    @_execution_boundary
     def start_stage(self, stage_id):
         if stage_id not in self.stage_status:
             raise ValueError(f"unknown workflow stage: {stage_id}")
@@ -379,39 +481,50 @@ class WorkflowExecutor:
         self.stage_status[stage_id] = "running"
         self.emit("stage_started", stage_id=stage_id)
 
+    @_execution_boundary
     def complete_stage(self, stage_id):
         if self.stage_status.get(stage_id) != "running":
             raise ValueError("only a running stage can complete")
+        self.ledger.close_stage(stage_id)
         self.stage_status[stage_id] = "completed"
         self.emit("stage_completed", stage_id=stage_id)
 
+    @_execution_boundary
     def skip_stage(self, stage_id):
         if self.stage_status.get(stage_id) not in {"pending", "ready"}:
             raise ValueError("only a pending stage can be skipped")
+        self.ledger.close_stage(stage_id)
         self.stage_status[stage_id] = "skipped"
         self.emit("stage_skipped", stage_id=stage_id)
 
+    @_execution_boundary
     def stop_stage(self, stage_id):
         if self.workflow["schema_version"] != "1.1":
             raise ValueError("stop_stage requires a finite-action workflow")
         if self.stage_status.get(stage_id) != "running" or self.ledger.snapshot()["active_calls"]:
             raise ValueError("only an idle running stage can stop")
+        self.ledger.close_stage(stage_id)
         self.stage_status[stage_id] = "stopped"
         self.emit("stage_stopped", stage_id=stage_id)
 
+    @_execution_boundary
     def terminate(self, status="failed"):
         if status not in {"failed", "cancelled"}:
             raise ValueError("unsupported terminal stage status")
         for stage_id in self.stage_status:
             if self.stage_status[stage_id] == "running":
+                self.ledger.close_stage(stage_id)
                 self.stage_status[stage_id] = status
                 self.emit("stage_terminated", stage_id=stage_id)
             elif self.stage_status[stage_id] == "pending":
                 self.skip_stage(stage_id)
 
+    @_execution_boundary
     def evaluate(self, task, stage_id, evaluator, candidate, directory, remaining_seconds,
                  experiment_id, chosen_rows=None):
         validate_workflow(self.workflow, self.experiment)
+        if self.ledger.stage_limits != {s["stage_id"]: s["budget"]["candidate_evaluations"] for s in self.workflow["stages"]}:
+            raise ValueError("workflow and ledger stage budgets differ")
         if (task["fingerprint"] != self.workflow["task_fingerprint"] or
             self.design_space.fingerprint != self.workflow["design_space_fingerprint"] or
             experiment_id != self.experiment["experiment_id"] or evaluator.name != self.experiment["evaluator_id"] or
@@ -424,8 +537,14 @@ class WorkflowExecutor:
             raise ValueError("WorkflowExecutor rejected an invalid candidate")
         if stage["action"] == "verify_incumbent" and chosen_rows is None:
             raise ValueError("verification stage requires saved mappings")
+        if stage["action"] == "verify_incumbent" and self.workflow["schema_version"] == "1.1":
+            best = self.incumbent
+            if best is None or self.design_space.candidate_to_dict(candidate) != best["candidate_values"] or chosen_rows != best["rows"]:
+                raise ValueError("finite-action verification must replay the measured incumbent")
         if stage["action"] == "optimize" and chosen_rows is not None:
             raise ValueError("search stage cannot replay mappings")
+        if stage["action"] == "optimize" and self.search_stopped:
+            raise ValueError("search was stopped by an RSI action")
         self.start_stage(stage_id)
         token = self.ledger.reserve(stage_id)
         if token is None:
@@ -456,12 +575,16 @@ class WorkflowExecutor:
         except BaseException as exc:
             # Once the evaluator call has been handed off, conservatively count it as spent.
             self.ledger.finish(token)
+            self.ledger.close_stage(stage_id)
             self.stage_status[stage_id] = "cancelled" if isinstance(exc, KeyboardInterrupt) else "failed"
             self.emit("call_error", stage_id=stage_id, call_id=token,
                       error=f"{type(exc).__name__}: {exc}")
             raise
         self.ledger.finish(token, record)
         if stage["action"] == "optimize":
+            record.update(stage_id=stage_id, workflow_revision=self.workflow["workflow_revision"])
+            if "epoch" in stage:
+                record.update(optimizer_epoch=stage["epoch"]["index"], optimizer=stage["optimizer"]["selected_id"])
             self.search_records.append(copy.deepcopy(record))
         self.emit("call_completed", stage_id=stage_id, call_id=token, record=record)
         return record

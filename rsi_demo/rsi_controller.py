@@ -2,9 +2,8 @@
 import copy
 import math
 
-from .common import now, stable_hash
-from .optimizers import Proposers
-from .workflow import RSI_ACTIONS, validate_workflow, workflow_fingerprint
+from .common import stable_hash
+from .workflow import RSI_ACTIONS
 
 
 POLICY_VERSION = "finite-rules.v1"
@@ -73,16 +72,14 @@ def validate_action(action):
 
 
 class FiniteActionController:
-    """Runtime action gate; the policy cannot access evaluator or mutate shared history."""
+    """Build policy context; retain compatibility facades for executor-owned operations."""
     def __init__(self, executor, settings):
         self.executor = executor
-        self.settings = settings
-        self.applied = []
-        self.rejected = []
-        self.last_change_at = {}
-        self.last_transfer_at = {}
-        self.proposers = {}
-        self.seen_action_ids = set()
+        executor.configure_actions(settings)
+        self.settings = executor.action_settings
+        self.applied = executor.action_history
+        self.last_change_at = executor.last_change_at
+        self.last_transfer_at = executor.last_transfer_at
 
     def context(self, stage_id, records, state, space, search_remaining_seconds=None):
         workflow = self.executor.workflow
@@ -107,6 +104,7 @@ class FiniteActionController:
         coordinates = [space.encode(r["candidate"]) for r in recent]
         spread = (sum(max(v)-min(v) for v in zip(*coordinates)) / len(space.axes) if len(coordinates) >= 2 else 0.0)
         context = {"workflow_spec": copy.deepcopy(workflow), "workflow_state": copy.deepcopy(state),
+                   "action_sequence": len(self.executor.action_history),
                    "stage_id": stage_id, "next_stage": next_stage, "stage_evaluations": len(rows),
                    "stage_successes": len(good), "stage_remaining": remaining,
                    "stage_recent_failure_rate": sum(r["status"] != "completed" for r in recent)/len(recent) if recent else 0.0,
@@ -131,108 +129,12 @@ class FiniteActionController:
                 context["allowed_actions"].append("reallocate")
         return context
 
-    def apply(self, action, context):
-        """Validate completely before mutating. Only the serial evaluation boundary may call this."""
-        validate_action(action)
-        executor = self.executor
-        original = executor.workflow
-        if action["action_id"] in self.seen_action_ids:
-            raise ValueError("duplicate action_id")
-        if (action["based_on_revision"] != original["workflow_revision"] or
-            context["workflow_state"]["workflow_revision"] != original["workflow_revision"] or
-            action["state_fingerprint"] != stable_hash(context["workflow_state"])):
-            raise ValueError("stale RSI action")
-        if context["workflow_state"]["budget"] != executor.ledger.snapshot():
-            raise ValueError("stale budget snapshot")
-        if action["action"] not in context["allowed_actions"]:
-            raise ValueError("action blocked by warmup, cooldown or stage constraints")
-        if executor.ledger.snapshot()["active_calls"] or executor.ledger.snapshot()["reserved"]:
-            raise ValueError("actions require an idle evaluation boundary")
-        stage_id = context["stage_id"]
-        if executor.stage_status.get(stage_id) != "running":
-            raise ValueError("actions require a running search stage")
-        updated = copy.deepcopy(original)
-        stages = {s["stage_id"]: s for s in updated["stages"]}
-        stage = stages[stage_id]
-        kind, payload = action["action"], action["payload"]
-        effect = "continue"
-        if kind == "modify":
-            parameters = payload["parameters"]
-            stage["optimizer"]["parameters"].update(parameters)
-            if stage["optimizer"] == next(s for s in original["stages"] if s["stage_id"] == stage_id)["optimizer"]:
-                raise ValueError("modify must change a parameter")
-        elif kind == "reinitialize":
-            if payload["strategy"] == "incumbent_neighbors" and context["incumbent"] is None:
-                raise ValueError("local initialization requires an incumbent")
-            if payload["initial_candidates"] > context["stage_remaining"]:
-                raise ValueError("initialization batch exceeds remaining stage budget")
-            epoch = stage["epoch"]
-            epoch.update(index=epoch["index"] + 1, seed=epoch["seed"] + 104729,
-                         initialization=payload["strategy"], initial_candidates=payload["initial_candidates"])
-        elif kind == "switch":
-            if payload["target_stage"] != context["next_stage"] or executor.stage_status.get(payload["target_stage"]) != "pending":
-                raise ValueError("switch must advance to the declared next pending stage")
-            effect = "switch"
-        elif kind == "reallocate":
-            source, target = payload["source_stage"], payload["target_stage"]
-            if source == target or "verify" in {source, target} or source not in stages or target not in stages:
-                raise ValueError("transfer requires two different search stages")
-            if any(executor.stage_status[s] not in {"pending", "running"} for s in (source, target)):
-                raise ValueError("cannot modify a finished stage budget")
-            amount = payload["amount"]
-            if amount > stages[source]["budget"]["candidate_evaluations"] - executor.ledger.spent[source]:
-                raise ValueError("transfer exceeds unspent stage budget")
-            stages[source]["budget"]["candidate_evaluations"] -= amount
-            stages[target]["budget"]["candidate_evaluations"] += amount
-        elif kind == "stop":
-            effect = "stop"
-        revision_event = None
-        if kind != "continue":
-            updated["parent_revision"] = original["workflow_revision"]
-            updated["workflow_revision"] += 1
-            updated["fingerprint"] = workflow_fingerprint(updated)
-            validate_workflow(updated, executor.experiment)
-            if kind == "reallocate":
-                executor.ledger.reallocate(payload["source_stage"], payload["target_stage"], payload["amount"])
-            executor.workflow = updated
-            revision_event = {"type": "workflow_revision", "at": now(), "workflow_id": updated["workflow_id"],
-                              "parent_revision": updated["parent_revision"], "workflow_revision": updated["workflow_revision"],
-                              "decision_event_id": action["action_id"], "workflow_spec": copy.deepcopy(updated),
-                              "patch": {"action": kind, "payload": copy.deepcopy(payload)},
-                              "reason": action["reason"], "evidence": copy.deepcopy(context), "policy_version": POLICY_VERSION}
-            if kind == "reallocate":
-                self.last_transfer_at[stage_id] = context["stage_evaluations"]
-            else:
-                self.last_change_at[stage_id] = context["stage_evaluations"]
-        self.seen_action_ids.add(action["action_id"])
-        outcome = {"action": copy.deepcopy(action), "effect": effect, "revision_event": revision_event,
-                   "workflow_revision": executor.workflow["workflow_revision"], "stage_id": stage_id,
-                   "candidate_evaluations_at_action": context["workflow_state"]["candidate_evaluations"]}
-        self.applied.append(outcome)
-        return outcome
+    def apply(self, action, context, policy_version=POLICY_VERSION):
+        return self.executor.apply_action(action, context, policy_version)
 
-    def propose(self, stage_id, records, incumbent):
-        stage = next(s for s in self.executor.workflow["stages"] if s["stage_id"] == stage_id)
-        epoch = stage["epoch"]
-        key = (stage_id, epoch["index"])
-        if key not in self.proposers:
-            self.proposers[key] = Proposers(self.executor.design_space, epoch["seed"])
-        proposer = self.proposers[key]
-        epoch_rows = [r for r in records if r.get("stage_id") == stage_id and r.get("optimizer_epoch") == epoch["index"]]
-        if len(epoch_rows) < epoch["initial_candidates"]:
-            seen = {tuple(r["candidate"]) for r in records}
-            available = [c for c in self.executor.design_space.candidates if c not in seen]
-            if not available:
-                return None, {"method": "initialization", "exhausted": True}
-            if epoch["initialization"] == "incumbent_neighbors":
-                center = self.executor.design_space.encode(incumbent["candidate"])
-                available.sort(key=lambda c: sum((x-y)**2 for x, y in zip(self.executor.design_space.encode(c), center)))
-                available = available[:max(1, math.ceil(len(available) * 0.25))]
-            return proposer.rng.choice(available), {"method": "initialization", "strategy": epoch["initialization"],
-                                                   "optimizer_epoch": epoch["index"]}
-        optimizer = stage["optimizer"]
-        return proposer.ask(optimizer["selected_id"], records, optimizer["parameters"].get("mutation_rate", 0.4),
-                            optimizer["parameters"].get("acquisition_beta", 1.5))
+    def propose(self, stage_id, records=None, incumbent=None):
+        # Compatibility facade: the executor owns measured history and proposal state.
+        return self.executor.propose(stage_id)
 
 
 class RuleRSIController:

@@ -54,6 +54,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                           len(task["layers"]) * config["evaluator"]["call_timeout_seconds"] + 3)
     summary = {"run_id": run_id, "created_at": now(), "directory": str(directory), "mode": mode,
                "seed": seed, "memory_enabled": False, "task": task, "config": config,
+               "run_purpose": getattr(policy, "run_purpose", "search_experiment"),
                "experiment_spec": experiment, "design_space_spec": space.to_spec(),
                "evaluator_hash": evaluator.protocol_hash, "evaluator_protocol": evaluator.protocol,
                "workflow_spec": workflow, "workflow_revisions": [], "workflow_state": None,
@@ -86,6 +87,12 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
         append_json(directory / "events.jsonl", {"type": "state_snapshot", "at": now(), "state": summary["workflow_state"]})
 
     def emit(event):
+        if event["type"] == "workflow_revision":
+            summary["workflow_revisions"].append(copy.deepcopy(event))
+            write_json(directory / "workflow_revisions" / f'{event["workflow_revision"]:04d}.json', event["workflow_spec"])
+        elif event["type"] == "action_applied":
+            summary["rsi_actions"].append({k: copy.deepcopy(v) for k, v in event.items()
+                                           if k not in {"type", "at", "budget", "stage_status"}})
         append_json(directory / "events.jsonl", event)
         checkpoint()
 
@@ -94,14 +101,13 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
     number = 0
     stop_all = False
     try:
-        for plan_stage in workflow["stages"][:-1]:
-            stage_id = plan_stage["stage_id"]
-            if stop_all or executor.ledger.stage_limits[stage_id] == 0:
-                executor.skip_stage(stage_id)
-                continue
-            executor.start_stage(stage_id)
+        while not stop_all:
+            stage_id = executor.next_search_stage()
+            if stage_id is None:
+                break
             last_decision_at = None
-            while executor.ledger.spent[stage_id] < executor.ledger.stage_limits[stage_id]:
+            while (executor.stage_status[stage_id] == "running" and
+                   executor.ledger.spent[stage_id] < executor.ledger.stage_limits[stage_id]):
                 search_seconds = deadline - time.monotonic() - reserve_seconds
                 if search_seconds <= 0:
                     summary["stop_reason"] = "search wall budget exhausted; preserve verification time"
@@ -136,33 +142,23 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                                       policy_error=policy_error, policy_version=policy_version)
                         apply_started = time.monotonic()
                         try:
-                            outcome = gate.apply(request, context)
+                            outcome = executor.apply_action(request, context, policy_version)
                         except (ValueError, TypeError, KeyError) as exc:
                             summary["rsi_cost"]["rejected_actions"] += 1
                             executor.emit("action_rejected", request=serial_request, error=f"{type(exc).__name__}: {exc}")
                             # A single deterministic fallback. Do not poll an invalid policy indefinitely.
                             number += 1
                             fallback = make_action(executor.workflow, observed, number, reason="Rejected action; continue the validated plan.")
-                            outcome = gate.apply(fallback, context)
+                            outcome = executor.apply_action(fallback, context, "validation-fallback.v1")
                             if summary["rsi_cost"]["rejected_actions"] >= settings["max_rejections"]:
                                 policy = RuleRSIController()
                                 policy_version = policy.policy_version
                                 executor.emit("policy_fallback", reason="rejection limit reached", policy_version=policy_version)
                         summary["rsi_cost"]["action_wall_seconds"] += time.monotonic() - apply_started
-                        revision = outcome["revision_event"]
-                        if revision:
-                            revision["policy_version"] = policy_version
-                            summary["workflow_revisions"].append(revision)
-                            write_json(directory / "workflow_revisions" / f'{executor.workflow["workflow_revision"]:04d}.json', executor.workflow)
-                            executor.emit("workflow_revision", **{k: v for k, v in revision.items() if k != "type"})
-                        summary["rsi_actions"].append({**{k: v for k, v in outcome.items() if k != "revision_event"},
-                                                       "policy_version": policy_version})
-                        executor.emit("action_applied", **summary["rsi_actions"][-1])
                         effect = outcome["effect"]
                         if effect in {"stop", "switch"} or outcome["action"]["action"] != "reallocate":
                             break
                     if effect in {"stop", "switch"}:
-                        executor.stop_stage(stage_id)
                         stop_all = effect == "stop"
                         summary["stop_reason"] = f"RSI {effect}: {outcome['action']['reason']}"
                         break
@@ -174,7 +170,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                     summary["stop_reason"] = "controller consumed remaining search wall budget"
                     break
                 proposal_started = time.monotonic()
-                candidate, proposal = gate.propose(stage_id, summary["evaluations"], summary["best"])
+                candidate, proposal = executor.propose(stage_id)
                 proposal_seconds = time.monotonic() - proposal_started
                 summary["rsi_cost"]["proposal_calls"] += 1
                 summary["rsi_cost"]["proposal_wall_seconds"] += proposal_seconds
@@ -209,6 +205,9 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                 print(f'{run_id} {mode}: {len(summary["evaluations"])}/{maximum-1} {stage_id} {decision["optimizer"]} {record["status"]}', flush=True)
             if executor.stage_status[stage_id] == "running":
                 executor.complete_stage(stage_id)
+        for pending in list(executor.stage_status):
+            if pending != "verify" and executor.stage_status[pending] == "pending":
+                executor.skip_stage(pending)
         best = summary["best"]
         remaining = deadline - time.monotonic()
         if best and remaining > 0:
