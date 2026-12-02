@@ -1,0 +1,88 @@
+{
+  "created_at": "2026-12-02T13:45:22Z",
+  "workload": "resnet50",
+  "hardware": {
+    "m1": [
+      8,
+      32,
+      32
+    ],
+    "m2": [
+      32,
+      64,
+      64
+    ],
+    "m3": [
+      32,
+      256,
+      256
+    ],
+    "m4": [
+      64,
+      128,
+      128
+    ],
+    "m5": [
+      128,
+      512,
+      1569
+    ]
+  },
+  "layers": {
+    "0": {
+      "name": "_outputs_input.2",
+      "path": "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.2.yaml",
+      "count": 1,
+      "dimensions": {
+        "R": 7,
+        "S": 7,
+        "P": 112,
+        "Q": 112,
+        "C": 3,
+        "K": 64,
+        "N": 1
+      }
+    },
+    "13": {
+      "name": "_outputs_input.76",
+      "path": "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.76.yaml",
+      "count": 6,
+      "dimensions": {
+        "R": 1,
+        "S": 1,
+        "P": 14,
+        "Q": 14,
+        "C": 256,
+        "K": 1024,
+        "N": 1
+      }
+    },
+    "16": {
+      "name": "_outputs_input.83",
+      "path": "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.83.yaml",
+      "count": 5,
+      "dimensions": {
+        "R": 3,
+        "S": 3,
+        "P": 14,
+        "Q": 14,
+        "C": 256,
+        "K": 256,
+        "N": 1
+      }
+    }
+  },
+  "sizes": [
+    20,
+    50,
+    100
+  ],
+  "repeats": 5,
+  "mapper_algorithm": "random",
+  "mapper_threads": 1,
+  "per_layer_timeout_seconds": 30.0,
+  "script_sha256": "556803ba8c23f47b78d6569d9196afbb4fb22d8dd452ad517dd0d0dd3c153550",
+  "task_fingerprint": "a9ec388bac66a6816ae06b22aa40c4e126ce73349089deef827a0dd930245433",
+  "reference_run": "/data6/user21312216/rsi-demo/runs/mapping-budget-probe-20261202",
+  "reference_manifest_sha256": "3d8c403e163d92e27c9cd595bf05f8bcd78b32e72684f443050991fe5a8beff4"
+}

@@ -1,5 +1,7 @@
 # ResNet50 内层 Mapping 预算敏感性实验
 
+后续 `20、50、100` 结果见[扩展实验](../mapping-budget-extended-20261202/README.zh.md)。
+
 日期：2026-12-02。原始产物：`/data6/user21312216/rsi-demo/runs/mapping-budget-probe-20261202`。本目录保存 [实验配置](manifest.json)、[聚合数据](analysis.json) 和 [图](budget-sensitivity.png)。运行脚本为 `scripts/mapping_budget_probe.py`。
 
 ## 问题与方法

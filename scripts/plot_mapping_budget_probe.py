@@ -36,7 +36,7 @@ def main():
         axis.set_xlabel("Timeloop search-size (valid mappings/layer)")
         axis.set_xticks(sizes)
         axis.grid(True, alpha=0.25)
-    axes[0].legend(title="Hardware")
+    axes[1].legend(title="Hardware", loc="upper left")
     fig.suptitle("ResNet50 mapping budget sensitivity (5 repeats per cell)")
     fig.savefig(root / "budget-sensitivity.png", dpi=180)
     plt.close(fig)
