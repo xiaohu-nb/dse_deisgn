@@ -1,0 +1,17 @@
+schema_version: "1.0"
+# Seven search candidates + one automatic saved-mapping verification = eight calls.
+# One shared proposal RNG, history and incumbent across all stages.
+stages:
+  - stage_id: warmup
+    optimizer: random
+    candidate_evaluations: 2
+  - stage_id: genetic
+    optimizer: ga
+    parameters:
+      mutation_rate: 0.4
+    candidate_evaluations: 3
+  - stage_id: bayesian
+    optimizer: bo
+    parameters:
+      acquisition_beta: 1.5
+    candidate_evaluations: 2

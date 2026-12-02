@@ -1,4 +1,4 @@
-# RSI DNN 硬件搜索 Demo v0.2
+# RSI DNN 硬件搜索 Demo v0.3
 
 这是建立在 DOSA 工具和负载资源之上的独立试验框架。目标是完成可解释、可回放、会积累经验的最小闭环。规则控制器为默认模式；可选 DeepSeek 控制器只从受限方法中选择，不生成评估器或执行代码，也不宣称已证明递归自我改进。
 
@@ -7,6 +7,8 @@
 多人协作、GitHub 工作流、插件 API/manifest、LLM 参数边界和实验验收规范见 [`docs/engineering-design.zh.md`](docs/engineering-design.zh.md)。
 
 两位成员如何拆分 GA/BO 适配工作见 [`docs/student-task-plan.zh.md`](docs/student-task-plan.zh.md)。
+
+**v0.3 已实现 Workflow 执行层与基础状态记录**：固定 YAML 多阶段搜索、统一预算账本、受限版本变更和日志回放。使用、验收结果与边界见 [`docs/workflow-v1.zh.md`](docs/workflow-v1.zh.md)。
 
 ## 已实现的闭环
 
@@ -33,7 +35,7 @@ flowchart LR
 - **可选代理筛选（设计中，尚未实现）**：策略层未来可选 `timeloop_only` 或 `surrogate_screen_then_timeloop`。代理只预测和排序，保留不确定性探索及被暂缓点的 Timeloop 抽查；真实 incumbent 和经验标签仍只来自 Timeloop。没有同协议训练数据或预测失准时回退 Timeloop-only。
 - **ExperienceStore**：SQLite 保存历史证据、每条路径、可复用架构与待验证经验。任务距离用于检索；历史分数不会作为新协议的训练数据。检索到的架构只占一次初始化，后续保留全局探索，相当于弱先验。当前不从单次路径的“方法贡献”推断哪种方法更优。
 - **Reports**：离线 HTML 汇总目标曲线、策略切换理由、调用成本、复核状态与经验来源。
-- **版本化契约**：`schemas/` 提供 TaskSpec、DesignSpaceSpec、ExperimentSpec、EvaluationRecord 的 JSON Schema v1；另有尚未进入运行时的 PredictionRecord schema。运行时在 `rsi_demo/specs.py` 校验真实实验对象。旧的 tuple candidate 与字段别名暂时保留，供 v0.1 优化器和历史报告兼容。
+- **版本化契约**：`schemas/` 提供 TaskSpec、DesignSpaceSpec、ExperimentSpec、EvaluationRecord、WorkflowSpec 和 WorkflowState 的 JSON Schema v1；另有尚未进入运行时的 PredictionRecord schema。运行时在 `rsi_demo/specs.py` 与 `rsi_demo/workflow.py` 校验真实实验对象。旧的 tuple candidate 与字段别名暂时保留，供 v0.1 优化器和历史报告兼容。
 
 ## 使用
 
@@ -48,6 +50,11 @@ python -m unittest discover -s tests -v
 
 # 默认主负载 resnet50；7 个搜索架构 + 1 个固定 mapping 复核
 bash run.sh run --mode adaptive --seed 0
+
+# 显式固定工作流：Random 2 → GA 3 → BO 2 → 自动复核 1
+bash run.sh run --workload resnet50 --workflow configs/workflows/random-ga-bo.yaml --seed 22
+# 用实际 run ID 替换下面的路径；回放不启动原生工具
+bash run.sh replay runs/20261202-094406-1ac44d7f
 
 # 单层 conv_test 仅作接口烟雾测试
 bash run.sh run --workload conv_test --mode adaptive --seed 3
@@ -76,6 +83,8 @@ bash run.sh run --mode llm --seed 0 --max-evals 4 --wall-seconds 180
 结果在 `runs/<run_id>/`：`summary.json`、`events.jsonl`、`config.json`、`report.html`；每个 `eval_*` 和 `verification` 保留硬件 YAML、请求、进程日志、每层原生 stats 与 mapping。总报告在 `reports/dashboard.html`。
 
 每个 run 另保存 `task_spec.json`、`design_space_spec.json`、`experiment_spec.json`；每次评估的 `evaluation.json` 是带 schema 版本的 EvaluationRecord。Task fingerprint 只由 workload 相对 URI 和源文件 SHA-256 组成，不包含服务器绝对路径；`runtime_bindings` 仅用于当前主机调用 DOSA。
+
+v0.3 另保存 `workflow_spec.json`、`workflow_revisions/*.json`、`workflow_state.json` 和执行生命周期事件。每次启动 evaluator 前即扣候选预算；mapper/model 调用量单独汇总。当前支持轨迹回放，不支持暂停后续跑。
 
 代理筛选设计、PredictionRecord、晋级/审计规则和失效保护见 [`docs/engineering-design.zh.md`](docs/engineering-design.zh.md) 的 4.6–4.7 节。当前 245 点硬件空间尚不大；先测全 Timeloop sweep 成本。如果几十分钟可穷举，筛选模型的训练/校准开销可能不划算。代理策略更适合更大设计空间、昂贵 mapping、跨多个 workload 复用模型的场景。
 

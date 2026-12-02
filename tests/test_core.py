@@ -5,6 +5,8 @@ import unittest
 import contextlib
 import io
 import types
+import copy
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 import yaml
@@ -17,6 +19,9 @@ from rsi_demo.optimizers import Proposers
 from rsi_demo.space import DesignSpace
 from rsi_demo.specs import make_evaluation_record, make_experiment_spec, validate_task_spec
 from rsi_demo.worker import main as run_worker, parse_stats
+from rsi_demo.workflow import (BudgetLedger, WorkflowExecutor, WorkflowStateBuilder,
+                               build_workflow, revise_workflow, validate_workflow, replay_events,
+                               workflow_fingerprint)
 
 
 def config():
@@ -55,7 +60,7 @@ class FakeEvaluator:
                       "mapper_invocations": 1, "model_invocations": 0, "wall_seconds": 0.1}
         if chosen_rows is not None:
             result.update(mapper_invocations=0, model_invocations=1)
-        return make_evaluation_record(result, candidate, DesignSpace(config()), "test-run",
+        return make_evaluation_record(result, candidate, DesignSpace(config()), experiment_id or "test-run",
                                       experiment_id or "test-run", self, chosen_rows is not None)
 
 
@@ -72,6 +77,11 @@ class CoreTests(unittest.TestCase):
                 self.assertLessEqual(s["architecture_calls"], 5)
                 self.assertEqual(len(fake.calls), 4 if fail else 5)
                 self.assertEqual(s["status"], "no_valid_candidate" if fail else "completed_verified")
+                self.assertEqual(s["workflow_spec"]["schema_version"], "1.0")
+                self.assertEqual(s["budget_ledger"]["spent"], 4 if fail else 5)
+                self.assertEqual(s["budget_ledger"]["stage_spent"],
+                                 {"search": 4, "verify": 0 if fail else 1})
+                self.assertEqual(s["workflow_state"]["candidate_evaluations"], 4)
                 if not fail:
                     self.assertTrue(fake.calls[-1]["verify"])
                     self.assertEqual(list(fake.calls[-1]["candidate"]), s["best"]["candidate"])
@@ -235,13 +245,265 @@ class CoreTests(unittest.TestCase):
 
     def test_published_json_schemas_are_valid_json_and_versioned(self):
         schemas = sorted((ROOT / "schemas").glob("*.schema.json"))
-        self.assertEqual(len(schemas), 5)
+        self.assertEqual(len(schemas), 7)
         for path in schemas:
             with self.subTest(schema=path.name):
                 schema = json.loads(path.read_text())
                 self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
                 self.assertIn("schema_version", schema["properties"])
                 self.assertIn("required", schema)
+
+    def test_workflow_spec_freezes_experiment_and_splits_search_verify_budget(self):
+        cfg = config()
+        space = DesignSpace(cfg)
+        experiment = make_experiment_spec("workflow-test", TASK, space.to_spec(), cfg,
+                                          FakeEvaluator(), "adaptive", 2)
+        workflow = build_workflow("workflow-test", TASK, space.to_spec(), experiment, "adaptive")
+        self.assertEqual([stage["stage_id"] for stage in workflow["stages"]], ["search", "verify"])
+        self.assertEqual([stage["budget"]["candidate_evaluations"] for stage in workflow["stages"]], [7, 1])
+        self.assertEqual(sum(stage["budget"]["candidate_evaluations"] for stage in workflow["stages"]), 8)
+        validate_workflow(workflow, experiment)
+        broken = json.loads(json.dumps(workflow))
+        broken["evaluation"]["evaluator_protocol_hash"] = "b" * 64
+        broken["fingerprint"] = __import__("rsi_demo.workflow", fromlist=["workflow_fingerprint"]).workflow_fingerprint(broken)
+        with self.assertRaisesRegex(ValueError, "protocol"):
+            validate_workflow(broken, experiment)
+
+    def test_budget_ledger_is_atomic_and_never_refunds_failed_started_call(self):
+        cfg = config()
+        cfg["budget"]["max_architecture_evaluations"] = 3
+        cfg["budget"]["verification_reserve"] = 1
+        space = DesignSpace(cfg)
+        experiment = make_experiment_spec("ledger-test", TASK, space.to_spec(), cfg,
+                                          FakeEvaluator(), "random", 1)
+        workflow = build_workflow("ledger-test", TASK, space.to_spec(), experiment, "random")
+        ledger = BudgetLedger(workflow)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            tokens = list(pool.map(lambda _: ledger.reserve("search"), range(64)))
+        admitted = [token for token in tokens if token]
+        self.assertEqual(len(admitted), 2)
+        self.assertIsNone(ledger.reserve("search"))
+        for token in admitted:
+            ledger.start(token)
+            self.assertGreater(ledger.snapshot()["spent"], 0)
+            with self.assertRaises(ValueError):
+                ledger.release(token)
+            ledger.finish(token)
+        snap = ledger.snapshot()
+        self.assertEqual((snap["spent"], snap["reserved"], snap["available"]), (2, 0, 1))
+        verify = ledger.reserve("verify")
+        ledger.start(verify)
+        ledger.finish(verify)
+        self.assertEqual(ledger.snapshot()["available"], 0)
+
+    def test_explicit_workflow_shares_history_and_matches_direct_proposal_sequence(self):
+        cfg = config()
+        template = yaml.safe_load((ROOT / "configs/workflows/random-ga-bo.yaml").read_text())
+        expected_proposer = Proposers(DesignSpace(cfg), 19)
+        expected = []
+        history = []
+        for method in ["random"] * 2 + ["ga"] * 3 + ["bo"] * 2:
+            candidate, _ = expected_proposer.ask(method, history)
+            expected.append(list(candidate))
+            history.append(row(candidate, sum(candidate), method))
+        with tempfile.TemporaryDirectory() as folder:
+            result = run_session(cfg, TASK, FakeEvaluator(), ExperienceStore(pathlib.Path(folder)/"db"),
+                                 pathlib.Path(folder)/"runs", seed=19, workflow_template=template)
+            self.assertEqual(result["mode"], "workflow")
+            self.assertEqual([r["candidate"] for r in result["evaluations"]], expected)
+            self.assertEqual(result["workflow_spec"]["workflow_revision"], 0)
+            self.assertEqual(result["workflow_state"]["stage_status"],
+                             {"warmup": "completed", "genetic": "completed", "bayesian": "completed", "verify": "completed"})
+            self.assertEqual(result["budget_ledger"]["stage_spent"], {"warmup": 2, "genetic": 3, "bayesian": 2, "verify": 1})
+            self.assertEqual(result["decisions"][-1]["proposal"]["training_points"], 6)
+            self.assertEqual(result["best"]["metrics"]["edp_uj_cycle"], min(sum(x) for x in expected))
+
+    def test_workflow_stage_parameters_reach_optimizer(self):
+        cfg = config()
+        cfg["budget"]["max_architecture_evaluations"] = 4
+        template = {"schema_version": "1.0", "stages": [
+            {"stage_id": "ga", "optimizer": "ga", "parameters": {"mutation_rate": 0.7}, "candidate_evaluations": 2},
+            {"stage_id": "bo", "optimizer": "bo", "parameters": {"acquisition_beta": 2.7}, "candidate_evaluations": 1}]}
+        original = Proposers.ask
+        calls = []
+        def observe(proposer, method, history, mutation_rate, acquisition_beta):
+            calls.append((method, len(history), mutation_rate, acquisition_beta))
+            return original(proposer, method, history, mutation_rate, acquisition_beta)
+        with tempfile.TemporaryDirectory() as folder, patch.object(Proposers, "ask", observe):
+            run_session(cfg, TASK, FakeEvaluator(), ExperienceStore(pathlib.Path(folder)/"db"),
+                        folder, workflow_template=template)
+        self.assertEqual(calls, [("ga", 0, 0.7, 1.5), ("ga", 1, 0.7, 1.5), ("bo", 2, 0.4, 2.7)])
+
+    def test_default_modes_preserve_legacy_warmup_and_proposal_rng(self):
+        cfg = config()
+        cfg["budget"]["max_architecture_evaluations"] = 5
+        for mode in ("random", "ga", "bo", "adaptive"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as folder:
+                proposer = Proposers(DesignSpace(cfg), 5)
+                history = []
+                expected = []
+                for _ in range(4):
+                    action = choose_action(mode, history, cfg, 200)
+                    candidate, _ = proposer.ask(action["optimizer"], history, action.get("mutation_rate", 0.4),
+                                                action.get("acquisition_beta", 1.5))
+                    expected.append(list(candidate))
+                    history.append({**row(candidate, sum(candidate)), "wall_seconds": 0.1})
+                result = run_session(cfg, TASK, FakeEvaluator(), ExperienceStore(pathlib.Path(folder)/"db"),
+                                     folder, mode=mode, seed=5)
+                self.assertEqual([r["candidate"] for r in result["evaluations"]], expected)
+
+    def test_invalid_workflow_is_rejected_before_native_calls(self):
+        base = yaml.safe_load((ROOT / "configs/workflows/random-ga-bo.yaml").read_text())
+        cases = []
+        for field, value in [("candidate_evaluations", -2), ("candidate_evaluations", True),
+                             ("candidate_evaluations", 80), ("optimizer", "shell"),
+                             ("stage_id", "../escape"), ("stage_id", "verify"),
+                             ("parameters", {"mapper_timeout": 1})]:
+            changed = copy.deepcopy(base)
+            changed["stages"][0][field] = value
+            cases.append(changed)
+        cases.append({**base, "execute": "anything"})
+        for template in cases:
+            with self.subTest(template=template), tempfile.TemporaryDirectory() as folder:
+                evaluator = FakeEvaluator()
+                with self.assertRaises(ValueError):
+                    run_session(config(), TASK, evaluator, ExperienceStore(pathlib.Path(folder)/"db"),
+                                folder, workflow_template=template)
+                self.assertEqual(evaluator.calls, [])
+
+    def test_started_exception_charges_once_and_trace_replays(self):
+        class Broken(FakeEvaluator):
+            def evaluate(self, *args, **kwargs):
+                saved = json.loads((pathlib.Path(args[2]).parent / "summary.json").read_text())
+                self.assert_spent = saved["budget_ledger"]["spent"]
+                raise RuntimeError("injected failure after dispatch")
+        with tempfile.TemporaryDirectory() as folder:
+            evaluator = Broken()
+            with self.assertRaisesRegex(RuntimeError, "injected failure"):
+                run_session(config(), TASK, evaluator, ExperienceStore(pathlib.Path(folder)/"db"),
+                            pathlib.Path(folder)/"runs")
+            self.assertEqual(evaluator.assert_spent, 1)
+            directory = next((pathlib.Path(folder)/"runs").iterdir())
+            saved = json.loads((directory/"summary.json").read_text())
+            self.assertEqual(saved["budget_ledger"]["spent"], 1)
+            self.assertEqual(saved["budget_ledger"]["active_calls"], 0)
+            self.assertEqual(saved["budget_ledger"]["unknown_tool_cost_calls"], 1)
+            self.assertEqual(saved["workflow_state"]["stage_status"], {"search": "failed", "verify": "skipped"})
+            events = [json.loads(line) for line in (directory/"events.jsonl").read_text().splitlines()]
+            replayed = replay_events(events, saved["experiment_spec"], 2)
+            self.assertEqual(replayed["workflow_state"], saved["workflow_state"])
+
+    def test_events_rebuild_every_state_and_immutable_revision(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = run_session(config(), TASK, FakeEvaluator(), ExperienceStore(pathlib.Path(folder)/"db"),
+                                 pathlib.Path(folder)/"runs")
+            directory = pathlib.Path(result["directory"])
+            events = [json.loads(line) for line in (directory/"events.jsonl").read_text().splitlines()]
+            for index, event in enumerate(events):
+                if event["type"] == "state_snapshot":
+                    replayed = replay_events(events[:index+1], result["experiment_spec"], 2)
+                    self.assertEqual(replayed["workflow_state"], event["state"])
+            files = sorted((directory/"workflow_revisions").glob("*.json"))
+            self.assertEqual(len(files), result["workflow_spec"]["workflow_revision"] + 1)
+            for revision, path in enumerate(files):
+                spec = json.loads(path.read_text())
+                self.assertEqual(spec["workflow_revision"], revision)
+                validate_workflow(spec, result["experiment_spec"])
+
+    def test_executor_rejects_drift_before_dispatch_and_out_of_order_stage(self):
+        cfg = config()
+        space = DesignSpace(cfg)
+        evaluator = FakeEvaluator()
+        experiment = make_experiment_spec("freeze", TASK, space.to_spec(), cfg, evaluator, "random", 0)
+        workflow = build_workflow("freeze", TASK, space.to_spec(), experiment, "random")
+        executor = WorkflowExecutor(workflow, experiment, space)
+        with self.assertRaisesRegex(ValueError, "declared order"):
+            executor.start_stage("verify")
+        evaluator.protocol_hash = "b" * 64
+        with self.assertRaisesRegex(ValueError, "frozen experiment"):
+            executor.evaluate(TASK, "search", evaluator, (16, 32, 64), "unused", 10, "freeze")
+        self.assertEqual(executor.ledger.snapshot()["spent"], 0)
+        self.assertEqual(evaluator.calls, [])
+
+    def test_executor_rejects_mislabeled_record_after_dispatch_and_counts_spent(self):
+        class Mislabeled(FakeEvaluator):
+            def evaluate(self, *args, **kwargs):
+                result = super().evaluate(*args, **kwargs)
+                result["experiment_id"] = "another-experiment"
+                return result
+        cfg = config()
+        space = DesignSpace(cfg)
+        evaluator = Mislabeled()
+        experiment = make_experiment_spec("label", TASK, space.to_spec(), cfg, evaluator, "random", 0)
+        workflow = build_workflow("label", TASK, space.to_spec(), experiment, "random")
+        executor = WorkflowExecutor(workflow, experiment, space)
+        with self.assertRaisesRegex(ValueError, "frozen request"):
+            executor.evaluate(TASK, "search", evaluator, (16, 32, 64), "unused", 10, "label")
+        self.assertEqual(executor.ledger.snapshot()["spent"], 1)
+        self.assertEqual(executor.stage_status["search"], "failed")
+        self.assertEqual(executor.search_records, [])
+
+    def test_multistage_wall_stop_skips_future_search_and_verifies_incumbent(self):
+        class Clock:
+            current = 0.0
+        clk = Clock()
+        class DeadlineEvaluator(FakeEvaluator):
+            def evaluate(self, task, candidate, directory, remaining_seconds, **kwargs):
+                result = super().evaluate(task, candidate, directory, remaining_seconds, **kwargs)
+                if kwargs.get("chosen_rows") is None:
+                    clk.current += remaining_seconds
+                return result
+        cfg = config()
+        cfg["budget"]["wall_seconds"] = 10
+        template = yaml.safe_load((ROOT / "configs/workflows/random-ga-bo.yaml").read_text())
+        with tempfile.TemporaryDirectory() as folder, patch("rsi_demo.controller.time.monotonic", lambda: clk.current):
+            result = run_session(cfg, TASK, DeadlineEvaluator(), ExperienceStore(pathlib.Path(folder)/"db"),
+                                 folder, workflow_template=template)
+        self.assertEqual(result["status"], "completed_verified")
+        self.assertEqual(result["budget_ledger"]["stage_spent"], {"warmup": 1, "genetic": 0, "bayesian": 0, "verify": 1})
+        self.assertEqual(result["workflow_state"]["stage_status"],
+                         {"warmup": "completed", "genetic": "skipped", "bayesian": "skipped", "verify": "completed"})
+
+    def test_workflow_executor_charges_failed_eval_and_state_is_rebuildable(self):
+        cfg = config()
+        cfg["budget"]["max_architecture_evaluations"] = 3
+        cfg["budget"]["verification_reserve"] = 1
+        space = DesignSpace(cfg)
+        evaluator = FakeEvaluator(fail=True)
+        experiment = make_experiment_spec("executor-test", TASK, space.to_spec(), cfg,
+                                          evaluator, "random", 1)
+        workflow = build_workflow("executor-test", TASK, space.to_spec(), experiment, "random")
+        executor = WorkflowExecutor(workflow, experiment, space)
+        with tempfile.TemporaryDirectory() as folder:
+            record = executor.evaluate(TASK, "search", evaluator, (16, 32, 64), folder, 10, "executor-test")
+        self.assertEqual(record["status"], "failed")
+        self.assertEqual(executor.ledger.snapshot()["spent"], 1)
+        executor.complete_stage("search")
+        executor.skip_stage("verify")
+        state = WorkflowStateBuilder().build(workflow, executor.stage_status, [record], executor.ledger, 9)
+        self.assertEqual(state["failed_evaluations"], 1)
+        self.assertEqual(state["candidate_evaluations"], 1)
+        self.assertEqual(state["remaining_wall_seconds"], 9)
+
+    def test_workflow_revision_is_append_only_and_cannot_change_frozen_budget(self):
+        cfg = config()
+        space = DesignSpace(cfg)
+        experiment = make_experiment_spec("revision-test", TASK, space.to_spec(), cfg,
+                                          FakeEvaluator(), "adaptive", 3)
+        workflow = build_workflow("revision-test", TASK, space.to_spec(), experiment, "adaptive")
+        revised, event = revise_workflow(workflow, experiment, "search", optimizer_id="ga",
+                                         parameters={"mutation_rate": 0.45}, stage_status="running",
+                                         decision_event_id="decision-1")
+        self.assertEqual(workflow["workflow_revision"], 0)
+        self.assertEqual(revised["workflow_revision"], 1)
+        self.assertEqual(event["parent_revision"], 0)
+        self.assertEqual(revised["stages"][0]["optimizer"]["selected_id"], "ga")
+        with self.assertRaisesRegex(ValueError, "completed/failed"):
+            revise_workflow(workflow, experiment, "search", stage_status="completed",
+                            decision_event_id="decision-2")
+        with self.assertRaisesRegex(ValueError, "not policy-tunable"):
+            revise_workflow(workflow, experiment, "search", parameters={"mapper_timeout": 99},
+                            stage_status="running", decision_event_id="decision-3")
 
     def test_deepseek_schema_and_ranges_are_enforced_without_network(self):
         class Response:
