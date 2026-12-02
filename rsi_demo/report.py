@@ -50,6 +50,18 @@ def render_report(summaries, output, memory_entries=None):
         if s.get("workflow_spec"):
             workflow_panel = ('<details><summary>Workflow 阶段、revision 与预算账本</summary>'
                               f'<pre>{esc(json.dumps({"stages": s["workflow_spec"]["stages"], "state": s["workflow_state"]}, ensure_ascii=False, indent=2))}</pre></details>')
+        if "rsi_actions" in s:
+            action_rows = []
+            for action in s["rsi_actions"]:
+                request = action["action"]
+                action_rows.append(f'<tr><td>{esc(request["action_id"])}</td><td>{esc(action["stage_id"])}</td>'
+                                   f'<td>{esc(request["action"])}</td><td>{esc(request["payload"])}</td>'
+                                   f'<td>{esc(request["reason"])}</td><td>{action["workflow_revision"]}</td></tr>')
+            workflow_panel += ('<h3>RSI 动作轨迹</h3><table><thead><tr><th>动作 ID</th><th>阶段</th><th>动作</th>'
+                               '<th>参数</th><th>证据 / 理由</th><th>revision</th></tr></thead>'
+                               f'<tbody>{"".join(action_rows)}</tbody></table>'
+                               '<details><summary>控制成本与后续观测（路径内观察，不表示因果收益）</summary>'
+                               f'<pre>{esc(json.dumps({"cost": s["rsi_cost"], "actions": s["rsi_actions"]}, ensure_ascii=False, indent=2))}</pre></details>')
         blocks.append(f'<section><h2>{esc(s["task"]["id"])} · {esc(s["mode"])} · {esc(s["run_id"])}</h2>'
                       f'<p>最佳架构 [PE mesh维度, Scratchpad KB, Accumulator KB]：{esc(best["candidate"] if best else None)}；'
                       f'固定 mapping 复核：{esc(s["verification"].get("matched", False))}</p>{svg}'
@@ -62,12 +74,12 @@ def render_report(summaries, output, memory_entries=None):
                       f'<pre>{esc(json.dumps(s.get("lesson", {}), ensure_ascii=False, indent=2))}</pre></details>'
                       f'<p>服务器产物：<code>{esc(s["directory"])}</code>；详细决策和工具命令见 events.jsonl / eval_*/request.json / layer_*/tool.log。</p></section>')
     content = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RSI DNN DSE · Demo v0.3</title><style>
+<title>RSI DNN DSE · Demo v0.4</title><style>
 body{font:15px/1.65 system-ui,sans-serif;background:#0b1220;color:#dce7f4;margin:0;padding:28px;max-width:1280px;margin:auto}
 h1,h2{color:#f8fafc}h1{font-size:28px}h2{font-size:20px}section{background:#131f32;border:1px solid #26364e;border-radius:12px;padding:22px;margin:22px 0}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid #334155;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{color:#7dd3fc}svg{width:100%;max-width:820px}svg text{fill:#cbd5e1;font-size:12px}pre{white-space:pre-wrap;max-height:340px;overflow:auto;font-size:12px}code{overflow-wrap:anywhere}.note{color:#fcd34d}
-</style><h1>RSI：DNN 硬件设计空间探索 Demo v0.3</h1>
+</style><h1>RSI：DNN 硬件设计空间探索 Demo v0.4</h1>
 <p>负载分析 → 检索候选经验 → 按观测选择搜索方法 → Timeloop 评估 → 预算与进展反馈 → 固定 mapping 复核 → 保存候选经验。</p>
 <p class="note">这些是工程闭环的试运行。单种子、小预算与不同的随机 mapping 不足以证明策略优越性或跨任务泛化。经验条目均为待验证候选。</p>
 <p>统一目标：Σ(层重复次数 × cycles) × Σ(层重复次数 × energy_uJ)，越小越好。架构调用上限包含失败与最终复核；同时受墙钟预算限制。mapper 内部无效尝试总数不可观测。</p>

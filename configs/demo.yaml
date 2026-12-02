@@ -21,6 +21,16 @@ controller:
   min_relative_improvement: 0.01
   failure_threshold: 0.5
 seed: 3
+rsi_controller:
+  decision_interval: 2
+  min_stage_evaluations: 2
+  stagnation_window: 4
+  min_relative_improvement: 0.01
+  failure_threshold: 0.5
+  cooldown_evaluations: 2
+  max_reinitializations_per_stage: 1
+  max_control_actions_per_boundary: 2
+  max_rejections: 3
 llm:
   provider: deepseek
   base_url: https://api.deepseek.com/v1

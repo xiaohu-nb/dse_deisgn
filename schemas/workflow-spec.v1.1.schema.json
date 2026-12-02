@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/workflow-spec.v1.1.schema.json",
+  "title": "RSI WorkflowSpec v1.1 finite actions",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "workflow_revision",
+    "parent_revision",
+    "experiment_ref",
+    "task_fingerprint",
+    "design_space_fingerprint",
+    "initialization",
+    "evaluation",
+    "controller",
+    "stages",
+    "total_budget",
+    "control",
+    "fingerprint"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parent_revision": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "experiment_ref": {
+      "type": "string"
+    },
+    "task_fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "design_space_fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "initialization": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "prior_ref"
+      ],
+      "properties": {
+        "strategy": {
+          "enum": [
+            "random",
+            "historical_prior"
+          ]
+        },
+        "prior_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "evaluator_id",
+        "evaluator_protocol_hash"
+      ],
+      "properties": {
+        "strategy": {
+          "const": "timeloop_only"
+        },
+        "evaluator_id": {
+          "type": "string"
+        },
+        "evaluator_protocol_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "controller": {
+      "type": "object",
+      "required": [
+        "mode",
+        "allowed_actions"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "rsi-rule",
+            "rsi-fixed"
+          ]
+        },
+        "allowed_actions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "continue",
+              "modify",
+              "reinitialize",
+              "switch",
+              "reallocate",
+              "stop"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "total_budget": {
+      "type": "object",
+      "required": [
+        "unit",
+        "maximum"
+      ],
+      "properties": {
+        "unit": {
+          "const": "candidate_evaluations"
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "timeloop_rng",
+        "revision_policy"
+      ],
+      "properties": {
+        "timeloop_rng": {
+          "const": "unknown_or_uncontrolled"
+        },
+        "revision_policy": {
+          "const": "append_only"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mutation_rate": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.8
+        },
+        "acquisition_beta": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "optimizer": {
+      "type": "object",
+      "required": [
+        "selection",
+        "selected_id",
+        "allowed",
+        "parameters"
+      ],
+      "properties": {
+        "selection": {
+          "enum": [
+            "fixed",
+            "controller_selected"
+          ]
+        },
+        "selected_id": {
+          "enum": [
+            "random",
+            "ga",
+            "bo",
+            null
+          ]
+        },
+        "allowed": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "random",
+              "ga",
+              "bo"
+            ]
+          }
+        },
+        "parameters": {
+          "$ref": "#/$defs/parameters"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "required": [
+        "stage_id",
+        "action",
+        "optimizer",
+        "input_contract",
+        "output_contract",
+        "budget",
+        "transition"
+      ],
+      "properties": {
+        "stage_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "action": {
+          "enum": [
+            "optimize",
+            "verify_incumbent"
+          ]
+        },
+        "optimizer": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/optimizer"
+            }
+          ]
+        },
+        "input_contract": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output_contract": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "candidate_evaluations"
+          ],
+          "properties": {
+            "candidate_evaluations": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "transition": {
+          "type": "object",
+          "properties": {
+            "on_budget_exhausted": {
+              "type": "string"
+            },
+            "on_stop": {
+              "const": "verify"
+            },
+            "on_complete": {
+              "const": "complete"
+            },
+            "on_no_incumbent": {
+              "const": "skip"
+            }
+          },
+          "additionalProperties": false
+        },
+        "epoch": {
+          "properties": {
+            "initialization": {
+              "enum": [
+                "optimizer",
+                "global_random",
+                "incumbent_neighbors"
+              ]
+            },
+            "initial_candidates": {
+              "type": "integer",
+              "maximum": 3,
+              "minimum": 0
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "index": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index",
+            "seed",
+            "initialization",
+            "initial_candidates"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "optimize"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "epoch"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "epoch"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

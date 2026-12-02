@@ -2,6 +2,8 @@
 
 v0.3 执行层更新（2026-12-02）：先阅读 [workflow-v1.zh.md](workflow-v1.zh.md)。优化器从共享历史提案，仿真和扣账统一由 WorkflowExecutor 管理；通过 `configs/workflows/random-ga-bo.yaml` 测试多阶段组合。不要在 GA/BO 内部直接启动 Timeloop 或维护第二份预算。下面的通用插件 API 仍需按工程设计接入。
 
+v0.4 已加入 [有限动作 RSI Controller](rsi-controller-v1.zh.md)。方法适配时须明确 epoch reset 重置哪些私有状态，并测试它不会清空外部评估历史、最优解与预算；对照实验采用 `rsi-fixed` 和相同阶段 seed，避免把执行路径差异误判成策略收益。
+
 目标：在相同 TaskSpec、DesignSpaceSpec、EvaluationRecord 和 Timeloop 协议下，分别实现 GA 与 BO 的适配版本；用固定预算比较它们是否比当前基线更有效。先验证工程与单任务效果，不以 3 个 seed 声称普遍优势。
 
 ## 开工前：项目负责人

@@ -15,6 +15,7 @@ OPTIMIZERS = {"random", "ga", "bo"}
 PARAMETER_BOUNDS = {"mutation_rate": (0.1, 0.8), "acquisition_beta": (0.5, 3.0)}
 WORKFLOW_SCHEMA_VERSION = "1.0"
 STATE_SCHEMA_VERSION = "1.0"
+RSI_ACTIONS = ["continue", "modify", "reinitialize", "switch", "reallocate", "stop"]
 
 
 def build_workflow(run_id, task, design_space, experiment, mode, initialization=None, template=None):
@@ -101,7 +102,8 @@ def validate_workflow(workflow, experiment):
               "controller", "stages", "total_budget", "control", "fingerprint"}
     if not isinstance(workflow, dict) or set(workflow) != fields:
         raise ValueError("unsupported or missing WorkflowSpec fields")
-    if workflow.get("schema_version") != WORKFLOW_SCHEMA_VERSION:
+    rsi = workflow.get("schema_version") == "1.1"
+    if workflow.get("schema_version") not in {WORKFLOW_SCHEMA_VERSION, "1.1"}:
         raise ValueError("unsupported WorkflowSpec schema_version")
     if workflow.get("experiment_ref") != experiment["experiment_id"]:
         raise ValueError("WorkflowSpec must reference its frozen ExperimentSpec")
@@ -123,8 +125,8 @@ def validate_workflow(workflow, experiment):
     if not all(isinstance(s, str) and re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", s) for s in ids) or len(set(ids)) != len(ids):
         raise ValueError("WorkflowSpec needs uniquely identified stages")
     if any(type(s.get("budget", {}).get("candidate_evaluations")) is not int or
-           s["budget"]["candidate_evaluations"] < 1 for s in stages):
-        raise ValueError("stage candidate budgets must be positive integers")
+           s["budget"]["candidate_evaluations"] < (0 if rsi else 1) for s in stages):
+        raise ValueError("invalid stage candidate budget")
     if sum(s.get("budget", {}).get("candidate_evaluations", -1) for s in stages) != maximum:
         raise ValueError("stage candidate budgets must sum to workflow total")
     if workflow["evaluation"] != {"strategy": "timeloop_only", "evaluator_id": experiment["evaluator_id"],
@@ -142,13 +144,17 @@ def validate_workflow(workflow, experiment):
     if not isinstance(workflow["workflow_id"], str) or not workflow["workflow_id"]:
         raise ValueError("workflow_id is required")
     mode = workflow["controller"].get("mode")
-    expected_actions = ["continue"] if mode == "workflow" else ["continue", "modify", "switch"]
-    if mode not in {"workflow", "adaptive", "llm", *OPTIMIZERS} or workflow["controller"] != {"mode": mode, "allowed_actions": expected_actions}:
+    expected_actions = RSI_ACTIONS if rsi else ["continue"] if mode == "workflow" else ["continue", "modify", "switch"]
+    modes = {"rsi-rule", "rsi-fixed"} if rsi else {"workflow", "adaptive", "llm", *OPTIMIZERS}
+    if mode not in modes or workflow["controller"] != {"mode": mode, "allowed_actions": expected_actions}:
         raise ValueError("unsupported workflow controller")
     if workflow["control"] != {"timeloop_rng": "unknown_or_uncontrolled", "revision_policy": "append_only"}:
         raise ValueError("unsupported workflow control")
     for i, stage in enumerate(stages):
-        if set(stage) != {"stage_id", "action", "optimizer", "input_contract", "output_contract", "budget", "transition"}:
+        stage_fields = {"stage_id", "action", "optimizer", "input_contract", "output_contract", "budget", "transition"}
+        if rsi and i < len(stages) - 1:
+            stage_fields.add("epoch")
+        if set(stage) != stage_fields:
             raise ValueError("unsupported workflow stage fields")
         if set(stage["budget"]) != {"candidate_evaluations"}:
             raise ValueError("unsupported stage budget")
@@ -165,11 +171,22 @@ def validate_workflow(workflow, experiment):
             stage["input_contract"] != ["TaskSpec", "DesignSpaceSpec", "WorkflowState", "EvaluationRecord[]"] or
             stage["output_contract"] != ["CandidateProposal[]", "EvaluationRecord[]"]):
             raise ValueError("unsupported linear search stage or transition")
+        if rsi:
+            epoch = stage["epoch"]
+            if (not isinstance(epoch, dict) or set(epoch) != {"index", "seed", "initialization", "initial_candidates"} or
+                type(epoch["index"]) is not int or epoch["index"] < 0 or type(epoch["seed"]) is not int or
+                epoch["initialization"] not in {"optimizer", "global_random", "incumbent_neighbors"} or
+                type(epoch["initial_candidates"]) is not int or not 0 <= epoch["initial_candidates"] <= 3):
+                raise ValueError("invalid optimizer epoch")
+            if (epoch["initialization"] == "optimizer") != (epoch["initial_candidates"] == 0):
+                raise ValueError("epoch initialization must match its batch size")
         optimizer = stage.get("optimizer")
         if not isinstance(optimizer, dict) or set(optimizer) != {"selection", "selected_id", "allowed", "parameters"}:
             raise ValueError("invalid optimizer contract")
         if optimizer["selection"] not in {"fixed", "controller_selected"}:
             raise ValueError("unsupported workflow optimizer selection mode")
+        if rsi and (optimizer["selection"] != "fixed" or optimizer["allowed"] != [optimizer["selected_id"]]):
+            raise ValueError("RSI uses one declared optimizer per stage; switch advances stages")
         if mode == "workflow" and optimizer["selection"] != "fixed":
             raise ValueError("template workflows require fixed optimizer stages")
         allowed = optimizer["allowed"]
@@ -177,7 +194,7 @@ def validate_workflow(workflow, experiment):
             raise ValueError("workflow includes unregistered optimizers")
         if optimizer["selected_id"] is not None and optimizer["selected_id"] not in allowed:
             raise ValueError("selected optimizer is not allowed")
-        if optimizer["selection"] == "fixed" and (optimizer["selected_id"] is None or mode != "workflow"):
+        if optimizer["selection"] == "fixed" and (optimizer["selected_id"] is None or mode not in {"workflow", "rsi-rule", "rsi-fixed"}):
             raise ValueError("fixed workflow optimizer must be registered in workflow mode")
         _validate_parameters(optimizer["parameters"])
         if optimizer["selection"] == "fixed":
@@ -185,6 +202,19 @@ def validate_workflow(workflow, experiment):
             if set(optimizer["parameters"]) - applicable[optimizer["selected_id"]]:
                 raise ValueError("parameter does not apply to selected optimizer")
     return workflow
+
+
+def build_rsi_workflow(run_id, task, design_space, experiment, template, mode="rsi-rule"):
+    """Bind a fixed-stage plan to a finite-action controller; v1.0 readers remain unchanged."""
+    workflow = build_workflow(run_id, task, design_space, experiment, "workflow", template=template)
+    workflow["schema_version"] = "1.1"
+    workflow["controller"] = {"mode": mode, "allowed_actions": RSI_ACTIONS}
+    for i, stage in enumerate(workflow["stages"][:-1]):
+        stage["epoch"] = {"index": 0, "seed": experiment["seed"] + 10007 * i,
+                          "initialization": "optimizer", "initial_candidates": 0}
+    # The method is fixed within a stage. Switching advances to the declared next stage.
+    workflow["fingerprint"] = workflow_fingerprint(workflow)
+    return validate_workflow(workflow, experiment)
 
 
 def _validate_parameters(parameters):
@@ -285,6 +315,22 @@ class BudgetLedger:
                 raise ValueError("unknown or already completed budget reservation")
             self.reserved[stage_id] -= 1
 
+    def reallocate(self, source, target, amount):
+        """Move only unspent capacity between open search stages; never touch verify."""
+        with self._lock:
+            if source == target or source == "verify" or target == "verify":
+                raise ValueError("budget transfer requires two distinct search stages")
+            if source not in self.stage_limits or target not in self.stage_limits:
+                raise ValueError("unknown transfer stage")
+            if type(amount) is not int or amount <= 0:
+                raise ValueError("transfer amount must be a positive integer")
+            if self._active or self._reservations:
+                raise ValueError("budget transfer is permitted only at an idle evaluation boundary")
+            if amount > self.stage_limits[source] - self.spent[source] - self.reserved[source]:
+                raise ValueError("transfer exceeds unspent stage budget")
+            self.stage_limits[source] -= amount
+            self.stage_limits[target] += amount
+
     def snapshot(self):
         with self._lock:
             spent = sum(self.spent.values())
@@ -328,7 +374,7 @@ class WorkflowExecutor:
         stages = self.workflow["stages"]
         index = next(i for i, stage in enumerate(stages) if stage["stage_id"] == stage_id)
         for previous in stages[:index]:
-            if self.stage_status[previous["stage_id"]] not in {"completed", "skipped"}:
+            if self.stage_status[previous["stage_id"]] not in {"completed", "skipped", "stopped"}:
                 raise ValueError("workflow stages must start in declared order")
         self.stage_status[stage_id] = "running"
         self.emit("stage_started", stage_id=stage_id)
@@ -344,6 +390,14 @@ class WorkflowExecutor:
             raise ValueError("only a pending stage can be skipped")
         self.stage_status[stage_id] = "skipped"
         self.emit("stage_skipped", stage_id=stage_id)
+
+    def stop_stage(self, stage_id):
+        if self.workflow["schema_version"] != "1.1":
+            raise ValueError("stop_stage requires a finite-action workflow")
+        if self.stage_status.get(stage_id) != "running" or self.ledger.snapshot()["active_calls"]:
+            raise ValueError("only an idle running stage can stop")
+        self.stage_status[stage_id] = "stopped"
+        self.emit("stage_stopped", stage_id=stage_id)
 
     def terminate(self, status="failed"):
         if status not in {"failed", "cancelled"}:
@@ -434,7 +488,7 @@ class WorkflowStateBuilder:
         identifiers = [r["candidate_id"] for r in records]
         budget = ledger.snapshot()
         state = {
-            "schema_version": STATE_SCHEMA_VERSION,
+            "schema_version": "1.1" if workflow["schema_version"] == "1.1" else STATE_SCHEMA_VERSION,
             "workflow_id": workflow["workflow_id"],
             "workflow_revision": workflow["workflow_revision"],
             "current_stage": next((key for key, value in stage_status.items() if value == "running"), None),
@@ -454,7 +508,7 @@ class WorkflowStateBuilder:
 
 
 def validate_workflow_state(state):
-    if state.get("schema_version") != STATE_SCHEMA_VERSION:
+    if state.get("schema_version") not in {STATE_SCHEMA_VERSION, "1.1"}:
         raise ValueError("unsupported WorkflowState schema_version")
     for key in ("candidate_evaluations", "successful_evaluations", "failed_evaluations"):
         if type(state.get(key)) is not int or state[key] < 0:
@@ -463,7 +517,10 @@ def validate_workflow_state(state):
         raise ValueError("WorkflowState evaluation counts do not add up")
     if not 0 <= state["recent_failure_rate"] <= 1 or not 0 <= state["candidate_diversity"] <= 1:
         raise ValueError("WorkflowState rates must be in [0,1]")
-    if not all(value in {"pending", "running", "completed", "skipped", "failed", "cancelled"}
+    statuses = {"pending", "running", "completed", "skipped", "failed", "cancelled"}
+    if state["schema_version"] == "1.1":
+        statuses.add("stopped")
+    if not all(value in statuses
                for value in state["stage_status"].values()):
         raise ValueError("unsupported stage status")
     budget = state["budget"]

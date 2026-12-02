@@ -1,4 +1,4 @@
-# RSI DNN 硬件搜索 Demo v0.3
+# RSI DNN 硬件搜索 Demo v0.4
 
 这是建立在 DOSA 工具和负载资源之上的独立试验框架。目标是完成可解释、可回放、会积累经验的最小闭环。规则控制器为默认模式；可选 DeepSeek 控制器只从受限方法中选择，不生成评估器或执行代码，也不宣称已证明递归自我改进。
 
@@ -9,6 +9,8 @@
 两位成员如何拆分 GA/BO 适配工作见 [`docs/student-task-plan.zh.md`](docs/student-task-plan.zh.md)。
 
 **v0.3 已实现 Workflow 执行层与基础状态记录**：固定 YAML 多阶段搜索、统一预算账本、受限版本变更和日志回放。使用、验收结果与边界见 [`docs/workflow-v1.zh.md`](docs/workflow-v1.zh.md)。
+
+**v0.4 已加入有限动作 RSI Controller**：continue、modify、reinitialize、switch、reallocate、stop；新增规则策略 `rsi-rule` 与同执行器的匹配固定对照 `rsi-fixed`。动作契约、触发规则、经验归档和 LLM 接口边界见 [`docs/rsi-controller-v1.zh.md`](docs/rsi-controller-v1.zh.md)。
 
 ## 已实现的闭环
 
@@ -51,6 +53,10 @@ python -m unittest discover -s tests -v
 # 默认主负载 resnet50；7 个搜索架构 + 1 个固定 mapping 复核
 bash run.sh run --mode adaptive --seed 0
 
+# 有限动作规则策略 / 匹配固定工作流对照
+bash run.sh run --mode rsi-rule --seed 0
+bash run.sh run --mode rsi-fixed --seed 0
+
 # 显式固定工作流：Random 2 → GA 3 → BO 2 → 自动复核 1
 bash run.sh run --workload resnet50 --workflow configs/workflows/random-ga-bo.yaml --seed 22
 # 用实际 run ID 替换下面的路径；回放不启动原生工具
@@ -85,6 +91,8 @@ bash run.sh run --mode llm --seed 0 --max-evals 4 --wall-seconds 180
 每个 run 另保存 `task_spec.json`、`design_space_spec.json`、`experiment_spec.json`；每次评估的 `evaluation.json` 是带 schema 版本的 EvaluationRecord。Task fingerprint 只由 workload 相对 URI 和源文件 SHA-256 组成，不包含服务器绝对路径；`runtime_bindings` 仅用于当前主机调用 DOSA。
 
 v0.3 另保存 `workflow_spec.json`、`workflow_revisions/*.json`、`workflow_state.json` 和执行生命周期事件。每次启动 evaluator 前即扣候选预算；mapper/model 调用量单独汇总。当前支持轨迹回放，不支持暂停后续跑。
+
+v0.4 的 `rsi-rule/rsi-fixed` 使用 WorkflowSpec/State v1.1，额外记录动作提案、拒绝、执行与后续观测，以及 `rsi_cost` 控制/提案耗时。策略经验保存为待验证条目，尚不自动修改全局规则；旧 `llm` 模式仍是原有方法选择器。
 
 代理筛选设计、PredictionRecord、晋级/审计规则和失效保护见 [`docs/engineering-design.zh.md`](docs/engineering-design.zh.md) 的 4.6–4.7 节。当前 245 点硬件空间尚不大；先测全 Timeloop sweep 成本。如果几十分钟可穷举，筛选模型的训练/校准开销可能不划算。代理策略更适合更大设计空间、昂贵 mapping、跨多个 workload 复用模型的场景。
 

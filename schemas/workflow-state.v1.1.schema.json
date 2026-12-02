@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/workflow-state.v1.1.schema.json",
+  "title": "RSI WorkflowState v1.1 finite actions",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "workflow_revision",
+    "current_stage",
+    "stage_status",
+    "candidate_evaluations",
+    "successful_evaluations",
+    "failed_evaluations",
+    "best_edp_uj_cycle",
+    "recent_relative_improvement",
+    "candidate_diversity",
+    "recent_failure_rate",
+    "budget",
+    "remaining_wall_seconds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "workflow_id": {
+      "type": "string"
+    },
+    "workflow_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "current_stage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stage_status": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "skipped",
+          "failed",
+          "cancelled",
+          "stopped"
+        ]
+      }
+    },
+    "candidate_evaluations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "successful_evaluations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_evaluations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "best_edp_uj_cycle": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "recent_relative_improvement": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "candidate_diversity": {
+      "description": "Unique candidate ID fraction in search records; not geometric diversity",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "recent_failure_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "budget": {
+      "$ref": "#/$defs/ledger"
+    },
+    "remaining_wall_seconds": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "required": [
+        "unit",
+        "total",
+        "spent",
+        "reserved",
+        "available",
+        "stage_limits",
+        "stage_spent",
+        "stage_reserved",
+        "mapper_invocations",
+        "model_invocations",
+        "active_calls",
+        "unknown_tool_cost_calls"
+      ],
+      "properties": {
+        "unit": {
+          "const": "candidate_evaluations"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "spent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "available": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stage_limits": {
+          "$ref": "#/$defs/counts"
+        },
+        "stage_spent": {
+          "$ref": "#/$defs/counts"
+        },
+        "stage_reserved": {
+          "$ref": "#/$defs/counts"
+        },
+        "mapper_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_tool_cost_calls": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

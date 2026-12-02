@@ -245,7 +245,7 @@ class CoreTests(unittest.TestCase):
 
     def test_published_json_schemas_are_valid_json_and_versioned(self):
         schemas = sorted((ROOT / "schemas").glob("*.schema.json"))
-        self.assertEqual(len(schemas), 7)
+        self.assertEqual(len(schemas), 10)
         for path in schemas:
             with self.subTest(schema=path.name):
                 schema = json.loads(path.read_text())

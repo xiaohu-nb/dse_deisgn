@@ -82,6 +82,19 @@ class ExperienceStore:
                    "limitations": ["Single path; optimizer contributions are not causal comparisons.",
                                    "No held-out generalization or strategy superiority established."],
                    "source": summary["directory"], "created_at": now()}
+        if "rsi_actions" in summary:
+            payload["strategy_experience"] = {
+                "status": "candidate_unvalidated", "policy": summary["rsi_policy"],
+                "workflow_id": summary["workflow_spec"]["workflow_id"],
+                "final_revision": summary["workflow_spec"]["workflow_revision"],
+                "workflow_fingerprint": summary["workflow_spec"]["fingerprint"],
+                "task_fingerprint": summary["task"]["fingerprint"],
+                "design_space_fingerprint": summary["design_space_spec"]["fingerprint"],
+                "evaluator_protocol_hash": summary["evaluator_hash"],
+                "controller_cost": summary["rsi_cost"],
+                "actions": summary["rsi_actions"],
+                "evidence_events": str(pathlib.Path(summary["directory"])/"events.jsonl"),
+                "use": "descriptive evidence only; no automated policy promotion or causal action reward"}
         self.put(summary["run_id"], "session", payload)
         return payload
 

@@ -26,12 +26,12 @@ def main():
     task_parser.add_argument("--workload", default="conv_test")
     run = subs.add_parser("run")
     run.add_argument("--workload", default="resnet50")
-    run.add_argument("--mode", choices=["adaptive", "llm", "random", "ga", "bo"], default="adaptive")
+    run.add_argument("--mode", choices=["adaptive", "llm", "random", "ga", "bo", "rsi-rule", "rsi-fixed"], default="adaptive")
     run.add_argument("--seed", type=int)
     run.add_argument("--memory", action="store_true")
     run.add_argument("--max-evals", type=int)
     run.add_argument("--wall-seconds", type=float)
-    run.add_argument("--workflow", help="YAML linear fixed-stage template; cannot combine with --memory or --mode")
+    run.add_argument("--workflow", help="YAML stage template; optionally add --mode rsi-rule for finite actions")
     replay = subs.add_parser("replay", help="Reconstruct workflow state from saved events; does not resume a job")
     replay.add_argument("run_directory")
     report = subs.add_parser("report")
@@ -69,8 +69,9 @@ def main():
     elif args.command == "run":
         template = None
         if args.workflow:
-            if args.memory or "--mode" in sys.argv or any(a.startswith("--mode=") for a in sys.argv):
-                parser.error("--workflow selects fixed workflow execution; do not combine with --mode or --memory")
+            explicit_mode = "--mode" in sys.argv or any(a.startswith("--mode=") for a in sys.argv)
+            if args.memory or (explicit_mode and args.mode not in {"rsi-rule", "rsi-fixed"}):
+                parser.error("--workflow accepts only --mode rsi-rule/rsi-fixed and cannot combine with --memory")
             template = yaml.safe_load(pathlib.Path(args.workflow).read_text())
             if template is None:
                 parser.error("workflow template cannot be empty")

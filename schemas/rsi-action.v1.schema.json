@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaohu-nb/dse_deisgn/schemas/rsi-action.v1.schema.json",
+  "title": "RSI finite action v1",
+  "type": "object",
+  "required": ["schema_version", "action_id", "based_on_revision", "state_fingerprint", "action", "payload", "reason", "expected_risk"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "action_id": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "based_on_revision": {"type": "integer", "minimum": 0},
+    "state_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "action": {"enum": ["continue", "modify", "reinitialize", "switch", "reallocate", "stop"]},
+    "payload": {"type": "object"},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "expected_risk": {"type": "string", "minLength": 1, "maxLength": 2000}
+  },
+  "oneOf": [
+    {"properties": {"action": {"enum": ["continue", "stop"]}, "payload": {"maxProperties": 0}}},
+    {"properties": {"action": {"const": "modify"}, "payload": {
+      "required": ["parameters"], "properties": {"parameters": {"type": "object", "minProperties": 1,
+        "properties": {"mutation_rate": {"type": "number", "minimum": 0.1, "maximum": 0.8},
+                       "acquisition_beta": {"type": "number", "minimum": 0.5, "maximum": 3.0}},
+        "additionalProperties": false}}, "additionalProperties": false}}},
+    {"properties": {"action": {"const": "reinitialize"}, "payload": {
+      "required": ["strategy", "initial_candidates"],
+      "properties": {"strategy": {"enum": ["global_random", "incumbent_neighbors"]},
+                     "initial_candidates": {"type": "integer", "minimum": 1, "maximum": 3}}, "additionalProperties": false}}},
+    {"properties": {"action": {"const": "switch"}, "payload": {
+      "required": ["target_stage"], "properties": {"target_stage": {"type": "string"}}, "additionalProperties": false}}},
+    {"properties": {"action": {"const": "reallocate"}, "payload": {
+      "required": ["source_stage", "target_stage", "amount"],
+      "properties": {"source_stage": {"type": "string"}, "target_stage": {"type": "string"},
+                     "amount": {"type": "integer", "minimum": 1}}, "additionalProperties": false}}}
+  ],
+  "additionalProperties": false
+}
