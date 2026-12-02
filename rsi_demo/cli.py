@@ -26,7 +26,7 @@ def main():
     task_parser.add_argument("--workload", default="conv_test")
     run = subs.add_parser("run")
     run.add_argument("--workload", default="resnet50")
-    run.add_argument("--mode", choices=["adaptive", "llm", "random", "ga", "bo", "rsi-rule", "rsi-fixed"], default="adaptive")
+    run.add_argument("--mode", choices=["adaptive", "llm", "random", "ga", "bo", "rsi-rule", "rsi-fixed", "rsi-llm"], default="adaptive")
     run.add_argument("--seed", type=int)
     run.add_argument("--memory", action="store_true")
     run.add_argument("--max-evals", type=int)
@@ -70,8 +70,8 @@ def main():
         template = None
         if args.workflow:
             explicit_mode = "--mode" in sys.argv or any(a.startswith("--mode=") for a in sys.argv)
-            if args.memory or (explicit_mode and args.mode not in {"rsi-rule", "rsi-fixed"}):
-                parser.error("--workflow accepts only --mode rsi-rule/rsi-fixed and cannot combine with --memory")
+            if args.memory or (explicit_mode and args.mode not in {"rsi-rule", "rsi-fixed", "rsi-llm"}):
+                parser.error("--workflow accepts only finite-action RSI modes and cannot combine with --memory")
             template = yaml.safe_load(pathlib.Path(args.workflow).read_text())
             if template is None:
                 parser.error("workflow template cannot be empty")

@@ -146,7 +146,7 @@ def validate_workflow(workflow, experiment):
         raise ValueError("workflow_id is required")
     mode = workflow["controller"].get("mode")
     expected_actions = RSI_ACTIONS if rsi else ["continue"] if mode == "workflow" else ["continue", "modify", "switch"]
-    modes = {"rsi-rule", "rsi-fixed"} if rsi else {"workflow", "adaptive", "llm", *OPTIMIZERS}
+    modes = {"rsi-rule", "rsi-fixed", "rsi-llm"} if rsi else {"workflow", "adaptive", "llm", *OPTIMIZERS}
     if mode not in modes or workflow["controller"] != {"mode": mode, "allowed_actions": expected_actions}:
         raise ValueError("unsupported workflow controller")
     if workflow["control"] != {"timeloop_rng": "unknown_or_uncontrolled", "revision_policy": "append_only"}:
@@ -195,7 +195,7 @@ def validate_workflow(workflow, experiment):
             raise ValueError("workflow includes unregistered optimizers")
         if optimizer["selected_id"] is not None and optimizer["selected_id"] not in allowed:
             raise ValueError("selected optimizer is not allowed")
-        if optimizer["selection"] == "fixed" and (optimizer["selected_id"] is None or mode not in {"workflow", "rsi-rule", "rsi-fixed"}):
+        if optimizer["selection"] == "fixed" and (optimizer["selected_id"] is None or mode not in {"workflow", "rsi-rule", "rsi-fixed", "rsi-llm"}):
             raise ValueError("fixed workflow optimizer must be registered in workflow mode")
         _validate_parameters(optimizer["parameters"])
         if optimizer["selection"] == "fixed":

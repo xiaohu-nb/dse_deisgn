@@ -50,7 +50,7 @@ def choose_action(mode, history, config, remaining):
 
 def run_session(config, task, evaluator: Evaluator, store, runs_root, mode="adaptive", seed=3, use_memory=False,
                 workflow_template=None, rsi_policy=None):
-    if mode in {"rsi-rule", "rsi-fixed"}:
+    if mode in {"rsi-rule", "rsi-fixed", "rsi-llm"}:
         if use_memory:
             raise ValueError("finite-action RSI v1 does not use cross-run memory")
         from .rsi_runtime import run_rsi_session

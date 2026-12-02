@@ -33,11 +33,16 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
         raise ValueError("RSI v1 requires EDP and one reserved verification")
     maximum = config["budget"]["max_architecture_evaluations"]
     template = copy.deepcopy(template if template is not None else default_rsi_template(maximum))
-    if mode not in {"rsi-rule", "rsi-fixed"}:
+    if mode not in {"rsi-rule", "rsi-fixed", "rsi-llm"}:
         raise ValueError("unsupported RSI mode")
     if mode == "rsi-fixed" and policy is not None:
         raise ValueError("matched fixed mode cannot override its policy")
-    policy = policy or (FixedRSIController() if mode == "rsi-fixed" else RuleRSIController())
+    if policy is None:
+        if mode == "rsi-llm":
+            from .llm_rsi_policy import DeepSeekRSIPolicy
+            policy = DeepSeekRSIPolicy(config)
+        else:
+            policy = FixedRSIController() if mode == "rsi-fixed" else RuleRSIController()
     policy_version = getattr(policy, "policy_version", f"injected:{type(policy).__name__}")
     space = DesignSpace(config)
     run_id = time.strftime("%Y%m%d-%H%M%S", time.gmtime()) + "-" + uuid.uuid4().hex[:8]
@@ -60,6 +65,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                "workflow_spec": workflow, "workflow_revisions": [], "workflow_state": None,
                "rsi_policy": {"version": policy_version, "implementation": type(policy).__name__, "settings": settings},
                "rsi_actions": [], "rsi_cost": {"policy_calls": 0, "policy_wall_seconds": 0.0,
+                                              "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
                                               "action_wall_seconds": 0.0, "rejected_actions": 0,
                                               "proposal_calls": 0, "proposal_wall_seconds": 0.0},
                "implementation_hashes": {str(p.relative_to(ROOT)): sha(p) for p in sorted((ROOT/"rsi_demo").glob("*.py"))},
@@ -134,6 +140,12 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                             request = make_action(executor.workflow, observed, number, reason="Policy failed; continue the validated plan.")
                         summary["rsi_cost"]["policy_calls"] += 1
                         summary["rsi_cost"]["policy_wall_seconds"] += time.monotonic() - policy_started
+                        call = getattr(policy, "last_call", None)
+                        if isinstance(call, dict) and call.get("number") == number:
+                            summary["rsi_cost"]["api_calls"] += int(call.get("api_attempted", False))
+                            for field in ("prompt_tokens", "completion_tokens"):
+                                summary["rsi_cost"][field] += call.get(field) or 0
+                            executor.emit("policy_call", **call)
                         try:
                             serial_request = json.loads(json.dumps(request, allow_nan=False))
                         except (ValueError, TypeError):
