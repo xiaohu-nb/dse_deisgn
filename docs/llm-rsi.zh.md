@@ -1,5 +1,7 @@
 # DeepSeek 六动作 RSI 试运行
 
+2026-12-03 已接入最近 10 个观测、前 5 个成功硬件、GA/BO 诊断和最近 6 条动作短期记忆；实际输入格式和查看路径见 [LLM 输入与短期记忆](llm-context-memory.zh.md)。
+
 `--mode rsi-llm` 使用与 `rsi-rule`、`rsi-fixed` 相同的阶段计划、Timeloop 评估器、`WorkflowExecutor.apply_action()` 校验器和 `BudgetLedger`。模型只返回 `continue / modify / reinitialize / switch / reallocate / stop` 的动作提议；引用当前 workflow revision 和 state fingerprint 的动作封装由本地代码生成。
 
 ## 凭据

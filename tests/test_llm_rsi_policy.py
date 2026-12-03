@@ -68,6 +68,23 @@ class DeepSeekRSIPolicyTests(unittest.TestCase):
                 policy.decide(context(), 1)
         self.assertEqual(policy.last_call["status"], "error")
 
+    def test_enriched_evidence_is_sent_in_actual_api_body(self):
+        policy = self.make_policy()
+        ctx = context()
+        extra = {"decision_context_version": "1.0", "recent_observations": [{"status": "failed"}],
+                 "top_candidates": [], "optimizer_diagnostics": {"available": False},
+                 "short_term_memory": {"scope": "current_run_only", "entries": [{"status": "rejected"}]}}
+        ctx.update(extra)
+        reply = {"choices": [{"message": {"content": json.dumps({"action": "continue", "payload": {},
+                            "reason": "Need more evidence", "expected_risk": "Uncertain"})}}]}
+        with patch("rsi_demo.llm_rsi_policy.urllib.request.urlopen", return_value=FakeResponse(json.dumps(reply).encode())) as call:
+            policy.decide(ctx, 1)
+        sent = json.loads(json.loads(call.call_args.args[0].data)["messages"][1]["content"])
+        for key, value in extra.items():
+            self.assertEqual(sent[key], value)
+        self.assertEqual(policy.last_observation, sent)
+        self.assertNotIn("unit-test-secret", json.dumps(sent))
+
 
 if __name__ == "__main__":
     unittest.main()

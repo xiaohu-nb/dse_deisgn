@@ -1,0 +1,599 @@
+{
+  "allowed_actions": [
+    "continue",
+    "stop",
+    "modify",
+    "reinitialize"
+  ],
+  "stage_id": "bayesian",
+  "next_stage": null,
+  "stage_evaluations": 2,
+  "stage_successes": 2,
+  "stage_remaining": 2,
+  "stage_recent_failure_rate": 0.0,
+  "stage_relative_improvement": null,
+  "stage_stagnant": false,
+  "recent_coordinate_spread": 0.21117559100050567,
+  "unseen_candidates": 236,
+  "estimated_evaluation_seconds": 9.505749999999999,
+  "remaining_search_wall_seconds": 117.28904124489054,
+  "reinitializations": 0,
+  "evaluations_since_change": 2,
+  "decision_context_version": "1.0",
+  "task_summary": {
+    "task_id": "resnet50",
+    "fingerprint": "a9ec388bac66a6816ae06b22aa40c4e126ce73349089deef827a0dd930245433",
+    "features": {
+      "unique_layers": 24,
+      "layer_instances": 54,
+      "total_macs": 4089184256,
+      "matrix_fraction": 0.6851851851851852,
+      "mean_channels": 965.5370370370371
+    }
+  },
+  "design_space_summary": {
+    "schema_version": "1.0",
+    "space_id": "gemmini_arch.v1",
+    "variables": [
+      {
+        "id": "pe_mesh",
+        "type": "integer",
+        "domain": [
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "unit": "PE_per_dimension"
+      },
+      {
+        "id": "scratchpad_kb",
+        "type": "integer",
+        "domain": [
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          866
+        ],
+        "unit": "KiB"
+      },
+      {
+        "id": "accumulator_kb",
+        "type": "integer",
+        "domain": [
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1569
+        ],
+        "unit": "KiB"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "total_memory_kb",
+        "kind": "sum_lte",
+        "variables": [
+          "scratchpad_kb",
+          "accumulator_kb"
+        ],
+        "limit": 4096,
+        "unit": "KiB"
+      }
+    ],
+    "candidate_format": "named_values.v1",
+    "fingerprint": "1273c2df3d133122818c680d8b76d84257f4003b7896ec60c9dbbc3f5770342d"
+  },
+  "objective": {
+    "id": "edp_uj_cycle",
+    "direction": "minimize",
+    "unit": "uJ*cycle"
+  },
+  "evaluation_protocol": {
+    "hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72",
+    "settings": {
+      "name": "timeloop",
+      "mapper_algorithm": "random",
+      "mapping_samples": 2,
+      "mapping_seed": 7,
+      "threads": 1
+    },
+    "warning": "Mapping search is approximate; a plateau does not prove convergence."
+  },
+  "recent_observations": [
+    {
+      "record_id": "e2cda36c-c1a5-40d4-99c1-2eedca88f043",
+      "candidate": {
+        "pe_mesh": 8,
+        "scratchpad_kb": 256,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 202422938291662.8,
+      "stage_id": "warmup",
+      "optimizer": "random",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.382,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "b79d0d68-5dbd-4c79-8f70-6bf0cad51514",
+      "candidate": {
+        "pe_mesh": 32,
+        "scratchpad_kb": 866,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 95159065241597.55,
+      "stage_id": "warmup",
+      "optimizer": "random",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.28,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "b863fc88-b9ff-4a3e-83b6-871464bb13a9",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 512,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 77769638724524.58,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.331,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "dc4535ce-70b4-4ff1-a6ad-e831aed48c86",
+      "candidate": {
+        "pe_mesh": 32,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 75603899624070.8,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.23,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "173210fd-7419-4807-b270-722571f129be",
+      "candidate": {
+        "pe_mesh": 64,
+        "scratchpad_kb": 512,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 107499760279128.28,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.428,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "5ce694e3-208f-49fa-9c07-6583e49c4f94",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 64
+      },
+      "status": "completed",
+      "edp_uj_cycle": 55287558728758.445,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.378,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "3ad48141-0ce4-4670-a9b3-b62d63ecc856",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 256,
+        "accumulator_kb": 64
+      },
+      "status": "completed",
+      "edp_uj_cycle": 64892126849568.37,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.481,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "ee8dd3da-cae8-4b93-b1fc-643a65a6f944",
+      "candidate": {
+        "pe_mesh": 16,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 16
+      },
+      "status": "completed",
+      "edp_uj_cycle": 70803364020188.5,
+      "stage_id": "bayesian",
+      "optimizer": "bo",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.281,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "f2d0fb47-30ac-4a8f-97e3-3178cbce39bf",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 64,
+        "accumulator_kb": 16
+      },
+      "status": "completed",
+      "edp_uj_cycle": 31350841517556.35,
+      "stage_id": "bayesian",
+      "optimizer": "bo",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.883,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    }
+  ],
+  "top_candidates": [
+    {
+      "record_id": "f2d0fb47-30ac-4a8f-97e3-3178cbce39bf",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 64,
+        "accumulator_kb": 16
+      },
+      "status": "completed",
+      "edp_uj_cycle": 31350841517556.35,
+      "stage_id": "bayesian",
+      "optimizer": "bo",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.883,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "5ce694e3-208f-49fa-9c07-6583e49c4f94",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 64
+      },
+      "status": "completed",
+      "edp_uj_cycle": 55287558728758.445,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.378,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "3ad48141-0ce4-4670-a9b3-b62d63ecc856",
+      "candidate": {
+        "pe_mesh": 128,
+        "scratchpad_kb": 256,
+        "accumulator_kb": 64
+      },
+      "status": "completed",
+      "edp_uj_cycle": 64892126849568.37,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.481,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "ee8dd3da-cae8-4b93-b1fc-643a65a6f944",
+      "candidate": {
+        "pe_mesh": 16,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 16
+      },
+      "status": "completed",
+      "edp_uj_cycle": 70803364020188.5,
+      "stage_id": "bayesian",
+      "optimizer": "bo",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.281,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    },
+    {
+      "record_id": "dc4535ce-70b4-4ff1-a6ad-e831aed48c86",
+      "candidate": {
+        "pe_mesh": 32,
+        "scratchpad_kb": 16,
+        "accumulator_kb": 1569
+      },
+      "status": "completed",
+      "edp_uj_cycle": 75603899624070.8,
+      "stage_id": "genetic",
+      "optimizer": "ga",
+      "optimizer_epoch": 0,
+      "workflow_revision": 0,
+      "wall_seconds": 9.23,
+      "failure_category": null,
+      "evaluator_protocol_hash": "4582e9108a6ca088003cab1571e86e7661056c1715dae3bee1dcdcd5126fee72"
+    }
+  ],
+  "optimizer_diagnostics": {
+    "optimizer": "bo",
+    "stage_id": "bayesian",
+    "optimizer_epoch": 0,
+    "available": true,
+    "source": "last_proposal_in_current_epoch",
+    "measurement": {
+      "predictive_uncertainty_available": true,
+      "training_points": 8,
+      "unseen_points_at_fit": 237,
+      "selected_predicted_log_edp": 31.858033610707217,
+      "selected_std_log_edp": 0.3904729893447865,
+      "std_log_edp_min": 0.09254661011851863,
+      "std_log_edp_median": 0.2771561011703412,
+      "std_log_edp_max": 0.39928504853145425,
+      "acquisition_beta": 1.5,
+      "history_size_at_proposal": 8
+    },
+    "limitation": "GP uncertainty is in log EDP units; it is not calibrated hardware measurement noise."
+  },
+  "short_term_memory": {
+    "schema_version": "1.0",
+    "scope": "current_run_only",
+    "max_entries": 6,
+    "interpretation": "Measured followup until the next applied action; association is not causal benefit.",
+    "entries": [
+      {
+        "action_id": "action-1",
+        "action": "continue",
+        "payload": {},
+        "reason": "Warmup stage has 0 evaluations so far with 2 remaining and no observations yet; evidence is too weak to stop or modify, so proceed with the planned random warmup evaluations.",
+        "expected_risk": "low",
+        "status": "applied",
+        "stage_id": "warmup",
+        "policy_version": "deepseek-finite-actions.v2",
+        "rejection_reason": null,
+        "start_evaluation_index": 0,
+        "incumbent_before": null,
+        "end_evaluation_index": 2,
+        "outcome": {
+          "evaluations": 2,
+          "successful": 2,
+          "incumbent_after": 95159065241597.55,
+          "relative_improvement": null,
+          "evaluation_wall_seconds": 18.662,
+          "mapper_calls": 48,
+          "window_closed": true
+        }
+      },
+      {
+        "action_id": "action-2",
+        "action": "continue",
+        "payload": {},
+        "reason": "Warmup completed 2 evaluations with an incumbent at 9.5e13 and the genetic stage has not yet run (0/5 evaluations). Evidence is too weak to stop or modify; proceed with the planned GA stage to explore the 243 unseen candidates.",
+        "expected_risk": "low",
+        "status": "applied",
+        "stage_id": "genetic",
+        "policy_version": "deepseek-finite-actions.v2",
+        "rejection_reason": null,
+        "start_evaluation_index": 2,
+        "incumbent_before": 95159065241597.55,
+        "end_evaluation_index": 4,
+        "outcome": {
+          "evaluations": 2,
+          "successful": 2,
+          "incumbent_after": 75603899624070.8,
+          "relative_improvement": 0.20549976576460172,
+          "evaluation_wall_seconds": 18.561,
+          "mapper_calls": 48,
+          "window_closed": true
+        }
+      },
+      {
+        "action_id": "action-3",
+        "action": "continue",
+        "payload": {},
+        "reason": "Genetic stage has 2/5 evaluations with 2 successes, no failures, and a 20.5% relative improvement over the warmup incumbent (9.5e13 to 7.56e13). Elite pool shows 2 unique elites with mean pairwise distance 0.34, indicating healthy diversity rather than premature convergence. Stage is not stagnant and 241 unseen candidates remain. Evidence is still weak (only 2 GA evaluations) and no rejection to resolve, so continue the planned GA stage.",
+        "expected_risk": "low",
+        "status": "applied",
+        "stage_id": "genetic",
+        "policy_version": "deepseek-finite-actions.v2",
+        "rejection_reason": null,
+        "start_evaluation_index": 4,
+        "incumbent_before": 75603899624070.8,
+        "end_evaluation_index": 6,
+        "outcome": {
+          "evaluations": 2,
+          "successful": 2,
+          "incumbent_after": 55287558728758.445,
+          "relative_improvement": 0.2687208066823583,
+          "evaluation_wall_seconds": 18.806,
+          "mapper_calls": 48,
+          "window_closed": true
+        }
+      },
+      {
+        "action_id": "action-4",
+        "action": "continue",
+        "payload": {},
+        "reason": "Genetic stage has 4/5 evaluations, all successful, with the incumbent improving from 9.5e13 to 5.53e13 (latest window relative improvement 0.269). Elite pool shows 3 unique elites with mean pairwise distance 0.34, indicating healthy diversity rather than premature convergence. Stage is not stagnant, no failures, and 239 unseen candidates remain. Evidence supports continuing the planned GA stage for its final evaluation before switching to bayesian.",
+        "expected_risk": "low",
+        "status": "applied",
+        "stage_id": "genetic",
+        "policy_version": "deepseek-finite-actions.v2",
+        "rejection_reason": null,
+        "start_evaluation_index": 6,
+        "incumbent_before": 55287558728758.445,
+        "end_evaluation_index": 7,
+        "outcome": {
+          "evaluations": 1,
+          "successful": 1,
+          "incumbent_after": 55287558728758.445,
+          "relative_improvement": 0,
+          "evaluation_wall_seconds": 9.481,
+          "mapper_calls": 24,
+          "window_closed": true
+        }
+      },
+      {
+        "action_id": "action-5",
+        "action": "continue",
+        "payload": {},
+        "reason": "Genetic stage finished its 5 evaluations with the incumbent improved from 9.5e13 to 5.53e13 (best candidate pe_mesh=128, scratchpad=16, accumulator=64). The bayesian stage has 0/4 evaluations and 238 unseen candidates remain, so evidence is too weak to stop or modify; proceed with the planned BO stage.",
+        "expected_risk": "low",
+        "status": "applied",
+        "stage_id": "bayesian",
+        "policy_version": "deepseek-finite-actions.v2",
+        "rejection_reason": null,
+        "start_evaluation_index": 7,
+        "incumbent_before": 55287558728758.445,
+        "outcome": {
+          "evaluations": 2,
+          "successful": 2,
+          "incumbent_after": 31350841517556.35,
+          "relative_improvement": 0.4329494331380405,
+          "evaluation_wall_seconds": 19.164,
+          "mapper_calls": 48,
+          "window_closed": false
+        }
+      }
+    ]
+  },
+  "controller_cost": {
+    "policy_calls": 5,
+    "policy_wall_seconds": 6.791623912751675,
+    "api_calls": 5,
+    "prompt_tokens": 17286,
+    "completion_tokens": 478,
+    "action_wall_seconds": 0.05732985166832805,
+    "rejected_actions": 0,
+    "proposal_calls": 9,
+    "proposal_wall_seconds": 0.4250002345070243
+  },
+  "stages": [
+    {
+      "id": "warmup",
+      "optimizer": {
+        "selection": "fixed",
+        "selected_id": "random",
+        "allowed": [
+          "random"
+        ],
+        "parameters": {}
+      },
+      "epoch": {
+        "index": 0,
+        "seed": 1,
+        "initialization": "optimizer",
+        "initial_candidates": 0
+      }
+    },
+    {
+      "id": "genetic",
+      "optimizer": {
+        "selection": "fixed",
+        "selected_id": "ga",
+        "allowed": [
+          "ga"
+        ],
+        "parameters": {
+          "mutation_rate": 0.4
+        }
+      },
+      "epoch": {
+        "index": 0,
+        "seed": 10008,
+        "initialization": "optimizer",
+        "initial_candidates": 0
+      }
+    },
+    {
+      "id": "bayesian",
+      "optimizer": {
+        "selection": "fixed",
+        "selected_id": "bo",
+        "allowed": [
+          "bo"
+        ],
+        "parameters": {
+          "acquisition_beta": 1.5
+        }
+      },
+      "epoch": {
+        "index": 0,
+        "seed": 20015,
+        "initialization": "optimizer",
+        "initial_candidates": 0
+      }
+    }
+  ],
+  "budget": {
+    "unit": "candidate_evaluations",
+    "total": 12,
+    "spent": 9,
+    "reserved": 0,
+    "available": 3,
+    "stage_limits": {
+      "warmup": 2,
+      "genetic": 5,
+      "bayesian": 4,
+      "verify": 1
+    },
+    "stage_spent": {
+      "warmup": 2,
+      "genetic": 5,
+      "bayesian": 2,
+      "verify": 0
+    },
+    "stage_reserved": {
+      "warmup": 0,
+      "genetic": 0,
+      "bayesian": 0,
+      "verify": 0
+    },
+    "mapper_invocations": 216,
+    "model_invocations": 0,
+    "active_calls": 0,
+    "unknown_tool_cost_calls": 0
+  },
+  "incumbent": {
+    "candidate": [
+      128,
+      64,
+      16
+    ],
+    "edp_uj_cycle": 31350841517556.35
+  }
+}

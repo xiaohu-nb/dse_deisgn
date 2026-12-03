@@ -16,8 +16,16 @@ class Proposers:
         self.space = space
         self.rng = random.Random(seed)
         self.seed = seed
+        self.last_diagnostics = None
 
     def ask(self, method, history, mutation_rate=0.4, acquisition_beta=1.5):
+        candidate, proposal = self._ask(method, history, mutation_rate, acquisition_beta)
+        self.last_diagnostics = proposal.get("diagnostics", {"method": method, "fallback": proposal.get("fallback"),
+                                                             "predictive_uncertainty_available": False})
+        self.last_diagnostics = {**self.last_diagnostics, "history_size_at_proposal": len(history)}
+        return candidate, proposal
+
+    def _ask(self, method, history, mutation_rate=0.4, acquisition_beta=1.5):
         seen = {tuple(row["candidate"]) for row in history}
         available = [x for x in self.space.candidates if x not in seen]
         if not available:
@@ -55,7 +63,12 @@ class Proposers:
             i = int(np.argmin(lcb))
             return available[i], {"method": method, "training_points": len(good),
                                   "acquisition": f"log_edp_mean - {acquisition_beta} * std", "predicted_log_edp": float(mean[i]),
-                                  "predicted_std": float(std[i])}
+                                  "predicted_std": float(std[i]),
+                                  "diagnostics": {"predictive_uncertainty_available": True,
+                                      "training_points": len(good), "unseen_points_at_fit": len(available),
+                                      "selected_predicted_log_edp": float(mean[i]), "selected_std_log_edp": float(std[i]),
+                                      "std_log_edp_min": float(np.min(std)), "std_log_edp_median": float(np.median(std)),
+                                      "std_log_edp_max": float(np.max(std)), "acquisition_beta": acquisition_beta}}
         if method not in REGISTRY:
             raise ValueError(f"unregistered optimizer: {method}")
         return self.rng.choice(available), {"method": method, "fallback": "insufficient successful observations"}

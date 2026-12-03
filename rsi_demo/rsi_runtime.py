@@ -11,6 +11,7 @@ from .rsi_controller import (FiniteActionController, RuleRSIController, FixedRSI
 from .space import DesignSpace
 from .specs import make_experiment_spec
 from .workflow import WorkflowExecutor, WorkflowStateBuilder, build_rsi_workflow
+from .decision_context import ShortTermMemory, enrich_context
 
 
 def default_rsi_template(maximum):
@@ -50,6 +51,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
     workflow = build_rsi_workflow(run_id, task, space.to_spec(), experiment, template, mode)
     executor = WorkflowExecutor(workflow, experiment, space)
     gate = FiniteActionController(executor, settings)
+    memory = ShortTermMemory()
     builder = WorkflowStateBuilder(config["controller"]["batch_size"])
     directory = pathlib.Path(runs_root).resolve() / run_id
     directory.mkdir(parents=True, exist_ok=False)
@@ -87,12 +89,15 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
         summary["architecture_calls"] = summary["budget_ledger"]["spent"]
         summary["workflow_spec"] = executor.workflow
         summary["workflow_state"] = state()
+        summary["short_term_memory"] = memory.snapshot(executor.search_records)
+        write_json(directory / "short_term_memory.json", summary["short_term_memory"])
         write_json(directory / "workflow_spec.json", executor.workflow)
         write_json(directory / "workflow_state.json", summary["workflow_state"])
         write_json(directory / "summary.json", summary)
         append_json(directory / "events.jsonl", {"type": "state_snapshot", "at": now(), "state": summary["workflow_state"]})
 
     def emit(event):
+        memory.observe(event, executor.search_records)
         if event["type"] == "workflow_revision":
             summary["workflow_revisions"].append(copy.deepcopy(event))
             write_json(directory / "workflow_revisions" / f'{event["workflow_revision"]:04d}.json', event["workflow_spec"])
@@ -130,6 +135,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                         context = gate.context(stage_id, summary["evaluations"], observed, space,
                                                deadline - time.monotonic() - reserve_seconds)
                         context["controller_cost"] = copy.deepcopy(summary["rsi_cost"])
+                        enrich_context(context, executor, space, task, evaluator, memory)
                         number += 1
                         policy_started = time.monotonic()
                         policy_error = None
@@ -142,6 +148,11 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                         summary["rsi_cost"]["policy_wall_seconds"] += time.monotonic() - policy_started
                         call = getattr(policy, "last_call", None)
                         if isinstance(call, dict) and call.get("number") == number:
+                            policy_input = getattr(policy, "last_observation", None)
+                            if policy_input is not None:
+                                write_json(directory / "policy_inputs" / f"{number:04d}.json", policy_input)
+                                call["input_snapshot_ref"] = f"policy_inputs/{number:04d}.json"
+                                call["input_snapshot_sha256"] = stable_hash(policy_input)
                             summary["rsi_cost"]["api_calls"] += int(call.get("api_attempted", False))
                             for field in ("prompt_tokens", "completion_tokens"):
                                 summary["rsi_cost"][field] += call.get(field) or 0
@@ -157,7 +168,8 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                             outcome = executor.apply_action(request, context, policy_version)
                         except (ValueError, TypeError, KeyError) as exc:
                             summary["rsi_cost"]["rejected_actions"] += 1
-                            executor.emit("action_rejected", request=serial_request, error=f"{type(exc).__name__}: {exc}")
+                            executor.emit("action_rejected", request=serial_request, error=f"{type(exc).__name__}: {exc}",
+                                          stage_id=stage_id, policy_version=policy_version)
                             # A single deterministic fallback. Do not poll an invalid policy indefinitely.
                             number += 1
                             fallback = make_action(executor.workflow, observed, number, reason="Rejected action; continue the validated plan.")
