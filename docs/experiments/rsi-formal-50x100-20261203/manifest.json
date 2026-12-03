@@ -1,0 +1,3004 @@
+{
+  "experiment": "rsi-six-strategy-comparison.v1",
+  "created_at": "2026-12-03T11:15:22Z",
+  "workers": 18,
+  "search_budget": 50,
+  "verification_budget": 1,
+  "mapping_search_size": 100,
+  "initialization": "seeded maximin in normalized log coordinates; 8 shared points",
+  "decision_boundaries": [
+    13,
+    18,
+    23,
+    28,
+    33,
+    38,
+    43,
+    48
+  ],
+  "jobs": [
+    {
+      "trial_id": "A-seed0",
+      "group": "A",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "random",
+            "optimizer": "random",
+            "parameters": {},
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "B-seed0",
+      "group": "B",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "C-seed0",
+      "group": "C",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "D-seed0",
+      "group": "D",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "E-seed0",
+      "group": "E",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-rule",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "F-seed0",
+      "group": "F",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1000
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            64,
+            1569
+          ],
+          [
+            8,
+            866,
+            16
+          ],
+          [
+            64,
+            16,
+            16
+          ],
+          [
+            8,
+            512,
+            1569
+          ],
+          [
+            128,
+            866,
+            64
+          ],
+          [
+            8,
+            16,
+            256
+          ],
+          [
+            32,
+            128,
+            128
+          ],
+          [
+            64,
+            866,
+            1569
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 11,
+          "ga": 101,
+          "bo": 1001
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-llm",
+      "evaluator_protocol_hash": "0096633dd6741b625e50f1788ba472af0a0d1a4fb9c1194b39ccec40f45cd9d2"
+    },
+    {
+      "trial_id": "A-seed1",
+      "group": "A",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "random",
+            "optimizer": "random",
+            "parameters": {},
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "B-seed1",
+      "group": "B",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "C-seed1",
+      "group": "C",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "D-seed1",
+      "group": "D",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "E-seed1",
+      "group": "E",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-rule",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "F-seed1",
+      "group": "F",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1001
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            8,
+            256,
+            1569
+          ],
+          [
+            128,
+            16,
+            16
+          ],
+          [
+            16,
+            866,
+            16
+          ],
+          [
+            128,
+            32,
+            1569
+          ],
+          [
+            8,
+            16,
+            64
+          ],
+          [
+            128,
+            866,
+            256
+          ],
+          [
+            16,
+            16,
+            1569
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 12,
+          "ga": 102,
+          "bo": 1002
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-llm",
+      "evaluator_protocol_hash": "9234369a8c74b1c295f421ff12e8859f8a5aa3a486eba87964551d4cd6d59056"
+    },
+    {
+      "trial_id": "A-seed2",
+      "group": "A",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "random",
+            "optimizer": "random",
+            "parameters": {},
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    },
+    {
+      "trial_id": "B-seed2",
+      "group": "B",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    },
+    {
+      "trial_id": "C-seed2",
+      "group": "C",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 42
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    },
+    {
+      "trial_id": "D-seed2",
+      "group": "D",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-fixed",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    },
+    {
+      "trial_id": "E-seed2",
+      "group": "E",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-rule",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    },
+    {
+      "trial_id": "F-seed2",
+      "group": "F",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "workload": "resnet50",
+      "config": {
+        "dosa_root": "/data6/user21312216/dosa",
+        "objective": "edp_uj_cycle",
+        "space": {
+          "pe": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "scratchpad_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            866
+          ],
+          "accumulator_kb": [
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1569
+          ]
+        },
+        "constraints": {
+          "max_total_memory_kb": 4096
+        },
+        "evaluator": {
+          "name": "timeloop",
+          "mapper_algorithm": "random",
+          "mapping_samples": 100,
+          "threads": 1,
+          "call_timeout_seconds": 30,
+          "mapping_seed": 1002
+        },
+        "budget": {
+          "max_architecture_evaluations": 51,
+          "wall_seconds": 7200,
+          "verification_reserve": 1
+        },
+        "controller": {
+          "batch_size": 2,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5
+        },
+        "seed": 3,
+        "rsi_controller": {
+          "decision_interval": 5,
+          "min_stage_evaluations": 2,
+          "stagnation_window": 5,
+          "min_relative_improvement": 0.01,
+          "failure_threshold": 0.5,
+          "cooldown_evaluations": 5,
+          "max_reinitializations_per_stage": 1,
+          "max_control_actions_per_boundary": 1,
+          "max_rejections": 3
+        },
+        "llm": {
+          "provider": "deepseek",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "temperature": 0,
+          "max_tokens": 384,
+          "timeout_seconds": 20,
+          "max_api_calls": 8
+        },
+        "initial_design": [
+          [
+            128,
+            866,
+            1569
+          ],
+          [
+            8,
+            16,
+            16
+          ],
+          [
+            8,
+            64,
+            1569
+          ],
+          [
+            32,
+            866,
+            16
+          ],
+          [
+            128,
+            16,
+            256
+          ],
+          [
+            8,
+            866,
+            256
+          ],
+          [
+            128,
+            64,
+            16
+          ],
+          [
+            32,
+            128,
+            128
+          ]
+        ],
+        "optimizer_seeds": {
+          "random": 13,
+          "ga": 103,
+          "bo": 1003
+        },
+        "decision_schedule": [
+          13,
+          18,
+          23,
+          28,
+          33,
+          38,
+          43,
+          48
+        ]
+      },
+      "template": {
+        "schema_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "initialization",
+            "optimizer": "random",
+            "candidate_evaluations": 8
+          },
+          {
+            "stage_id": "ga",
+            "optimizer": "ga",
+            "parameters": {
+              "mutation_rate": 0.4
+            },
+            "candidate_evaluations": 21
+          },
+          {
+            "stage_id": "bo",
+            "optimizer": "bo",
+            "parameters": {
+              "acquisition_beta": 1.5
+            },
+            "candidate_evaluations": 21
+          }
+        ]
+      },
+      "mode": "rsi-llm",
+      "evaluator_protocol_hash": "f33e8ec8c868683e155540a5613a807d3b522126f9cf9af89382ef1a1ffc7592"
+    }
+  ],
+  "task_fingerprint": "a9ec388bac66a6816ae06b22aa40c4e126ce73349089deef827a0dd930245433",
+  "task_source_hashes": {
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/unique_layers.yaml": "e07b47334c0e478eeaa3043e1697b7690919c6ec07d73f50bd54873691968c26",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/layer_count.yaml": "4513ac124c6a6b114b4b98bc3eda51b86d93f520a0b847ca1d5c382df60465a1",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.2.yaml": "d3a353876d8744a9327506879c5d2a6ff96bdeb28008872c9450bbc16a518918",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.5.yaml": "d991a999dfe7d22174d7d74df9078dfe6d8557d5ad441b4c9057042d56bc8432",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.8.yaml": "28e45bebd8fe8121dd504b61902cc1f99f08f843feab65d8c08058660e105bb8",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.11.yaml": "8bc36c265d6d597fcb0377852cb4dd0443560580a2ac4dbbcaa6c34091d6d5b9",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.15.yaml": "99dd7130502d6eec897f6d85bac698489850c758fc02ecc805cca7ae4153e3c1",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.33.yaml": "6e7fce6b729018ff1172a6b0de70a3d501f944473cca70cf8489e9317318086a",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.36.yaml": "454cf21f33f2a81773b38b49dd13d50daf8e4d924c79a690c5b976d49089e5ff",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.39.yaml": "fd81db3a4749bd3d466a4f021fe88eebfad9dfc55e4d086df79bbf4edf1e6568",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.40.yaml": "ff87985901f7ca77eab42423ed8567aaad4c3b1300f6a70635a29304e0cc63d9",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.43.yaml": "82e940e609640298e01455593f1309c988588068088cad339dffcc28a4861eb6",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.46.yaml": "64be156c6e6c8963abbf989efb30f21b7fb3abc96713391c7e2bdbd7868f1fa5",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.70.yaml": "019e8b9f7173fe9af0d303355453facf3227fc599ffcd5e0276477b8ff5625b2",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.73.yaml": "7fc4d970dc0c57d4639fcf0ed11b17652f87a5511815c76541541760d3054cf2",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.76.yaml": "1e3ba1166ce2e014fd3288ecfa9af83beae07a6b258eb1e4e3176b35eee941f1",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.77.yaml": "426bff5b40497cad48608aa5f8a7c6376f5f57c36810a551e01c70ca7d1cfefc",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.80.yaml": "68166077a5543982508cb99683f240c9c5ca7b63b993a3291382bc788de9dc3b",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.83.yaml": "c08d511296485901ad58cbb2756b46927f978c85d8244dedf0355d4521fa7c0d",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.125.yaml": "cf33d4dc57c28ed3292e1dfae342977f780e7da9a915a1ee163b89b35d74edf6",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.128.yaml": "a5353ed484648d9487fe3e548718fe261b02803ef2c8c678ab14529aabf4722e",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.131.yaml": "6ce2f5db72d4a316fbda3caa357614204991899a8adcc7d58a7ddae67a03e9aa",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.132.yaml": "a5f7d426643d774ee18212a527a3bda21264d2a6e17ee313753a00f3a55e4d46",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.135.yaml": "87808acdcede1e102aeaf4d371c60cec44ec4e7a6913b5debfb4f7ca8f9ad1df",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_input.138.yaml": "f523174826faf4554c6180df12afd683c7a0c4e54ba598f1f8beda9944fddeff",
+    "/data6/user21312216/dosa/dataset/workloads/resnet50/_outputs_3356.yaml": "5873ff3e8b7a0210d50a4ddbbbc8791da06dfd23f83ff222469f5b25970c1f19"
+  },
+  "implementation_hashes": {
+    "rsi_demo/__init__.py": "2f3c1755e007150e93dbb62c2113bb364208bb937bcf2caedd971228bea1ea4c",
+    "rsi_demo/cli.py": "b8a073cf06589e99c3beabdd1233d9a159d62e17502380cade32cd03e462a409",
+    "rsi_demo/common.py": "fb191fc61b59dbea6d5f56c41878d8c6e89f890a86b537c456350123b2aba5ad",
+    "rsi_demo/contracts.py": "e4f3ae4b132ba8a44c26cba628b53ac4281167ba190d07c632b969dd5d0189d5",
+    "rsi_demo/controller.py": "cd0a2c475a79584df5068a9f9bf140466a6d953003bae837e6986658ed22394f",
+    "rsi_demo/decision_context.py": "1d83c6755a7df115506fade3a2ed365bbb46a8a6da5de02fa80c79caa0ee5a0d",
+    "rsi_demo/evaluators.py": "8fcc7e10970c9fc11bc15d790b95b4a21185480ef24ef6e51cc048fcaad686a0",
+    "rsi_demo/executor_actions.py": "515e713327eb82ed361330b7bcf0c506557ee016c48cb34f9e23e9ac1b2e8827",
+    "rsi_demo/llm_controller.py": "469cc919015b040b9e142c2d2ecd7296acd9a42c4f0294d93140730c22eeb290",
+    "rsi_demo/llm_rsi_policy.py": "3033cbd490e9b95a2c8d5941d600fdd029ae58d7ef0f9b35b97cff7878c344ce",
+    "rsi_demo/memory.py": "015a8754a3a5b504340bc9054b0317d83e340e3af126835be34f9d6d91dd5871",
+    "rsi_demo/optimizers.py": "980c491ee512185bbd7c29f2affbb376c5b219f84f31e3155cbf3104b708eb01",
+    "rsi_demo/report.py": "11cdfc0ac683232f6e6abbe72e901127bfb94bf5024fa0a5db0c07b4751a7b3a",
+    "rsi_demo/rsi_controller.py": "90cbb62c5998b469864def8390c6e9d5277a2183872b8afae3a2f5b776e38a35",
+    "rsi_demo/rsi_runtime.py": "577305e20a63e8a23e0d56a852e414c8ea4d010cfee9d0fed2de339491fa37de",
+    "rsi_demo/space.py": "632863df743b62e33eb9ba1613ebadf5ab5eff8f5a5fcc44ab1d9f61f1d8cde7",
+    "rsi_demo/specs.py": "53b3c3a2379e388682408da425823021bc6b58af5ff3f89950b98d74782e521d",
+    "rsi_demo/task.py": "702da9f310a95016d89a3cf6e2cbb39ee94890bfeab58d260cc14aa555eeacc2",
+    "rsi_demo/test_core.py": "bfe1f728e66b0d8f072c08e23bf29a779877ca465ba912e45f6034a733dd337e",
+    "rsi_demo/worker.py": "b1d46546c74620e8eecbded71d6d3ff31c620bd79a809fffe2f9db4d824a9700",
+    "rsi_demo/workflow.py": "d225b16d535995ea0a5e6bf336838670bd2b7d305de2cfa0dd52d1d997838324"
+  },
+  "driver_sha256": "8b6d1f15e471004a14ed109c33a6c49a3e2d1c044aa8d3d1440ee62f877dfaae",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ]
+}

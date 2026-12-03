@@ -59,7 +59,8 @@
         "strategy": {
           "enum": [
             "random",
-            "historical_prior"
+            "historical_prior",
+            "coverage_design"
           ]
         },
         "prior_ref": {
@@ -102,7 +103,8 @@
         "mode": {
           "enum": [
             "rsi-rule",
-            "rsi-fixed"
+            "rsi-fixed",
+            "rsi-llm"
           ]
         },
         "allowed_actions": {

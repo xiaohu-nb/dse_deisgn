@@ -135,9 +135,9 @@ def validate_workflow(workflow, experiment):
         raise ValueError("WorkflowSpec cannot change evaluator protocol")
     initialization = workflow["initialization"]
     if (set(initialization) != {"strategy", "prior_ref"} or
-        initialization["strategy"] not in {"random", "historical_prior"} or
+        initialization["strategy"] not in ({"random", "historical_prior", "coverage_design"} if rsi else {"random", "historical_prior"}) or
         (initialization["strategy"] == "random" and initialization["prior_ref"] is not None) or
-        (initialization["strategy"] == "historical_prior" and not isinstance(initialization["prior_ref"], str))):
+        (initialization["strategy"] in {"historical_prior", "coverage_design"} and not isinstance(initialization["prior_ref"], str))):
         raise ValueError("unsupported workflow initialization")
     revision = workflow["workflow_revision"]
     if type(revision) is not int or revision < 0 or workflow["parent_revision"] != (revision - 1 if revision else None):
@@ -412,6 +412,7 @@ class WorkflowExecutor:
         self.last_change_at = {}
         self.last_transfer_at = {}
         self.proposers = {}
+        self.initial_design = ()
         self.search_stopped = False
 
     @property

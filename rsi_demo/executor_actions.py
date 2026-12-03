@@ -156,6 +156,11 @@ def propose(executor, stage_id):
     incumbent = executor.incumbent
     stage = next(s for s in executor.workflow["stages"] if s["stage_id"] == stage_id)
     epoch = stage["epoch"]
+    if stage_id == executor.workflow["stages"][0]["stage_id"] and executor.initial_design:
+        observed = [r for r in records if r.get("stage_id") == stage_id]
+        if len(observed) < len(executor.initial_design):
+            candidate = executor.initial_design[len(observed)]
+            return candidate, {"method": "coverage_design", "initial_design_index": len(observed)}
     key = (stage_id, epoch["index"])
     if key not in executor.proposers:
         executor.proposers[key] = Proposers(executor.design_space, epoch["seed"])

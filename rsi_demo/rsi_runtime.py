@@ -10,7 +10,7 @@ from .rsi_controller import (FiniteActionController, RuleRSIController, FixedRSI
                              controller_settings, make_action)
 from .space import DesignSpace
 from .specs import make_experiment_spec
-from .workflow import WorkflowExecutor, WorkflowStateBuilder, build_rsi_workflow
+from .workflow import WorkflowExecutor, WorkflowStateBuilder, build_rsi_workflow, workflow_fingerprint, validate_workflow
 from .decision_context import ShortTermMemory, enrich_context
 
 
@@ -49,7 +49,28 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
     run_id = time.strftime("%Y%m%d-%H%M%S", time.gmtime()) + "-" + uuid.uuid4().hex[:8]
     experiment = make_experiment_spec(run_id, task, space.to_spec(), config, evaluator, mode, seed)
     workflow = build_rsi_workflow(run_id, task, space.to_spec(), experiment, template, mode)
+    initial_design = config.get("initial_design", [])
+    if initial_design:
+        if (not isinstance(initial_design, list) or any(not space.valid(v) for v in initial_design) or
+                len({tuple(v) for v in initial_design}) != len(initial_design) or
+                workflow["stages"][0]["budget"]["candidate_evaluations"] != len(initial_design)):
+            raise ValueError("initial_design must uniquely fill the first stage with valid candidates")
+        workflow["initialization"] = {"strategy": "coverage_design", "prior_ref": stable_hash(initial_design)}
+    schedule = config.get("decision_schedule")
+    if schedule is not None and (not isinstance(schedule, list) or
+            any(type(x) is not int or not len(initial_design) < x < maximum - 1 for x in schedule) or
+            schedule != sorted(set(schedule))):
+        raise ValueError("decision_schedule must be sorted unique post-initialization search boundaries")
+    stage_seeds = config.get("optimizer_seeds", {})
+    if stage_seeds and (set(stage_seeds) != {"random", "ga", "bo"} or any(type(x) is not int for x in stage_seeds.values())):
+        raise ValueError("optimizer_seeds requires integer seeds for random, ga, bo")
+    for stage in workflow["stages"][:-1]:
+        if stage_seeds:
+            stage["epoch"]["seed"] = stage_seeds[stage["optimizer"]["selected_id"]]
+    workflow["fingerprint"] = workflow_fingerprint(workflow)
+    validate_workflow(workflow, experiment)
     executor = WorkflowExecutor(workflow, experiment, space)
+    executor.initial_design = tuple(tuple(v) for v in initial_design)
     gate = FiniteActionController(executor, settings)
     memory = ShortTermMemory()
     builder = WorkflowStateBuilder(config["controller"]["batch_size"])
@@ -110,6 +131,7 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
     executor.on_event = emit
     executor.emit("workflow_created", workflow_spec=copy.deepcopy(workflow))
     number = 0
+    scheduled_boundaries = set()
     stop_all = False
     try:
         while not stop_all:
@@ -125,9 +147,12 @@ def run_rsi_session(config, task, evaluator, store, runs_root, seed, template=No
                     stop_all = True
                     break
                 count = sum(r.get("stage_id") == stage_id for r in summary["evaluations"])
-                decide_now = last_decision_at is None or count - last_decision_at >= settings["decision_interval"]
+                boundary = len(summary["evaluations"])
+                decide_now = ((boundary in schedule and boundary not in scheduled_boundaries) if schedule is not None else
+                              last_decision_at is None or count - last_decision_at >= settings["decision_interval"])
                 effect = "continue"
                 if decide_now:
+                    scheduled_boundaries.add(boundary)
                     last_decision_at = count
                     for control_step in range(settings["max_control_actions_per_boundary"]):
                         # Controller sees search time only: verification wall reserve is protected.
