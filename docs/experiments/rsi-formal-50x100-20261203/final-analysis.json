@@ -1,0 +1,4185 @@
+{
+  "at": "2026-12-03T11:56:07Z",
+  "results": [
+    {
+      "trial_id": "A-seed0",
+      "group": "A",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/A-seed0/runs/20261203-111621-81998b7a",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 169982941724.16998,
+      "best_candidate": [
+        128,
+        128,
+        256
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        189037532637.91998,
+        189037532637.91998,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        178288191393.2,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998,
+        169982941724.16998
+      ],
+      "wall_seconds": 1445.479,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "random": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007129572331905365,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.2841183878481388,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.03163012722507119
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-81998b7a",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1445.479,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.4633843194798062,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1350.4948539999978,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "3190980e77667818bfa1c383a8ca7b72c63681a0b3f3b3079935d3914b4d1385",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "A-seed1",
+      "group": "A",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/A-seed1/runs/20261203-111621-fd91ba8d",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 203158042425.58997,
+      "best_candidate": [
+        128,
+        256,
+        128
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        237695601420.43002,
+        207357393402.86,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997,
+        203158042425.58997
+      ],
+      "wall_seconds": 1353.088,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "random": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007097820285707712,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28494163043797016,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.031817163806408644
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-fd91ba8d",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1353.088,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.5134055429661493,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1257.236647999999,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "30b513a5fb825050f001b82711c549dc9ac4048773f6319ab63fdff6acb97537",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "A-seed2",
+      "group": "A",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/A-seed2/runs/20261203-111621-67cad657",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1418.393,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "random": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.00717326020821929,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28768138075247407,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.031491104513406754
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-67cad657",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1418.393,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "random": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1323.9745780000019,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "f5b2437cf09a266d84f5acca7f08351b2961ce9c9e9cfde21688d68e3c8959e2",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "B-seed0",
+      "group": "B",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/B-seed0/runs/20261203-111621-9f70c312",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 165296102914.36002,
+      "best_candidate": [
+        128,
+        256,
+        1569
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        221992099739.4,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002
+      ],
+      "wall_seconds": 1575.479,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007380216382443905,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28734674537554383,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.0325376340188086
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-9f70c312",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1575.479,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.5048774115810686,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1480.2578169999983,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "6574e0b5e3a48a59812e1d6c583c1d1ed67af78f7114e4569098ea4e87e8600b",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "B-seed1",
+      "group": "B",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/B-seed1/runs/20261203-111621-39c2880f",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 206621521607.28003,
+      "best_candidate": [
+        128,
+        128,
+        128
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        242694077445.66998,
+        218640161195.64005,
+        218640161195.64005,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003,
+        206621521607.28003
+      ],
+      "wall_seconds": 1549.283,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007217842154204845,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.2843437623232603,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.033075613901019096
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-39c2880f",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1549.283,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.4880371856394605,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1453.6781559999981,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "637896ef603631a3dbdafc2bdcc6330151876b106eb970036425b36d84138202",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "B-seed2",
+      "group": "B",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/B-seed2/runs/20261203-111621-0f2b1d42",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1600.275,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007251986302435398,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28625046322122216,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.03214431134983897
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-0f2b1d42",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1600.275,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1504.6825779999992,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "d7949200310a4741c268a4e52791e58a3a48dc24719dd32eb590e6c296b422ff",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "C-seed0",
+      "group": "C",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/C-seed0/runs/20261203-111621-bf83c88d",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 165296102914.36002,
+      "best_candidate": [
+        128,
+        256,
+        1569
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        208478108697.65997,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002
+      ],
+      "wall_seconds": 1733.746,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007292461581528187,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.2874218663200736,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 1.1426353929564357
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-bf83c88d",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1733.746,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.5048774115810686,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1638.5632289999985,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "2aed764b1574060fbbde3a934c09bdab2a39740d735a2b101af878bd84b5e5cd",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "C-seed1",
+      "group": "C",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/C-seed1/runs/20261203-111621-546a4d69",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 183752573633.37003,
+      "best_candidate": [
+        128,
+        256,
+        64
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        307460507505.04,
+        216190439087.69995,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        207930806343.60004,
+        207930806343.60004,
+        205976644557.42,
+        205976644557.42,
+        205976644557.42,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003,
+        183752573633.37003
+      ],
+      "wall_seconds": 1602.729,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007114463020116091,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28439508052542806,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 1.4405230022966862
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-546a4d69",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1602.729,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.6732310270575945,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1506.5474250000004,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "f256dc1ec09750dc2cf3ea41323fa305f3491c2722fdd1da480a2b6254fe28be",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "C-seed2",
+      "group": "C",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/C-seed2/runs/20261203-111621-d4f0e640",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        193023921618.90002,
+        193023921618.90002,
+        193023921618.90002,
+        193023921618.90002,
+        193023921618.90002,
+        174503796666.24002,
+        164965734653.40002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1746.585,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007263607811182737,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28858757577836514,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 1.2337010107003152
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-d4f0e640",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1746.585,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "bo": 42,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1650.3556559999986,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "b6706c5b69c0d7b76663c069132cbcb0cdf1a05b728386461a714d49315aeb85",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "D-seed0",
+      "group": "D",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/D-seed0/runs/20261203-111621-789e60a4",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 165296102914.36002,
+      "best_candidate": [
+        128,
+        256,
+        1569
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        221992099739.4,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002
+      ],
+      "wall_seconds": 1671.937,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007371946703642607,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.2898323917761445,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.7312726872041821
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-789e60a4",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1671.937,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.5048774115810686,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1576.1689229999984,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "8e12fad0256b933d6324366cdcbe6c1320bd06c2880cab4c03be928e4fe96308",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "D-seed1",
+      "group": "D",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/D-seed1/runs/20261203-111621-f0339bf1",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 187053840368.81998,
+      "best_candidate": [
+        64,
+        256,
+        512
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        242694077445.66998,
+        218640161195.64005,
+        218640161195.64005,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        213811054176.28003,
+        207357393402.86,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998
+      ],
+      "wall_seconds": 1593.208,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007379574701189995,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.2894298634491861,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.6821577739901841
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-f0339bf1",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1593.208,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.6437005885514586,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1497.0009849999963,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "4358656ab5659a454407d4b9e1575f6628c7375f5f1d656c5e89daf0559060f6",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "D-seed2",
+      "group": "D",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/D-seed2/runs/20261203-111621-c8fa2908",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1712.442,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 0.007325103040784597,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.28538278862833977,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.7920177644118667
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-c8fa2908",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1712.442,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1616.2951169999994,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "61cf8b6b04d4b70f3f0680e505153556655f23832d3bd229632fb5862885f44e",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "Matched fixed-plan baseline: keep declared stages and parameters."
+        }
+      ]
+    },
+    {
+      "trial_id": "E-seed0",
+      "group": "E",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/E-seed0/runs/20261203-111621-9e52031c",
+      "search_attempts": 39,
+      "search_successes": 39,
+      "best_edp_uj_cycle": 165296102914.36002,
+      "best_candidate": [
+        128,
+        256,
+        1569
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        208478108697.65997,
+        203844393054.00003,
+        203844393054.00003,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002
+      ],
+      "wall_seconds": 1314.899,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 40,
+        "reserved": 0,
+        "available": 11,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 6,
+        "policy_wall_seconds": 0.005467578768730164,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.3003261014819145,
+        "rejected_actions": 0,
+        "proposal_calls": 39,
+        "proposal_wall_seconds": 0.6973551036790013
+      },
+      "actions": [
+        "modify",
+        "switch",
+        "continue",
+        "reinitialize",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "mapping_calls": 936,
+      "mapping_target_reached": 936,
+      "mapping_stop_reasons": {
+        "search_size_reached": 936
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-9e52031c",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1314.899,
+        "spent": 40,
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "actions": [
+          "modify",
+          "switch",
+          "continue",
+          "reinitialize",
+          "continue",
+          "continue"
+        ],
+        "revisions": 3,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.5048774115810686,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 93600,
+      "mapping_observed_valid": 93600,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1239.1091739999986,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "bbaf6f5476a6817f7a90aba8e92c444c0eb906ff9c0c034524cbf49de71b9b2a",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "modify",
+          "payload": {
+            "parameters": {
+              "mutation_rate": 0.25
+            }
+          },
+          "reason": "At least two feasible stage evaluations; lower GA mutation for local exploitation."
+        },
+        {
+          "at": 18,
+          "action": "switch",
+          "payload": {
+            "target_stage": "bo"
+          },
+          "reason": "Stage progress is below threshold over the configured window."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        },
+        {
+          "at": 28,
+          "action": "reinitialize",
+          "payload": {
+            "strategy": "global_random",
+            "initial_candidates": 2
+          },
+          "reason": "Final search stage has stagnated; try one bounded restart."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        }
+      ]
+    },
+    {
+      "trial_id": "E-seed1",
+      "group": "E",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/E-seed1/runs/20261203-111621-39d465b5",
+      "search_attempts": 39,
+      "search_successes": 39,
+      "best_edp_uj_cycle": 187053840368.81998,
+      "best_candidate": [
+        64,
+        256,
+        512
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        205976644557.42,
+        205976644557.42,
+        205976644557.42,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998
+      ],
+      "wall_seconds": 1214.079,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 40,
+        "reserved": 0,
+        "available": 11,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 6,
+        "policy_wall_seconds": 0.005446171388030052,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.3004644908942282,
+        "rejected_actions": 0,
+        "proposal_calls": 39,
+        "proposal_wall_seconds": 0.5938300234265625
+      },
+      "actions": [
+        "modify",
+        "switch",
+        "continue",
+        "reinitialize",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "mapping_calls": 936,
+      "mapping_target_reached": 936,
+      "mapping_stop_reasons": {
+        "search_size_reached": 936
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-39d465b5",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1214.079,
+        "spent": 40,
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "actions": [
+          "modify",
+          "switch",
+          "continue",
+          "reinitialize",
+          "continue",
+          "continue"
+        ],
+        "revisions": 3,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.6437005885514586,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 93600,
+      "mapping_observed_valid": 93600,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1137.6936700000008,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "fdec9d3ec8b9951bc1f411a42754f7ad6550f6fbde881f82272b6197da3acfe5",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "modify",
+          "payload": {
+            "parameters": {
+              "mutation_rate": 0.25
+            }
+          },
+          "reason": "At least two feasible stage evaluations; lower GA mutation for local exploitation."
+        },
+        {
+          "at": 18,
+          "action": "switch",
+          "payload": {
+            "target_stage": "bo"
+          },
+          "reason": "Stage progress is below threshold over the configured window."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        },
+        {
+          "at": 28,
+          "action": "reinitialize",
+          "payload": {
+            "strategy": "global_random",
+            "initial_candidates": 2
+          },
+          "reason": "Final search stage has stagnated; try one bounded restart."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        }
+      ]
+    },
+    {
+      "trial_id": "E-seed2",
+      "group": "E",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/E-seed2/runs/20261203-111621-85991b5d",
+      "search_attempts": 43,
+      "search_successes": 43,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1504.312,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 44,
+        "reserved": 0,
+        "available": 7,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 22,
+          "bo": 20,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 15,
+          "bo": 20,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1032,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 6,
+        "policy_wall_seconds": 0.005500350147485733,
+        "api_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "action_wall_seconds": 0.3503856975585222,
+        "rejected_actions": 0,
+        "proposal_calls": 43,
+        "proposal_wall_seconds": 0.6721361451782286
+      },
+      "actions": [
+        "modify",
+        "reallocate",
+        "switch",
+        "continue",
+        "reinitialize",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "mapping_calls": 1032,
+      "mapping_target_reached": 1032,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1032
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-85991b5d",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1504.312,
+        "spent": 44,
+        "mapper_invocations": 1032,
+        "model_invocations": 24,
+        "actions": [
+          "modify",
+          "reallocate",
+          "switch",
+          "continue",
+          "reinitialize",
+          "continue"
+        ],
+        "revisions": 4,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 22,
+          "bo": 20,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 15,
+          "bo": 20,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 0,
+      "api_attempts": 0,
+      "api_statuses": {},
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 103200,
+      "mapping_observed_valid": 103200,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1421.1073700000002,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "2f464749c80aec27e8b4fb06cf267b260de69dcd3c76c8d6c5ce781257ffac93",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "modify",
+          "payload": {
+            "parameters": {
+              "mutation_rate": 0.25
+            }
+          },
+          "reason": "At least two feasible stage evaluations; lower GA mutation for local exploitation."
+        },
+        {
+          "at": 18,
+          "action": "reallocate",
+          "payload": {
+            "source_stage": "bo",
+            "target_stage": "ga",
+            "amount": 1
+          },
+          "reason": "Current stage still improves; transfer one unused future call while keeping the next stage viable."
+        },
+        {
+          "at": 23,
+          "action": "switch",
+          "payload": {
+            "target_stage": "bo"
+          },
+          "reason": "Stage progress is below threshold over the configured window."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        },
+        {
+          "at": 33,
+          "action": "reinitialize",
+          "payload": {
+            "strategy": "global_random",
+            "initial_candidates": 2
+          },
+          "reason": "Final search stage has stagnated; try one bounded restart."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "Keep the declared plan until sufficient stage evidence is available."
+        }
+      ]
+    },
+    {
+      "trial_id": "F-seed0",
+      "group": "F",
+      "seed": 0,
+      "mapping_seed": 1000,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/F-seed0/runs/20261203-111621-3c2b600d",
+      "search_attempts": 39,
+      "search_successes": 39,
+      "best_edp_uj_cycle": 165296102914.36002,
+      "best_candidate": [
+        128,
+        256,
+        1569
+      ],
+      "best_so_far": [
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        248750371498.20004,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        230677147639.40002,
+        208478108697.65997,
+        178951734738.84,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002,
+        165296102914.36002
+      ],
+      "wall_seconds": 1342.735,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 40,
+        "reserved": 0,
+        "available": 11,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 6,
+        "policy_wall_seconds": 11.875584286637604,
+        "api_calls": 6,
+        "prompt_tokens": 31945,
+        "completion_tokens": 1038,
+        "action_wall_seconds": 0.2209506994113326,
+        "rejected_actions": 0,
+        "proposal_calls": 39,
+        "proposal_wall_seconds": 0.6686500268988311
+      },
+      "actions": [
+        "continue",
+        "switch",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "mapping_calls": 936,
+      "mapping_target_reached": 936,
+      "mapping_stop_reasons": {
+        "search_size_reached": 936
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-3c2b600d",
+        "seed": 0,
+        "status": "completed_verified",
+        "seconds": 1342.735,
+        "spent": 40,
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "switch",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 1,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 248750371498.20004,
+      "improvement_over_initial": 1.5048774115810686,
+      "api_successes": 6,
+      "api_attempts": 6,
+      "api_statuses": {
+        "ok": 6
+      },
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 93600,
+      "mapping_observed_valid": 93600,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1253.9903979999988,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "50af424c17405c03a31642b0665e48fe01e724da88cfa443df47f23645fae16f",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA stage has 5/5 successful evaluations, zero recent failure rate, and is not stagnant; recent coordinate spread is high (0.53) and elite pool has 6 unique elites with mean pairwise distance 0.24, indicating active exploration. Best candidate (128,64,256) at 2.31e11 is a clear improvement over initialization best (2.62e11), and 16 GA evaluations remain with ample wall time. Evidence is still weak for convergence, so continue GA rather than switching or modifying."
+        },
+        {
+          "at": 18,
+          "action": "switch",
+          "payload": {
+            "target_stage": "bo"
+          },
+          "reason": "GA stage is stagnant with 0.0 relative improvement over the last 5 evaluations and the incumbent (128,64,256) unchanged since before the prior continue action. 10/10 GA evaluations succeeded with zero failures, so the plateau is not due to evaluation errors but to search saturation: elite pool has 9 unique elites with low mean pairwise distance (0.223), and recent coordinate spread (0.416) is narrower than the earlier 0.53. GA has 11 evaluations remaining but no movement, while BO has a full 21-evaluation budget and 227 unseen candidates. Switching to BO now uses the remaining budget more productively than continuing a stagnant GA."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 5/5 successful evaluations, zero recent failure rate, and is not stagnant. The switch from GA to BO produced a 28.3% relative improvement, with the incumbent now at (128,256,1569) and 165.3e9 EDP. Recent BO observations show a clear trend: increasing scratchpad from 128 to 256 KiB improved EDP (172.6e9 to 165.3e9), while 512 and 866 KiB were worse, and accumulator 1569 dominates 512. Predictive uncertainty is available with training_points=22 and selected_std_log_edp=0.19, indicating the GP still has room to refine near the incumbent. With 16 BO evaluations remaining and ample wall time (~5765s vs ~40s/eval), continuing BO is the lowest-risk action to exploit the current promising region."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 10/10 successful evaluations with zero failure rate and 11 evaluations remaining. The incumbent (128,256,1569) at 165.3e9 EDP is unchanged over the last 5 evaluations, but the recent observations show a clear local structure: scratchpad 256 KiB beats 128, 512, and 866 KiB, and accumulator 1569 dominates 512. Predictive uncertainty is available (training_points=27, selected_std_log_edp=0.054, median 0.134), indicating the GP is still exploring and the plateau is not proven convergence. With 217 unseen candidates and ample wall time, continuing BO is the lowest-risk action to refine around the incumbent."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO has 15/15 successful evaluations, zero recent failure rate, and 6 evaluations remaining with ample wall time (~5361s vs ~40s/eval). The incumbent (128,256,1569) at 165.3e9 has been unchanged over the last 10 evaluations, but the GP still shows nonzero predictive uncertainty (selected_std_log_edp=0.065, median 0.136) and 212 unseen candidates remain, so the plateau is not proven convergence. Recent observations show clear local structure (scratchpad 256 beats 128/512/866; accumulator 1569 dominates), and the last continue action was applied without rejection. Evidence for stopping or reinitializing is weak; continue to let BO refine near the incumbent."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO has 20/20 successful evaluations, zero recent failure rate, and 1 evaluation remaining in the stage with ample wall time (~5173s vs ~36s/eval). The incumbent (128,256,1569) at 165.3e9 has been unchanged over the last 15 evaluations, but the GP still reports nonzero predictive uncertainty (selected_std_log_edp=0.061, median 0.130) and 207 unseen candidates remain, so the plateau is not proven convergence. Recent observations confirm local structure (scratchpad 256 beats 128/512; accumulator 1569 dominates 512/256/128), and the last proposal was only 1 evaluation ago. Evidence is weak for stopping or reinitializing; continue to use the final BO evaluation."
+        }
+      ]
+    },
+    {
+      "trial_id": "F-seed1",
+      "group": "F",
+      "seed": 1,
+      "mapping_seed": 1001,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/F-seed1/runs/20261203-111621-d2d57238",
+      "search_attempts": 39,
+      "search_successes": 39,
+      "best_edp_uj_cycle": 187053840368.81998,
+      "best_candidate": [
+        64,
+        256,
+        512
+      ],
+      "best_so_far": [
+        6268702613955.841,
+        685158653273.7902,
+        685158653273.7902,
+        351998555442.24,
+        351998555442.24,
+        314957387169.63,
+        314957387169.63,
+        307460507505.04,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        306949260985.29004,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        244348109867.03,
+        237775177092.18,
+        211636340304.48,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        207357393402.86,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998,
+        187053840368.81998
+      ],
+      "wall_seconds": 1229.706,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 40,
+        "reserved": 0,
+        "available": 11,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 6,
+        "policy_wall_seconds": 10.141217815689743,
+        "api_calls": 6,
+        "prompt_tokens": 31427,
+        "completion_tokens": 850,
+        "action_wall_seconds": 0.22111360868439078,
+        "rejected_actions": 0,
+        "proposal_calls": 39,
+        "proposal_wall_seconds": 0.7359758275561035
+      },
+      "actions": [
+        "continue",
+        "switch",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "mapping_calls": 936,
+      "mapping_target_reached": 936,
+      "mapping_stop_reasons": {
+        "search_size_reached": 936
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-d2d57238",
+        "seed": 1,
+        "status": "completed_verified",
+        "seconds": 1229.706,
+        "spent": 40,
+        "mapper_invocations": 936,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "switch",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 1,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 10,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 307460507505.04,
+      "improvement_over_initial": 1.6437005885514586,
+      "api_successes": 6,
+      "api_attempts": 6,
+      "api_statuses": {
+        "ok": 6
+      },
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 93600,
+      "mapping_observed_valid": 93600,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1143.8432129999997,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "ea41ff0c005562e47d3e6e92413221ba143e4cac0415b66a4b9bb1e8aa24e67c",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA stage has 5/5 successes, zero recent failure rate, and is not stagnant; recent observations show improvement from initialization best (~307e9) to GA incumbent (~244e9), with elite pool diverse (mean pairwise distance 0.267, 6 unique elites) and 16 GA evaluations remaining. Evidence is still weak and no rejected actions exist, so continuing the current GA search is preferred over switching or modifying."
+        },
+        {
+          "at": 18,
+          "action": "switch",
+          "payload": {
+            "target_stage": "bo"
+          },
+          "reason": "GA stage is stagnant with 0.0 relative improvement over the last 5 evaluations and evaluations_since_change=10, despite 10/10 successes and zero failure rate. The incumbent (128,64,1569) has not improved, and the GA elite pool is already fairly concentrated (mean pairwise distance 0.223). With 11 GA evaluations remaining but no movement, switching to the BO stage is preferable to repeating a plateaued GA search; BO can exploit the incumbent with a different acquisition strategy. Budget remains ample (33 available, BO limit 21)."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 5/5 successes, zero failure rate, and is not stagnant; the switch to BO already produced a 15.1% improvement over the GA incumbent (244e9 to 207e9). Recent BO observations show a clear local optimum forming around pe_mesh=64, accumulator_kb=1569 with scratchpad_kb=256 best, and the GP has only 22 training points with 16 BO evaluations remaining. Predictive uncertainty is moderate (std ~0.216 log EDP) and the search is still moving, so continuing BO exploitation is preferred over modifying acquisition or reinitializing."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 10/10 successes, zero recent failure rate, is not stagnant, and shows 9.8% relative improvement with the incumbent now at (64,256,512). Recent observations show a clear local optimum forming around pe_mesh=64 with accumulator_kb=512 outperforming 1569, and the GP has 27 training points with 11 BO evaluations remaining. Predictive uncertainty is moderate (selected std ~0.130 log EDP) and the search is still moving, so continuing BO exploitation is preferred over modifying or reinitializing."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 15/15 successes, zero recent failure rate, and 6 evaluations remaining. The last window showed 0.0 relative improvement and stage_stagnant=true, but the incumbent (64,256,512) was only found recently and the GP has 32 training points with moderate predictive uncertainty (selected std ~0.134 log EDP, near the median of 0.159). Recent observations still show spread around pe_mesh=64 with varying memory configurations, and 212 unseen candidates remain. A single stagnant window is not proof of convergence, and no action has been rejected, so continuing BO exploitation is preferred over modifying acquisition or reinitializing."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 20/20 successes, zero failure rate, and only 1 evaluation remaining in the stage. The incumbent (64,256,512) at 187e9 was found recently and the last window showed 0.0 relative improvement with stage_stagnant=true, but a single stagnant window is not proof of convergence and the GP still has moderate predictive uncertainty (selected std ~0.121 log EDP) with 207 unseen candidates. With only one stage evaluation left and no rejected actions to resolve, continuing is the lowest-risk choice rather than modifying acquisition_beta or reinitializing on such thin remaining budget."
+        }
+      ]
+    },
+    {
+      "trial_id": "F-seed2",
+      "group": "F",
+      "seed": 2,
+      "mapping_seed": 1002,
+      "status": "completed_verified",
+      "directory": "/data6/user21312216/rsi-demo/runs/rsi-formal-50x100-20261203/F-seed2/runs/20261203-111621-0ed74642",
+      "search_attempts": 50,
+      "search_successes": 50,
+      "best_edp_uj_cycle": 153883522566.41,
+      "best_candidate": [
+        128,
+        256,
+        512
+      ],
+      "best_so_far": [
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        201853270339.36002,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        162390878397.26,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        159812118342.55002,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41,
+        153883522566.41
+      ],
+      "wall_seconds": 1729.45,
+      "budget_ledger": {
+        "unit": "candidate_evaluations",
+        "total": 51,
+        "spent": 51,
+        "reserved": 0,
+        "available": 0,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_reserved": {
+          "initialization": 0,
+          "ga": 0,
+          "bo": 0,
+          "verify": 0
+        },
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "active_calls": 0,
+        "unknown_tool_cost_calls": 0
+      },
+      "rsi_cost": {
+        "policy_calls": 8,
+        "policy_wall_seconds": 13.502301740925759,
+        "api_calls": 8,
+        "prompt_tokens": 43785,
+        "completion_tokens": 1109,
+        "action_wall_seconds": 0.288582241628319,
+        "rejected_actions": 0,
+        "proposal_calls": 50,
+        "proposal_wall_seconds": 0.7988517498597503
+      },
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "action_boundaries": [
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        48
+      ],
+      "mapping_calls": 1200,
+      "mapping_target_reached": 1200,
+      "mapping_stop_reasons": {
+        "search_size_reached": 1200
+      },
+      "replay_audit": {
+        "run_id": "20261203-111621-0ed74642",
+        "seed": 2,
+        "status": "completed_verified",
+        "seconds": 1729.45,
+        "spent": 51,
+        "mapper_invocations": 1200,
+        "model_invocations": 24,
+        "actions": [
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue",
+          "continue"
+        ],
+        "revisions": 0,
+        "state_replay_matched": true,
+        "stage_limits": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "stage_spent": {
+          "initialization": 8,
+          "ga": 21,
+          "bo": 21,
+          "verify": 1
+        },
+        "all_action_effects_checked": false
+      },
+      "initial_best_edp": 201853270339.36002,
+      "improvement_over_initial": 1.311727642914128,
+      "api_successes": 8,
+      "api_attempts": 8,
+      "api_statuses": {
+        "ok": 8
+      },
+      "policy_fallbacks": 0,
+      "mapping_requested_valid": 120000,
+      "mapping_observed_valid": 120000,
+      "mapping_counts_complete": true,
+      "mapping_wall_seconds": 1619.3276239999998,
+      "total_verification_calls": 1,
+      "verification_relative_error": 0.0,
+      "summary_sha256": "b87649ae064cebed0b2f2c855455249f181504c2a2f84d683d84c0b78c01a27b",
+      "action_details": [
+        {
+          "at": 13,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA stage has 5/5 successes, zero recent failures, and is not stagnant; recent observations show steady improvement with the incumbent at 1.62e11 uJ*cycle, a clear gain over initialization best of 2.02e11. Elite pool has 6 unique elites with moderate spread (0.24 RMS), indicating healthy exploration. Only 5 of 21 GA evaluations used, so evidence is still weak and switching to BO now would be premature."
+        },
+        {
+          "at": 18,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA has 10/10 successes, zero recent failure rate, and 11 evaluations remaining. Incumbent 1.62e11 is a clear gain over initialization best 2.02e11, and elite pool shows 9 unique elites with moderate spread (0.23 RMS), indicating exploration is still active. Stage is flagged stagnant with 0 relative improvement over the last window, but only 10 of 21 GA evaluations are used and mapping search is approximate, so a plateau alone is not proof of convergence. Continuing preserves budget for BO and avoids premature switch."
+        },
+        {
+          "at": 23,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA has 15/15 successes, zero recent failure rate, and is not stagnant; the last window produced a 1.59% relative improvement with the incumbent now at 1.598e11 uJ*cycle, a clear gain over initialization best 2.02e11. Elite pool shows 11 unique elites with moderate spread (0.231 RMS), indicating exploration remains active, and 6 GA evaluations remain before the BO stage. Evidence is still weak and mapping search is approximate, so continuing preserves budget and exploration rather than switching prematurely."
+        },
+        {
+          "at": 28,
+          "action": "continue",
+          "payload": {},
+          "reason": "GA has 20/20 successes, zero recent failure rate, and only 1 evaluation remaining before the stage limit; the incumbent 1.598e11 is a clear gain over initialization best 2.02e11. The last window showed 0 relative improvement and the stage is flagged stagnant, but mapping search is approximate and a plateau alone is not proof of convergence. With just one GA evaluation left, continuing preserves the planned transition to BO rather than spending budget on reinitialization or parameter changes."
+        },
+        {
+          "at": 33,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO stage has 4/4 successes, zero recent failure rate, and 17 evaluations remaining. Incumbent 1.5388e11 is the best observed and BO's first four points cluster near it (1.54e11-1.66e11) with predictive std ~0.07 log units, indicating the GP is confident and still exploring a promising region. Only 4 of 21 BO evaluations are used, so evidence is weak; continuing preserves budget rather than stopping or perturbing acquisition_beta prematurely."
+        },
+        {
+          "at": 38,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO has 9/9 successes, zero recent failure rate, and 12 evaluations remaining. Incumbent 1.5388e11 is the best observed and recent BO points cluster near it (1.54e11-1.75e11) with low predictive std (~0.06 log units), indicating the GP is confident in a promising region. Stage is flagged stagnant with 0 relative improvement over the last window, but only 9 of 21 BO evaluations are used and mapping search is approximate, so a plateau alone is not proof of convergence. Evidence is still weak; continuing preserves budget rather than perturbing acquisition_beta or reinitializing prematurely."
+        },
+        {
+          "at": 43,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO has 14/14 successes, zero recent failure rate, and 7 evaluations remaining. Incumbent 1.5388e11 is the best observed; recent BO points cluster near it (1.54e11-2.54e11) with low predictive std (~0.09 log units) and acquisition_beta at 1.5, indicating the GP is confident in a promising region. Stage is flagged stagnant with 0 relative improvement over the last window, but only 14 of 21 BO evaluations are used and mapping search is approximate, so a plateau alone is not proof of convergence. Evidence is still weak; continuing preserves budget rather than perturbing acquisition_beta or reinitializing prematurely."
+        },
+        {
+          "at": 48,
+          "action": "continue",
+          "payload": {},
+          "reason": "BO has 19/19 successes, zero recent failure rate, and 2 evaluations remaining before the stage limit. Incumbent 1.5388e11 is the best observed and unchanged across the last three windows, but only 19 of 21 BO evaluations are used and mapping search is approximate, so the plateau is not proof of convergence. Predictive std ~0.21 log units with acquisition_beta 1.5 indicates the GP still has uncertainty to exploit in the remaining budget; continuing preserves the planned budget rather than perturbing acquisition_beta or reinitializing with so few evaluations left."
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "0": {
+      "best_observed_across_methods": 165296102914.36002,
+      "ranking": [
+        [
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "ratios_to_batch_best": {
+        "A": 1.0283542002937494,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 1.0,
+        "F": 1.0
+      }
+    },
+    "1": {
+      "best_observed_across_methods": 183752573633.37003,
+      "ranking": [
+        [
+          "C"
+        ],
+        [
+          "D",
+          "E",
+          "F"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "ratios_to_batch_best": {
+        "A": 1.1056065142844662,
+        "B": 1.124455116582688,
+        "C": 1.0,
+        "D": 1.0179658258394615,
+        "E": 1.0179658258394615,
+        "F": 1.0179658258394615
+      }
+    },
+    "2": {
+      "best_observed_across_methods": 153883522566.41,
+      "ranking": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "ratios_to_batch_best": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 1.0,
+        "F": 1.0
+      }
+    }
+  },
+  "aggregate": {
+    "A": {
+      "verified": 3,
+      "median_edp": 169982941724.16998,
+      "min_edp": 153883522566.41,
+      "max_edp": 203158042425.58997,
+      "mean_edp": 175674835572.05664,
+      "sample_std_edp": 25125541158.746964,
+      "median_search_attempts": 50,
+      "median_wall_seconds": 1418.393,
+      "total_api_calls": 0,
+      "total_api_successes": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0
+    },
+    "B": {
+      "verified": 3,
+      "median_edp": 165296102914.36002,
+      "min_edp": 153883522566.41,
+      "max_edp": 206621521607.28003,
+      "mean_edp": 175267049029.35,
+      "sample_std_edp": 27746872986.51377,
+      "median_search_attempts": 50,
+      "median_wall_seconds": 1575.479,
+      "total_api_calls": 0,
+      "total_api_successes": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0
+    },
+    "C": {
+      "verified": 3,
+      "median_edp": 165296102914.36002,
+      "min_edp": 153883522566.41,
+      "max_edp": 183752573633.37003,
+      "mean_edp": 167644066371.38,
+      "sample_std_edp": 15072317413.284275,
+      "median_search_attempts": 50,
+      "median_wall_seconds": 1733.746,
+      "total_api_calls": 0,
+      "total_api_successes": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0
+    },
+    "D": {
+      "verified": 3,
+      "median_edp": 165296102914.36002,
+      "min_edp": 153883522566.41,
+      "max_edp": 187053840368.81998,
+      "mean_edp": 168744488616.53,
+      "sample_std_edp": 16851884723.716122,
+      "median_search_attempts": 50,
+      "median_wall_seconds": 1671.937,
+      "total_api_calls": 0,
+      "total_api_successes": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0
+    },
+    "E": {
+      "verified": 3,
+      "median_edp": 165296102914.36002,
+      "min_edp": 153883522566.41,
+      "max_edp": 187053840368.81998,
+      "mean_edp": 168744488616.53,
+      "sample_std_edp": 16851884723.716122,
+      "median_search_attempts": 39,
+      "median_wall_seconds": 1314.899,
+      "total_api_calls": 0,
+      "total_api_successes": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0
+    },
+    "F": {
+      "verified": 3,
+      "median_edp": 165296102914.36002,
+      "min_edp": 153883522566.41,
+      "max_edp": 187053840368.81998,
+      "mean_edp": 168744488616.53,
+      "sample_std_edp": 16851884723.716122,
+      "median_search_attempts": 39,
+      "median_wall_seconds": 1342.735,
+      "total_api_calls": 20,
+      "total_api_successes": 20,
+      "total_prompt_tokens": 107157,
+      "total_completion_tokens": 2997
+    }
+  },
+  "audit": {
+    "implementation_hashes_match": true,
+    "task_hashes_match": true,
+    "paired_initial_metrics_match": true,
+    "repeated_candidate_metrics_match": true,
+    "unique_seed_candidate_pairs": 332
+  },
+  "report_script_sha256": "1897c44abac28ee6eedb1d554593098e04ea4041379ab33a009ac3be7179d3d0"
+}
