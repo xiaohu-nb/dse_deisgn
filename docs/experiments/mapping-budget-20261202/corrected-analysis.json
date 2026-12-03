@@ -1,0 +1,1846 @@
+{
+  "cases_completed": 300,
+  "cases_total": 300,
+  "reused_cases": 0,
+  "new_mapper_calls": 300,
+  "per_layer": {
+    "m1/layer0/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 232767467520.0,
+        "mean": 232767467520.0,
+        "min": 232767467520.0,
+        "max": 232767467520.0,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.7476,
+        "min": 1.617,
+        "max": 1.867,
+        "cv": 0.0689161998337505
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer0/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 50166550855.68,
+        "mean": 50166550855.68,
+        "min": 50166550855.68,
+        "max": 50166550855.68,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.618,
+        "mean": 1.6772,
+        "min": 1.567,
+        "max": 1.867,
+        "cv": 0.07109973770222465
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer0/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 50166550855.68,
+        "mean": 50166550855.68,
+        "min": 50166550855.68,
+        "max": 50166550855.68,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.7978,
+        "min": 1.617,
+        "max": 1.918,
+        "cv": 0.0802988942979114
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer0/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 50166550855.68,
+        "mean": 50166550855.68,
+        "min": 50166550855.68,
+        "max": 50166550855.68,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.8377999999999999,
+        "min": 1.717,
+        "max": 2.018,
+        "cv": 0.07107122676618512
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer13/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 95592680960.0,
+        "mean": 95592680960.0,
+        "min": 95592680960.0,
+        "max": 95592680960.0,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.567,
+        "mean": 1.6572,
+        "min": 1.516,
+        "max": 1.818,
+        "cv": 0.08946348972967626
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer13/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 7792067870.72,
+        "mean": 7792067870.72,
+        "min": 7792067870.72,
+        "max": 7792067870.72,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.718,
+        "mean": 1.7078,
+        "min": 1.517,
+        "max": 1.818,
+        "cv": 0.06700682785107691
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer13/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 7792067870.72,
+        "mean": 7792067870.72,
+        "min": 7792067870.72,
+        "max": 7792067870.72,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.667,
+        "mean": 1.6972,
+        "min": 1.517,
+        "max": 1.918,
+        "cv": 0.09005446598800683
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer13/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 787945088.0,
+        "mean": 787945088.0,
+        "min": 787945088.0,
+        "max": 787945088.0,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.867,
+        "mean": 1.7772000000000001,
+        "min": 1.566,
+        "max": 1.918,
+        "cv": 0.08574352804740609
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer16/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 20225760952.32,
+        "mean": 20225760952.32,
+        "min": 20225760952.32,
+        "max": 20225760952.32,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.668,
+        "mean": 1.7074,
+        "min": 1.617,
+        "max": 1.867,
+        "cv": 0.06331179930476225
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer16/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 9567804664.32,
+        "mean": 9567804664.32,
+        "min": 9567804664.32,
+        "max": 9567804664.32,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.7976,
+        "min": 1.717,
+        "max": 1.868,
+        "cv": 0.042202766775852454
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer16/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 9567804664.32,
+        "mean": 9567804664.32,
+        "min": 9567804664.32,
+        "max": 9567804664.32,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.768,
+        "mean": 1.7975999999999999,
+        "min": 1.718,
+        "max": 1.918,
+        "cv": 0.04220276677585244
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m1/layer16/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 5895550577.28,
+        "mean": 5895550577.28,
+        "min": 5895550577.28,
+        "max": 5895550577.28,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.8576,
+        "min": 1.767,
+        "max": 1.968,
+        "cv": 0.044441661425763106
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer0/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 10600603238.400002,
+        "mean": 10600603238.400002,
+        "min": 10600603238.400002,
+        "max": 10600603238.400002,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.668,
+        "mean": 1.7282,
+        "min": 1.617,
+        "max": 1.868,
+        "cv": 0.063111736190393
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer0/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 10600603238.400002,
+        "mean": 10600603238.400002,
+        "min": 10600603238.400002,
+        "max": 10600603238.400002,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.617,
+        "mean": 1.6572,
+        "min": 1.567,
+        "max": 1.868,
+        "cv": 0.0753806268968924
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer0/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 10600603238.400002,
+        "mean": 10600603238.400002,
+        "min": 10600603238.400002,
+        "max": 10600603238.400002,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.617,
+        "mean": 1.6374,
+        "min": 1.568,
+        "max": 1.718,
+        "cv": 0.03484502039466051
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer0/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 10600603238.400002,
+        "mean": 10600603238.400002,
+        "min": 10600603238.400002,
+        "max": 10600603238.400002,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.767,
+        "mean": 1.7876,
+        "min": 1.667,
+        "max": 1.918,
+        "cv": 0.058190126998567106
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer13/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1122561556.48,
+        "mean": 1122561556.48,
+        "min": 1122561556.48,
+        "max": 1122561556.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.768,
+        "mean": 1.7274,
+        "min": 1.566,
+        "max": 1.868,
+        "cv": 0.07540397769091263
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer13/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1122561556.48,
+        "mean": 1122561556.48,
+        "min": 1122561556.48,
+        "max": 1122561556.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.798,
+        "min": 1.618,
+        "max": 1.868,
+        "cv": 0.0576652985353941
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer13/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 138128122.88,
+        "mean": 138128122.88,
+        "min": 138128122.88,
+        "max": 138128122.88,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.768,
+        "mean": 1.768,
+        "min": 1.618,
+        "max": 1.868,
+        "cv": 0.05999209116401705
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer13/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 138128122.88,
+        "mean": 138128122.88,
+        "min": 138128122.88,
+        "max": 138128122.88,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.8374000000000001,
+        "min": 1.717,
+        "max": 1.967,
+        "cv": 0.06254180684955568
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer16/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1183267205.1200001,
+        "mean": 1183267205.1200001,
+        "min": 1183267205.1200001,
+        "max": 1183267205.1200001,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.8474,
+        "min": 1.667,
+        "max": 1.968,
+        "cv": 0.06803039618547328
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer16/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1183267205.1200001,
+        "mean": 1183267205.1200001,
+        "min": 1183267205.1200001,
+        "max": 1183267205.1200001,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.918,
+        "mean": 1.908,
+        "min": 1.818,
+        "max": 2.018,
+        "cv": 0.046877735377354034
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer16/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 357760151.91,
+        "mean": 357760151.91,
+        "min": 357760151.91,
+        "max": 357760151.91,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.968,
+        "mean": 1.9176,
+        "min": 1.768,
+        "max": 2.018,
+        "cv": 0.06115022590368503
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m2/layer16/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 357760151.91,
+        "mean": 357760151.91,
+        "min": 357760151.91,
+        "max": 357760151.91,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.968,
+        "mean": 1.9878,
+        "min": 1.917,
+        "max": 2.068,
+        "cv": 0.02883422086904194
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer0/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 13521153515.519999,
+        "mean": 13521153515.519999,
+        "min": 13521153515.519999,
+        "max": 13521153515.519999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.718,
+        "mean": 1.7276,
+        "min": 1.617,
+        "max": 1.818,
+        "cv": 0.0520480992401044
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer0/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 13521153515.519999,
+        "mean": 13521153515.519999,
+        "min": 13521153515.519999,
+        "max": 13521153515.519999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.8078,
+        "min": 1.517,
+        "max": 1.918,
+        "cv": 0.09071665060154488
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer0/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 13521153515.519999,
+        "mean": 13521153515.519999,
+        "min": 13521153515.519999,
+        "max": 13521153515.519999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.667,
+        "mean": 1.6874,
+        "min": 1.567,
+        "max": 1.868,
+        "cv": 0.06513595950487994
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer0/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 13521153515.519999,
+        "mean": 13521153515.519999,
+        "min": 13521153515.519999,
+        "max": 13521153515.519999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.718,
+        "mean": 1.7676,
+        "min": 1.717,
+        "max": 1.918,
+        "cv": 0.049158442110080525
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer13/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 2702018744.32,
+        "mean": 2702018744.32,
+        "min": 2702018744.32,
+        "max": 2702018744.32,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.768,
+        "mean": 1.7476,
+        "min": 1.617,
+        "max": 1.868,
+        "cv": 0.0596182026711195
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer13/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1303789240.32,
+        "mean": 1303789240.32,
+        "min": 1303789240.32,
+        "max": 1303789240.32,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.668,
+        "mean": 1.7174,
+        "min": 1.617,
+        "max": 1.918,
+        "cv": 0.07439763443410573
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer13/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 278344407.03999996,
+        "mean": 278344407.03999996,
+        "min": 278344407.03999996,
+        "max": 278344407.03999996,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.697,
+        "min": 1.617,
+        "max": 1.768,
+        "cv": 0.03385384693102265
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer13/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 159062318.07999998,
+        "mean": 159062318.07999998,
+        "min": 159062318.07999998,
+        "max": 159062318.07999998,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.7974,
+        "min": 1.717,
+        "max": 1.968,
+        "cv": 0.0643318200761238
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer16/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1512217907.2,
+        "mean": 1512217907.2,
+        "min": 1512217907.2,
+        "max": 1512217907.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.8378,
+        "min": 1.767,
+        "max": 1.968,
+        "cv": 0.04563940532082432
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer16/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 1512217907.2,
+        "mean": 1512217907.2,
+        "min": 1512217907.2,
+        "max": 1512217907.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.817,
+        "mean": 1.8274,
+        "min": 1.717,
+        "max": 2.018,
+        "cv": 0.0626096360560253
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer16/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 415708556.76,
+        "mean": 415708556.76,
+        "min": 415708556.76,
+        "max": 415708556.76,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.968,
+        "mean": 1.888,
+        "min": 1.718,
+        "max": 2.018,
+        "cv": 0.07155326316793587
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m3/layer16/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 415708556.76,
+        "mean": 415708556.76,
+        "min": 415708556.76,
+        "max": 415708556.76,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.968,
+        "mean": 1.968,
+        "min": 1.918,
+        "max": 2.068,
+        "cv": 0.031116485553648123
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer0/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 22833315348.48,
+        "mean": 22833315348.48,
+        "min": 22833315348.48,
+        "max": 22833315348.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.6874,
+        "min": 1.567,
+        "max": 1.818,
+        "cv": 0.05800581186573712
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer0/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 22833315348.48,
+        "mean": 22833315348.48,
+        "min": 22833315348.48,
+        "max": 22833315348.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.7878,
+        "min": 1.617,
+        "max": 1.868,
+        "cv": 0.06459231259582282
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer0/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 22833315348.48,
+        "mean": 22833315348.48,
+        "min": 22833315348.48,
+        "max": 22833315348.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.8576,
+        "min": 1.617,
+        "max": 2.018,
+        "cv": 0.07955676174054285
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer0/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 22833315348.48,
+        "mean": 22833315348.48,
+        "min": 22833315348.48,
+        "max": 22833315348.48,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.918,
+        "mean": 1.908,
+        "min": 1.868,
+        "max": 1.968,
+        "cv": 0.02192505310623884
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer13/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 756507315.2,
+        "mean": 756507315.2,
+        "min": 756507315.2,
+        "max": 756507315.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.768,
+        "mean": 1.7274,
+        "min": 1.617,
+        "max": 1.818,
+        "cv": 0.05950425215466933
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer13/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 756507315.2,
+        "mean": 756507315.2,
+        "min": 756507315.2,
+        "max": 756507315.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.7874,
+        "min": 1.667,
+        "max": 1.968,
+        "cv": 0.08089216304092674
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer13/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 756507315.2,
+        "mean": 756507315.2,
+        "min": 756507315.2,
+        "max": 756507315.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.7978,
+        "min": 1.617,
+        "max": 1.918,
+        "cv": 0.0802988942979114
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer13/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 534721868.79999995,
+        "mean": 534721868.79999995,
+        "min": 534721868.79999995,
+        "max": 534721868.79999995,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.8078,
+        "min": 1.567,
+        "max": 1.918,
+        "cv": 0.08180427410418031
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer16/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 4999041465.599999,
+        "mean": 4999041465.599999,
+        "min": 4999041465.599999,
+        "max": 4999041465.599999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.767,
+        "mean": 1.7468,
+        "min": 1.716,
+        "max": 1.767,
+        "cv": 0.01583595640212509
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer16/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 4999041465.599999,
+        "mean": 4999041465.599999,
+        "min": 4999041465.599999,
+        "max": 4999041465.599999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.8382,
+        "min": 1.767,
+        "max": 1.968,
+        "cv": 0.04131507730718038
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer16/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 4999041465.599999,
+        "mean": 4999041465.599999,
+        "min": 4999041465.599999,
+        "max": 4999041465.599999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.917,
+        "mean": 1.9478,
+        "min": 1.818,
+        "max": 2.068,
+        "cv": 0.059130634556225026
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m4/layer16/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 105589770.24,
+        "mean": 105589770.24,
+        "min": 105589770.24,
+        "max": 105589770.24,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 2.018,
+        "mean": 2.028,
+        "min": 1.918,
+        "max": 2.218,
+        "cv": 0.05622166790429675
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer0/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 30213249597.44,
+        "mean": 30213249597.44,
+        "min": 30213249597.44,
+        "max": 30213249597.44,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.808,
+        "min": 1.767,
+        "max": 1.868,
+        "cv": 0.023141027125522205
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer0/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 9148048179.2,
+        "mean": 9148048179.2,
+        "min": 9148048179.2,
+        "max": 9148048179.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.7274,
+        "min": 1.617,
+        "max": 1.868,
+        "cv": 0.06629735456671189
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer0/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 9148048179.2,
+        "mean": 9148048179.2,
+        "min": 9148048179.2,
+        "max": 9148048179.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.818,
+        "mean": 1.7678,
+        "min": 1.567,
+        "max": 1.918,
+        "cv": 0.08265475525870158
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer0/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 9148048179.2,
+        "mean": 9148048179.2,
+        "min": 9148048179.2,
+        "max": 9148048179.2,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.718,
+        "mean": 1.7478,
+        "min": 1.668,
+        "max": 1.918,
+        "cv": 0.05581066863372986
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer13/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 665849103.36,
+        "mean": 665849103.36,
+        "min": 665849103.36,
+        "max": 665849103.36,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.668,
+        "mean": 1.7176,
+        "min": 1.616,
+        "max": 1.918,
+        "cv": 0.06851969130451074
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer13/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 665849103.36,
+        "mean": 665849103.36,
+        "min": 665849103.36,
+        "max": 665849103.36,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.668,
+        "mean": 1.7174,
+        "min": 1.567,
+        "max": 1.868,
+        "cv": 0.07143336681406705
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer13/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 665849103.36,
+        "mean": 665849103.36,
+        "min": 665849103.36,
+        "max": 665849103.36,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.717,
+        "mean": 1.7574,
+        "min": 1.617,
+        "max": 1.918,
+        "cv": 0.07394073588170323
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer13/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 209147098.88,
+        "mean": 209147098.88,
+        "min": 209147098.88,
+        "max": 209147098.88,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.867,
+        "mean": 1.8476,
+        "min": 1.718,
+        "max": 1.918,
+        "cv": 0.045138796943296984
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer16/size2": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 322617369804.8,
+        "mean": 322617369804.8,
+        "min": 322617369804.8,
+        "max": 322617369804.8,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 1.868,
+        "mean": 1.8477999999999999,
+        "min": 1.718,
+        "max": 1.968,
+        "cv": 0.05621597980364038
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer16/size5": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 993190392.3199999,
+        "mean": 993190392.3199999,
+        "min": 993190392.3199999,
+        "max": 993190392.3199999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 2.018,
+        "mean": 1.9178,
+        "min": 1.767,
+        "max": 2.018,
+        "cv": 0.07154289090557076
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer16/size10": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 993190392.3199999,
+        "mean": 993190392.3199999,
+        "min": 993190392.3199999,
+        "max": 993190392.3199999,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 2.068,
+        "mean": 2.0078,
+        "min": 1.868,
+        "max": 2.118,
+        "cv": 0.05409189604237935
+      },
+      "successes": 5,
+      "attempts": 5
+    },
+    "m5/layer16/size20": {
+      "edp_uj_cycle": {
+        "n": 5,
+        "median": 235531929.6,
+        "mean": 235531929.6,
+        "min": 235531929.6,
+        "max": 235531929.6,
+        "cv": 0.0
+      },
+      "wall_seconds": {
+        "n": 5,
+        "median": 2.268,
+        "mean": 2.2784,
+        "min": 2.219,
+        "max": 2.369,
+        "cv": 0.024101012718153722
+      },
+      "successes": 5,
+      "attempts": 5
+    }
+  },
+  "selected_layer_network": {
+    "m1/size2/repeat0": {
+      "edp_uj_cycle": 9394454813184.0,
+      "cycles": 305571840.0,
+      "energy_uj": 30743.850000000002,
+      "wall_seconds": 5.253
+    },
+    "m1/size2/repeat1": {
+      "edp_uj_cycle": 9394454813184.0,
+      "cycles": 305571840.0,
+      "energy_uj": 30743.850000000002,
+      "wall_seconds": 5.051
+    },
+    "m1/size2/repeat2": {
+      "edp_uj_cycle": 9394454813184.0,
+      "cycles": 305571840.0,
+      "energy_uj": 30743.850000000002,
+      "wall_seconds": 5.0520000000000005
+    },
+    "m1/size2/repeat3": {
+      "edp_uj_cycle": 9394454813184.0,
+      "cycles": 305571840.0,
+      "energy_uj": 30743.850000000002,
+      "wall_seconds": 5.104
+    },
+    "m1/size2/repeat4": {
+      "edp_uj_cycle": 9394454813184.0,
+      "cycles": 305571840.0,
+      "energy_uj": 30743.850000000002,
+      "wall_seconds": 5.101
+    },
+    "m1/size5/repeat0": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.353
+    },
+    "m1/size5/repeat1": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.203
+    },
+    "m1/size5/repeat2": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.303
+    },
+    "m1/size5/repeat3": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.002
+    },
+    "m1/size5/repeat4": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.052
+    },
+    "m1/size10/repeat0": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.352
+    },
+    "m1/size10/repeat1": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.353
+    },
+    "m1/size10/repeat2": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.002
+    },
+    "m1/size10/repeat3": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.153
+    },
+    "m1/size10/repeat4": {
+      "edp_uj_cycle": 1752048462841.5999,
+      "cycles": 153005440.0,
+      "energy_uj": 11450.89,
+      "wall_seconds": 5.603
+    },
+    "m1/size20/repeat0": {
+      "edp_uj_cycle": 818546144828.16,
+      "cycles": 67809728.0,
+      "energy_uj": 12071.220000000001,
+      "wall_seconds": 5.554
+    },
+    "m1/size20/repeat1": {
+      "edp_uj_cycle": 818546144828.16,
+      "cycles": 67809728.0,
+      "energy_uj": 12071.220000000001,
+      "wall_seconds": 5.753
+    },
+    "m1/size20/repeat2": {
+      "edp_uj_cycle": 818546144828.16,
+      "cycles": 67809728.0,
+      "energy_uj": 12071.220000000001,
+      "wall_seconds": 5.5040000000000004
+    },
+    "m1/size20/repeat3": {
+      "edp_uj_cycle": 818546144828.16,
+      "cycles": 67809728.0,
+      "energy_uj": 12071.220000000001,
+      "wall_seconds": 5.452
+    },
+    "m1/size20/repeat4": {
+      "edp_uj_cycle": 818546144828.16,
+      "cycles": 67809728.0,
+      "energy_uj": 12071.220000000001,
+      "wall_seconds": 5.1000000000000005
+    },
+    "m2/size2/repeat0": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.052
+    },
+    "m2/size2/repeat1": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.252000000000001
+    },
+    "m2/size2/repeat2": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.052
+    },
+    "m2/size2/repeat3": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.503
+    },
+    "m2/size2/repeat4": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.656000000000001
+    },
+    "m2/size5/repeat0": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.554
+    },
+    "m2/size5/repeat1": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.353
+    },
+    "m2/size5/repeat2": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.353
+    },
+    "m2/size5/repeat3": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.253
+    },
+    "m2/size5/repeat4": {
+      "edp_uj_cycle": 271625337733.12,
+      "cycles": 24593408.0,
+      "energy_uj": 11044.64,
+      "wall_seconds": 5.303000000000001
+    },
+    "m2/size10/repeat0": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.604
+    },
+    "m2/size10/repeat1": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.302
+    },
+    "m2/size10/repeat2": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.353
+    },
+    "m2/size10/repeat3": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.204
+    },
+    "m2/size10/repeat4": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.152
+    },
+    "m2/size20/repeat0": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.403
+    },
+    "m2/size20/repeat1": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.853
+    },
+    "m2/size20/repeat2": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.602
+    },
+    "m2/size20/repeat3": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.452
+    },
+    "m2/size20/repeat4": {
+      "edp_uj_cycle": 89942164873.35,
+      "cycles": 16407205.0,
+      "energy_uj": 5481.870000000001,
+      "wall_seconds": 5.754
+    },
+    "m3/size2/repeat0": {
+      "edp_uj_cycle": 454460463994.88,
+      "cycles": 28808192.0,
+      "energy_uj": 15775.39,
+      "wall_seconds": 5.101
+    },
+    "m3/size2/repeat1": {
+      "edp_uj_cycle": 454460463994.88,
+      "cycles": 28808192.0,
+      "energy_uj": 15775.39,
+      "wall_seconds": 5.504
+    },
+    "m3/size2/repeat2": {
+      "edp_uj_cycle": 454460463994.88,
+      "cycles": 28808192.0,
+      "energy_uj": 15775.39,
+      "wall_seconds": 5.404
+    },
+    "m3/size2/repeat3": {
+      "edp_uj_cycle": 454460463994.88,
+      "cycles": 28808192.0,
+      "energy_uj": 15775.39,
+      "wall_seconds": 5.203
+    },
+    "m3/size2/repeat4": {
+      "edp_uj_cycle": 454460463994.88,
+      "cycles": 28808192.0,
+      "energy_uj": 15775.39,
+      "wall_seconds": 5.353
+    },
+    "m3/size5/repeat0": {
+      "edp_uj_cycle": 335046572349.44,
+      "cycles": 24593408.0,
+      "energy_uj": 13623.43,
+      "wall_seconds": 4.851
+    },
+    "m3/size5/repeat1": {
+      "edp_uj_cycle": 335046572349.44,
+      "cycles": 24593408.0,
+      "energy_uj": 13623.43,
+      "wall_seconds": 5.804
+    },
+    "m3/size5/repeat2": {
+      "edp_uj_cycle": 335046572349.44,
+      "cycles": 24593408.0,
+      "energy_uj": 13623.43,
+      "wall_seconds": 5.503
+    },
+    "m3/size5/repeat3": {
+      "edp_uj_cycle": 335046572349.44,
+      "cycles": 24593408.0,
+      "energy_uj": 13623.43,
+      "wall_seconds": 5.252000000000001
+    },
+    "m3/size5/repeat4": {
+      "edp_uj_cycle": 335046572349.44,
+      "cycles": 24593408.0,
+      "energy_uj": 13623.43,
+      "wall_seconds": 5.353
+    },
+    "m3/size10/repeat0": {
+      "edp_uj_cycle": 122472246480.86998,
+      "cycles": 17298853.0,
+      "energy_uj": 7079.789999999999,
+      "wall_seconds": 5.453
+    },
+    "m3/size10/repeat1": {
+      "edp_uj_cycle": 122472246480.86998,
+      "cycles": 17298853.0,
+      "energy_uj": 7079.789999999999,
+      "wall_seconds": 5.002
+    },
+    "m3/size10/repeat2": {
+      "edp_uj_cycle": 122472246480.86998,
+      "cycles": 17298853.0,
+      "energy_uj": 7079.789999999999,
+      "wall_seconds": 5.351
+    },
+    "m3/size10/repeat3": {
+      "edp_uj_cycle": 122472246480.86998,
+      "cycles": 17298853.0,
+      "energy_uj": 7079.789999999999,
+      "wall_seconds": 5.404
+    },
+    "m3/size10/repeat4": {
+      "edp_uj_cycle": 122472246480.86998,
+      "cycles": 17298853.0,
+      "energy_uj": 7079.789999999999,
+      "wall_seconds": 5.152
+    },
+    "m3/size20/repeat0": {
+      "edp_uj_cycle": 106103589942.45,
+      "cycles": 16407205.0,
+      "energy_uj": 6466.889999999999,
+      "wall_seconds": 5.4030000000000005
+    },
+    "m3/size20/repeat1": {
+      "edp_uj_cycle": 106103589942.45,
+      "cycles": 16407205.0,
+      "energy_uj": 6466.889999999999,
+      "wall_seconds": 5.554
+    },
+    "m3/size20/repeat2": {
+      "edp_uj_cycle": 106103589942.45,
+      "cycles": 16407205.0,
+      "energy_uj": 6466.889999999999,
+      "wall_seconds": 5.502000000000001
+    },
+    "m3/size20/repeat3": {
+      "edp_uj_cycle": 106103589942.45,
+      "cycles": 16407205.0,
+      "energy_uj": 6466.889999999999,
+      "wall_seconds": 5.603
+    },
+    "m3/size20/repeat4": {
+      "edp_uj_cycle": 106103589942.45,
+      "cycles": 16407205.0,
+      "energy_uj": 6466.889999999999,
+      "wall_seconds": 5.603
+    },
+    "m4/size2/repeat0": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.151
+    },
+    "m4/size2/repeat1": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.102
+    },
+    "m4/size2/repeat2": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.2010000000000005
+    },
+    "m4/size2/repeat3": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.152
+    },
+    "m4/size2/repeat4": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.202
+    },
+    "m4/size5/repeat0": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.654
+    },
+    "m4/size5/repeat1": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.603
+    },
+    "m4/size5/repeat2": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.2059999999999995
+    },
+    "m4/size5/repeat3": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.051
+    },
+    "m4/size5/repeat4": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.553
+    },
+    "m4/size10/repeat0": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.703
+    },
+    "m4/size10/repeat1": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.353
+    },
+    "m4/size10/repeat2": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.803
+    },
+    "m4/size10/repeat3": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.553000000000001
+    },
+    "m4/size10/repeat4": {
+      "edp_uj_cycle": 513611802063.36,
+      "cycles": 30995328.0,
+      "energy_uj": 16570.62,
+      "wall_seconds": 5.604
+    },
+    "m4/size20/repeat0": {
+      "edp_uj_cycle": 139605094252.8,
+      "cycles": 16088448.0,
+      "energy_uj": 8677.349999999999,
+      "wall_seconds": 5.452999999999999
+    },
+    "m4/size20/repeat1": {
+      "edp_uj_cycle": 139605094252.8,
+      "cycles": 16088448.0,
+      "energy_uj": 8677.349999999999,
+      "wall_seconds": 5.854
+    },
+    "m4/size20/repeat2": {
+      "edp_uj_cycle": 139605094252.8,
+      "cycles": 16088448.0,
+      "energy_uj": 8677.349999999999,
+      "wall_seconds": 5.754
+    },
+    "m4/size20/repeat3": {
+      "edp_uj_cycle": 139605094252.8,
+      "cycles": 16088448.0,
+      "energy_uj": 8677.349999999999,
+      "wall_seconds": 5.704
+    },
+    "m4/size20/repeat4": {
+      "edp_uj_cycle": 139605094252.8,
+      "cycles": 16088448.0,
+      "energy_uj": 8677.349999999999,
+      "wall_seconds": 5.954000000000001
+    },
+    "m5/size2/repeat0": {
+      "edp_uj_cycle": 11299806633507.84,
+      "cycles": 327516672.0,
+      "energy_uj": 34501.47,
+      "wall_seconds": 5.202999999999999
+    },
+    "m5/size2/repeat1": {
+      "edp_uj_cycle": 11299806633507.84,
+      "cycles": 327516672.0,
+      "energy_uj": 34501.47,
+      "wall_seconds": 5.704
+    },
+    "m5/size2/repeat2": {
+      "edp_uj_cycle": 11299806633507.84,
+      "cycles": 327516672.0,
+      "energy_uj": 34501.47,
+      "wall_seconds": 5.303
+    },
+    "m5/size2/repeat3": {
+      "edp_uj_cycle": 11299806633507.84,
+      "cycles": 327516672.0,
+      "energy_uj": 34501.47,
+      "wall_seconds": 5.3020000000000005
+    },
+    "m5/size2/repeat4": {
+      "edp_uj_cycle": 11299806633507.84,
+      "cycles": 327516672.0,
+      "energy_uj": 34501.47,
+      "wall_seconds": 5.3549999999999995
+    },
+    "m5/size5/repeat0": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.452
+    },
+    "m5/size5/repeat1": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.402
+    },
+    "m5/size5/repeat2": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.303
+    },
+    "m5/size5/repeat3": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.202
+    },
+    "m5/size5/repeat4": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.454
+    },
+    "m5/size10/repeat0": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.603
+    },
+    "m5/size10/repeat1": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.553
+    },
+    "m5/size10/repeat2": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.553000000000001
+    },
+    "m5/size10/repeat3": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.454
+    },
+    "m5/size10/repeat4": {
+      "edp_uj_cycle": 225751403404.8,
+      "cycles": 18520320.0,
+      "energy_uj": 12189.39,
+      "wall_seconds": 5.502
+    },
+    "m5/size20/repeat0": {
+      "edp_uj_cycle": 132164822261.76001,
+      "cycles": 12812032.0,
+      "energy_uj": 10315.68,
+      "wall_seconds": 5.754
+    },
+    "m5/size20/repeat1": {
+      "edp_uj_cycle": 132164822261.76001,
+      "cycles": 12812032.0,
+      "energy_uj": 10315.68,
+      "wall_seconds": 5.853999999999999
+    },
+    "m5/size20/repeat2": {
+      "edp_uj_cycle": 132164822261.76001,
+      "cycles": 12812032.0,
+      "energy_uj": 10315.68,
+      "wall_seconds": 5.904
+    },
+    "m5/size20/repeat3": {
+      "edp_uj_cycle": 132164822261.76001,
+      "cycles": 12812032.0,
+      "energy_uj": 10315.68,
+      "wall_seconds": 5.853
+    },
+    "m5/size20/repeat4": {
+      "edp_uj_cycle": 132164822261.76001,
+      "cycles": 12812032.0,
+      "energy_uj": 10315.68,
+      "wall_seconds": 6.004
+    }
+  },
+  "median_hardware_rank": {
+    "2": [
+      "m2",
+      "m3",
+      "m4",
+      "m1",
+      "m5"
+    ],
+    "5": [
+      "m5",
+      "m2",
+      "m3",
+      "m4",
+      "m1"
+    ],
+    "10": [
+      "m2",
+      "m3",
+      "m5",
+      "m4",
+      "m1"
+    ],
+    "20": [
+      "m2",
+      "m3",
+      "m5",
+      "m4",
+      "m1"
+    ]
+  },
+  "correction": {
+    "at": "2026-12-03T10:02:08Z",
+    "reason": "Remove duplicate layer occurrence weighting",
+    "input": "native per-layer rows; weight once only when aggregating",
+    "original_analysis_sha256": "126c584d7bda70abaed36abbff5efe1ed30e8351cb2bc8f3837ea817ea9e7ba4"
+  }
+}

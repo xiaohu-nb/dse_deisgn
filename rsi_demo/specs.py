@@ -152,7 +152,7 @@ def make_evaluation_record(raw, candidate, design_space, run_id, experiment_id, 
     canonical_candidate = design_space.candidate_to_dict(candidate)
     metrics = raw.get("metrics") if raw.get("status") == "completed" else None
     status = raw.get("status", "failed")
-    if status == "failed" and raw.get("worker_returncode") == -1:
+    if status == "failed" and (raw.get("worker_returncode") == -1 or raw.get("failure_category") == "timeout"):
         status = "timeout"
     if status not in {"completed", "failed", "timeout", "invalid", "cancelled"}:
         status = "failed"
@@ -182,7 +182,19 @@ def make_evaluation_record(raw, candidate, design_space, run_id, experiment_id, 
         "fidelity": "timeloop_model_replay" if verify else "timeloop_mapper_search",
         "cost": {"wall_seconds": raw.get("wall_seconds", 0),
                  "mapper_calls": raw.get("mapper_invocations", 0),
-                 "model_calls": raw.get("model_invocations", 0)},
+                 "model_calls": raw.get("model_invocations", 0),
+                 "mapping_search": {"attempts": len(raw.get("mapper_search", [])),
+                                    "requested_valid_mappings": sum(x.get("requested_valid_mappings", 0)
+                                                                     for x in raw.get("mapper_search", [])),
+                                    "actual_valid_mappings": sum(x.get("actual_valid_mappings", 0) or 0
+                                                                  for x in raw.get("mapper_search", [])),
+                                    "counts_complete": all(x.get("count_is_final", False) and
+                                                           x.get("actual_valid_mappings") is not None
+                                                           for x in raw.get("mapper_search", [])) and
+                                                       len(raw.get("mapper_search", [])) == raw.get("mapper_invocations", 0),
+                                    "mapper_wall_seconds": sum(x.get("mapper_wall_seconds", 0) or 0
+                                                                for x in raw.get("mapper_search", [])),
+                                    "seeds": [x["mapper_seed"] for x in raw.get("mapper_search", [])]}},
         "evaluator_id": evaluator.name,
         "evaluator_version": "1.0",
         "evaluator_protocol_hash": evaluator.protocol_hash,
@@ -191,6 +203,7 @@ def make_evaluation_record(raw, candidate, design_space, run_id, experiment_id, 
         "error": raw.get("error"),
         "artifact_refs": artifacts,
         "rows": rows,
+        "mapping_search": raw.get("mapper_search", []),
         "mapper_invocations": raw.get("mapper_invocations", 0),
         "model_invocations": raw.get("model_invocations", 0),
         "wall_seconds": raw.get("wall_seconds", 0),

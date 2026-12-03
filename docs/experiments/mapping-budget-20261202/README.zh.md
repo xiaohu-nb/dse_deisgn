@@ -1,5 +1,23 @@
 # ResNet50 内层 Mapping 预算敏感性实验
 
+> **2026-12-03 修正：原始脚本把层出现次数加权了两次。以下旧表格、降低倍数和反转对数均已废弃，仅作历史记录；应使用 [corrected-analysis.json](corrected-analysis.json) 和 [修正后的逐层表](corrected-report.md)。原始 Mapper 产物未改动。**
+
+修正后的三个层加权 EDP（单位 10¹⁰ uJ·cycle）：
+
+| 硬件 | size 2 | size 5 | size 10 | size 20 |
+|---|---:|---:|---:|---:|
+| m1 | 939.4455 | 175.2048 | 175.2048 | 81.8546 |
+| m2 | 27.1625 | 27.1625 | 8.9942 | 8.9942 |
+| m3 | 45.4460 | 33.5047 | 12.2472 | 10.6104 |
+| m4 | 51.3612 | 51.3612 | 51.3612 | 13.9605 |
+| m5 | 1129.9807 | 22.5751 | 22.5751 | 13.2165 |
+
+修正后的 size 2 排名是 m2 < m3 < m4 < m1 < m5；size 5 排名是 m5 < m2 < m3 < m4 < m1；size 10/20 排名是 m2 < m3 < m5 < m4 < m1。以下原图也属于旧汇总，修正数据以 JSON 与逐层表为准。
+
+---
+
+以下为原始报告的历史内容（已被上述修正取代）。
+
 后续 `20、50、100` 结果见[扩展实验](../mapping-budget-extended-20261202/README.zh.md)。
 
 日期：2026-12-02。原始产物：`/data6/user21312216/rsi-demo/runs/mapping-budget-probe-20261202`。本目录保存 [实验配置](manifest.json)、[聚合数据](analysis.json) 和 [图](budget-sensitivity.png)。运行脚本为 `scripts/mapping_budget_probe.py`。

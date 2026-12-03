@@ -31,6 +31,7 @@ def main():
     run.add_argument("--memory", action="store_true")
     run.add_argument("--max-evals", type=int)
     run.add_argument("--wall-seconds", type=float)
+    run.add_argument("--mapping-seed", type=int, help="Native Timeloop random mapper seed (uint32)")
     run.add_argument("--workflow", help="YAML stage template; optionally add --mode rsi-rule for finite actions")
     replay = subs.add_parser("replay", help="Reconstruct workflow state from saved events; does not resume a job")
     replay.add_argument("run_directory")
@@ -79,6 +80,12 @@ def main():
             config["budget"]["max_architecture_evaluations"] = args.max_evals
         if args.wall_seconds is not None:
             config["budget"]["wall_seconds"] = args.wall_seconds
+        if args.mapping_seed is not None:
+            if not 0 <= args.mapping_seed <= 0xFFFFFFFF:
+                parser.error("--mapping-seed must be in [0, 4294967295]")
+            if args.mode not in {"rsi-rule", "rsi-fixed", "rsi-llm"}:
+                parser.error("--mapping-seed is currently supported by finite-action RSI modes")
+            config["evaluator"]["mapping_seed"] = args.mapping_seed
         evaluator = TimeloopEvaluator(config)
         task = load_task(config["dosa_root"], args.workload)
         write_json(ROOT / "data/tasks" / f'{task["task_id"]}-{task["fingerprint"][:10]}.json', task)

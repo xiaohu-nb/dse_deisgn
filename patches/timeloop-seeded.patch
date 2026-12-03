@@ -1,0 +1,91 @@
+diff --git a/SConstruct b/SConstruct
+index a87e4f1..b60668a 100644
+--- a/SConstruct
++++ b/SConstruct
+@@ -36,5 +36,7 @@ AddOption('--d', dest='debug', default=False, action='store_true', help='Debug b
+ AddOption('--with-isl', dest='with_isl', default=False, action='store_true', help='Build with ISL support (default is false)')
+ 
+ env = Environment(ENV = os.environ)
++env.Append(CPPFLAGS=[])
++env.Append(CPPPATH=[])
+ env.Append(BUILD_BASE_DIR = Dir('.').abspath)
+ env.SConscript('build/SConscript', exports='env')
+diff --git a/include/util/numeric.hpp b/include/util/numeric.hpp
+index faa79cf..bbeb124 100644
+--- a/include/util/numeric.hpp
++++ b/include/util/numeric.hpp
+@@ -580,7 +580,7 @@ class RandomGenerator128 final : public PatternGenerator128
+   std::uniform_int_distribution<std::uint64_t> high_gen_;
+ 
+  public:
+-  RandomGenerator128(uint128_t bound);
++  RandomGenerator128(uint128_t bound, std::uint32_t seed = std::default_random_engine::default_seed);
+ 
+   uint128_t Next();
+ };
+diff --git a/src/applications/mapper/mapper-thread.cpp b/src/applications/mapper/mapper-thread.cpp
+index 4b0cb29..1e3091c 100644
+--- a/src/applications/mapper/mapper-thread.cpp
++++ b/src/applications/mapper/mapper-thread.cpp
+@@ -388,6 +388,10 @@ void MapperThread::Run()
+     // Terminate.
+     if (terminate)
+     {
++      mutex_->lock();
++      log_stream_ << "RSI_SEARCH_COUNTS total=" << total_mappings
++                  << " valid=" << valid_mappings << std::endl;
++      mutex_->unlock();
+       if (live_status_)
+       {
+         mutex_->lock();
+@@ -547,6 +551,10 @@ void MapperThread::Run()
+     EvaluationResult result = { true, mapping, stats };
+ 
+     valid_mappings++;
++    mutex_->lock();
++    log_stream_ << "RSI_SEARCH_COUNTS total=" << total_mappings
++                << " valid=" << valid_mappings << std::endl;
++    mutex_->unlock();
+     if (log_stats_)
+     {
+       mutex_->lock();
+diff --git a/src/search/random.cpp b/src/search/random.cpp
+index 7fb9c9f..901b7c3 100644
+--- a/src/search/random.cpp
++++ b/src/search/random.cpp
+@@ -61,12 +61,16 @@ RandomSearch::RandomSearch(config::CompoundConfigNode config, mapspace::MapSpace
+   filter_revisits_ = false;
+   config.lookupValue("filter-revisits", filter_revisits_);    
+ 
++  std::uint32_t random_seed = std::default_random_engine::default_seed;
++  config.lookupValue("random-seed", random_seed);
++  std::cout << "RSI_RANDOM_SEED " << random_seed << std::endl;
++
+   pgens_[int(mapspace::Dimension::IndexFactorization)] =
+-    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::IndexFactorization));
++    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::IndexFactorization), random_seed + 0x9e3779b9u);
+   pgens_[int(mapspace::Dimension::LoopPermutation)] =
+-    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::LoopPermutation));
++    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::LoopPermutation), random_seed + 0x243f6a88u);
+   pgens_[int(mapspace::Dimension::Spatial)] =
+-    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::Spatial));
++    new RandomGenerator128(mapspace_->Size(mapspace::Dimension::Spatial), random_seed + 0xb7e15162u);
+   pgens_[int(mapspace::Dimension::DatatypeBypass)] =
+     new SequenceGenerator128(mapspace_->Size(mapspace::Dimension::DatatypeBypass));
+   // std::cout << "Mapping ID base dimensions = " << mapping_id_.Base().size() << std::endl;
+diff --git a/src/util/numeric.cpp b/src/util/numeric.cpp
+index cc02ded..90273a4 100644
+--- a/src/util/numeric.cpp
++++ b/src/util/numeric.cpp
+@@ -322,9 +322,10 @@ uint128_t SequenceGenerator128::Next()
+ }
+ 
+ 
+-RandomGenerator128::RandomGenerator128(uint128_t bound) :
++RandomGenerator128::RandomGenerator128(uint128_t bound, std::uint32_t seed) :
+     PatternGenerator128(bound),
+     use_two_generators_(bound > uint128_t(uint64_max_)),
++    engine_(seed),
+     low_gen_(0, use_two_generators_ ? uint64_max_ : (std::uint64_t)(bound - 1)),
+     high_gen_(0, (std::uint64_t)(bound/uint64_max_ - 1))
+ {

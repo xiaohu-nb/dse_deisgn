@@ -1,0 +1,8 @@
+{
+  "base_revision": "140e9987ca0d29acd7a524deb8741bcc63d7d799",
+  "patch_sha256": "00f3dcd2fdad089678ca8f9651ee2eb74f833257cdccddce1a7bf0114ae2e25b",
+  "mapper_sha256": "08fb66b51d777b2c7cfaed4131757dd22967bb29230fbfbe1187c0040b8e6089",
+  "model_library_sha256": "c239c03bd4daa2318b7314bd87ce52f058b02752c2c9c051fa397ecc4666fff2",
+  "compiler": "g++ (Ubuntu 9.4.0-1ubuntu1~20.04.3) 9.4.0",
+  "seed_contract": "random-seed uint32; per-dimension uint32 offsets; single thread"
+}

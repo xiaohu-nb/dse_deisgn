@@ -1,0 +1,50 @@
+{
+  "same_seed_reproducible": true,
+  "per_layer": {
+    "m4/layer0/size20": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "edp_by_seed": [
+        3125058621.44,
+        1466784345.6000001,
+        4498514227.2
+      ],
+      "distinct_edp": 3,
+      "sample_cv": 0.5010011378823326
+    },
+    "m4/layer13/size20": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "edp_by_seed": [
+        112315069.44000001,
+        219646617.60000002,
+        203885177.42999998
+      ],
+      "distinct_edp": 3,
+      "sample_cv": 0.32447475861794833
+    },
+    "m4/layer16/size20": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "edp_by_seed": [
+        1766467384.3200002,
+        373347403.52,
+        176191009.28
+      ],
+      "distinct_edp": 3,
+      "sample_cv": 1.1228672728243387
+    }
+  },
+  "cases": 18,
+  "timeout_status": "timeout",
+  "timeout_stop_reason": "wall_timeout"
+}

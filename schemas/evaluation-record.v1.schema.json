@@ -16,12 +16,13 @@
     "metrics": {"oneOf": [{"type": "object", "required": ["cycles", "energy_uj", "edp_uj_cycle"], "properties": {"cycles": {"type": "number", "exclusiveMinimum": 0}, "energy_uj": {"type": "number", "exclusiveMinimum": 0}, "edp_uj_cycle": {"type": "number", "exclusiveMinimum": 0}}}, {"type": "null"}]},
     "metric_units": {"oneOf": [{"type": "object", "required": ["cycles", "energy_uj", "edp_uj_cycle"], "properties": {"cycles": {"const": "cycle"}, "energy_uj": {"const": "uJ"}, "edp_uj_cycle": {"const": "uJ*cycle"}}}, {"type": "null"}]},
     "fidelity": {"type": "string"},
-    "cost": {"type": "object", "required": ["wall_seconds", "mapper_calls", "model_calls"], "properties": {"wall_seconds": {"type": "number", "minimum": 0}, "mapper_calls": {"type": "integer", "minimum": 0}, "model_calls": {"type": "integer", "minimum": 0}}},
+    "cost": {"type": "object", "required": ["wall_seconds", "mapper_calls", "model_calls"], "properties": {"wall_seconds": {"type": "number", "minimum": 0}, "mapper_calls": {"type": "integer", "minimum": 0}, "model_calls": {"type": "integer", "minimum": 0}, "mapping_search": {"type": "object", "required": ["attempts", "requested_valid_mappings", "actual_valid_mappings", "mapper_wall_seconds", "seeds"], "properties": {"attempts": {"type": "integer", "minimum": 0}, "requested_valid_mappings": {"type": "integer", "minimum": 0}, "actual_valid_mappings": {"type": "integer", "minimum": 0}, "mapper_wall_seconds": {"type": "number", "minimum": 0}, "seeds": {"type": "array", "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295}}}}}},
     "evaluator_id": {"type": "string"},
     "evaluator_version": {"type": "string"},
     "evaluator_protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "failure_category": {"type": ["string", "null"]},
-    "artifact_refs": {"type": "array", "items": {"type": "object", "required": ["uri", "kind"], "properties": {"uri": {"type": "string"}, "kind": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+    "artifact_refs": {"type": "array", "items": {"type": "object", "required": ["uri", "kind"], "properties": {"uri": {"type": "string"}, "kind": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "mapping_search": {"type": "array", "items": {"type": "object", "required": ["layer", "mapper_seed", "requested_valid_mappings", "actual_valid_mappings", "search_stop_reason", "mapper_wall_seconds"], "properties": {"layer": {"type": "string"}, "mapper_seed": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295}, "requested_valid_mappings": {"type": "integer", "minimum": 1}, "actual_valid_mappings": {"type": ["integer", "null"], "minimum": 0}, "search_stop_reason": {"type": "string"}, "mapper_wall_seconds": {"type": ["number", "null"], "minimum": 0}}}}
   },
   "allOf": [{"if": {"properties": {"status": {"const": "completed"}}, "required": ["status"]}, "then": {"properties": {"metrics": {"type": "object"}, "failure_category": {"type": "null"}}}, "else": {"properties": {"metrics": {"type": "null"}}}}],
   "additionalProperties": true

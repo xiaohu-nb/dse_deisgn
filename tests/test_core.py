@@ -18,7 +18,7 @@ from rsi_demo.llm_controller import DeepSeekSelector
 from rsi_demo.optimizers import Proposers
 from rsi_demo.space import DesignSpace
 from rsi_demo.specs import make_evaluation_record, make_experiment_spec, validate_task_spec
-from rsi_demo.worker import main as run_worker, parse_stats
+from rsi_demo.worker import main as run_worker, parse_mapper_stop, parse_stats
 from rsi_demo.workflow import (BudgetLedger, WorkflowExecutor, WorkflowStateBuilder,
                                build_workflow, revise_workflow, validate_workflow, replay_events,
                                workflow_fingerprint)
@@ -185,6 +185,15 @@ class CoreTests(unittest.TestCase):
             path.write_text("Cycles: 100\n")
             with self.assertRaises(ValueError):
                 parse_stats(path)
+
+    def test_mapper_search_budget_and_stop_reason_are_parsed(self):
+        row = parse_mapper_stop("[  0] STATEMENT: 20 valid mappings found, terminating search", 20, 1.25)
+        self.assertEqual(row, {"requested_valid_mappings": 20, "actual_valid_mappings": 20,
+                               "attempted_mappings": None, "count_is_final": True,
+                               "search_stop_reason": "search_size_reached", "mapper_wall_seconds": 1.25})
+        timed_out = parse_mapper_stop("Mapper stopped after timeout", 100, 3.5)
+        self.assertIsNone(timed_out["actual_valid_mappings"])
+        self.assertEqual(timed_out["search_stop_reason"], "mapper_completed_without_recognized_limit")
 
     def test_task_count_accepts_integer_and_mapping_forms(self):
         import tempfile
